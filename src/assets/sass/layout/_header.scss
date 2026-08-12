@@ -3,13 +3,14 @@
     position: fixed;
     left: -100%;
     top: 0;
-    width: 300px;
+    width: min(340px, calc(100vw - 24px));
     height: 100%;
-    padding: 20px;
-    background-color: hsl(var(--white));
-    border-right: 1px solid hsl(var(--black) / 0.03);
+    padding: 24px 22px;
+    background: linear-gradient(160deg, hsl(var(--section-bg)), hsl(var(--body-bg)) 70%);
+    border-right: 1px solid hsl(var(--white) / .1);
+    box-shadow: 20px 0 60px hsl(var(--black) / .55);
     z-index: 15;
-    transition: .4s;
+    transition: left .4s ease, visibility .4s ease;
     visibility: hidden;
     overflow-y: auto;
 
@@ -39,32 +40,38 @@
         justify-content: space-between;
         align-items: center;
         gap: 20px;
-        margin-bottom: 40px;
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid hsl(var(--white) / .08);
 
         a {
             img {
                 width: 140px;
+                max-height: 46px;
+                object-fit: contain;
             }
         }
 
         .menu__close {
-            width: 30px;
-            height: 30px;
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: hsl(var(--danger));
-            border: 1px solid hsl(var(--danger-d-200));
-
-            font-size: 20px;
+            color: hsl(var(--white) / .75);
+            border: 1px solid hsl(var(--white) / .14);
+            background: hsl(var(--white) / .06);
+            font-size: 18px;
 
             border-radius: 50%;
             transition: .3s;
 
             &:hover {
-                background-color: hsl(var(--danger-d-200));
+                background-color: hsl(var(--base));
+                border-color: hsl(var(--base));
                 color: hsl(var(--white));
+                transform: rotate(90deg);
             }
         }
     }
@@ -76,7 +83,27 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 26px;
+
+            .dropdown-toggle {
+                min-height: 42px;
+                color: hsl(var(--white));
+                border-color: hsl(var(--white) / .12);
+                background: hsl(var(--white) / .06);
+
+                &:hover,
+                &[aria-expanded="true"] {
+                    color: hsl(var(--white));
+                    border-color: hsl(var(--base) / .65);
+                    background: hsl(var(--base) / .16);
+                }
+            }
+
+            .dropdown-menu {
+                color: hsl(var(--heading-color));
+                background: hsl(var(--black) / .96);
+                border-color: hsl(var(--white) / .1);
+            }
         }
 
         .offcanvas__menu ul {
@@ -86,15 +113,16 @@
                     display: block;
                     width: 100%;
                     font-size: 16px;
-                    color: hsl(var(--heading-color));
-                    border-bottom: 1px solid hsl(var(--black) / 0.06);
-                    padding: 12px 0 12px 14px;
-                    transition: .3s;
+                    color: hsl(var(--white) / .72);
+                    border-bottom: 1px solid hsl(var(--white) / .07);
+                    padding: 14px 14px 14px 18px;
+                    border-radius: 10px;
+                    transition: .25s ease;
 
                     &::after {
                         content: "";
                         position: absolute;
-                        left: 0;
+                        left: 4px;
                         top: 50%;
                         width: 4px;
                         height: 0;
@@ -106,7 +134,8 @@
 
                     &:hover,
                     &.active {
-                        color: hsl(var(--base));
+                        color: hsl(var(--white));
+                        background: hsl(var(--base) / .12);
 
                         &::after {
                             height: 22px;
@@ -125,6 +154,8 @@
 .offcanvas__area .btn {
     padding: 11px 20px;
     border-radius: 50px;
+    color: hsl(var(--white));
+    box-shadow: 0 10px 24px hsl(var(--base) / .2);
 }
 
 /* ======================  Offcanvas Section End  ======================*/
@@ -156,6 +187,10 @@
         justify-content: space-between;
         gap: 20px;
 
+        @include lg-screen{
+            gap: 10px;
+        }
+
         .menu__open {
             font-size: 24px;
             color: hsl(var(--heading-color));
@@ -174,6 +209,10 @@
     }
 
     .header__logo {
+
+        @include xsm-screen{
+            max-width: 100px;
+        }
         a {
             img {
                 max-width: 140px;
@@ -359,7 +398,7 @@
         border: 1px solid hsl(var(--white) / .12);
         border-radius: 20px !important;
         background: linear-gradient(145deg, hsl(var(--section-bg)), hsl(var(--black)));
-        box-shadow: 0 24px 80px hsl(var(--black) / .65);
+       
     }
 
     .modal-header {
@@ -515,5 +554,12 @@
             }
         }
     }
+}
+
+@media  screen and (max-width:1205px) {
+    .header__area .header__menu ul li a{
+        font-size: 14px;
+    }
+    
 }
 /* ======================  Header Search Modal End  ======================*/
