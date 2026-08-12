@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title -->
+  <title>OVO - Frontend Starter Pack</title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/images/logo/favicon.png">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- Font awesome -->
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <!-- line awesome -->
+  <link rel="stylesheet" href="assets/css/line-awesome.min.css">
+  <!-- Magnific Popup -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/lenis.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="assets/css/select2.min.css">
+  <!-- Main css -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!--==================== Preloader Start ====================-->
+<div class="preloader">
+    <div class="loader__text" data-text="OVO Solution"></div>
+</div>
+<!--==================== Preloader End ====================-->
+
+
+  <!-- ==================== Scroll to Top Start ==================== -->
+  <a class="scroll-top"><i class="fas fa-angle-double-up"></i></a>
+  <!-- ==================== Scroll to Top End ==================== -->
+
+
+  <!--==========================  Overlay Start  ==========================-->
+  <div class="overlay"></div>
+  <!--==========================  Overlay End  ==========================-->
+<!--==========================  Offcanvas Section Start  ==========================-->
+<div class="offcanvas__area">
+    <div class="offcanvas__topbar">
+        <a href="index.html"><img src="assets/images/logo/logo.png" alt="logo"></a>
+        <span class="menu__close"><i class="las la-times"></i></span>
+    </div>
+    <div class="offcanvas__main">
+        <div class="offcanvas__widgets">
+            <div class="offcanvas__language">
+                <div class="dropdown">
+                    <div role="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="language__item">
+                            <img src="assets/images/english.png" alt="image">
+                            <p>English</p>
+                        </div>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <div class="language__item dropdown-item">
+                                <img src="assets/images/english.png" alt="image">
+                                <p>English</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="language__item dropdown-item">
+                                <img src="assets/images/bangla.png" alt="image">
+                                <p>Bangla</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="language__item dropdown-item">
+                                <img src="assets/images/hindi.png" alt="image">
+                                <p>Hindi</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="offcanvas__login">
+                <a href="#" class="btn btn--base">Sign in </a>
+                <!-- <div class="dropdown">
+                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Account
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Dashboard</a></li>
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
+                    </ul>
+                </div> -->
+            </div>
+        </div>
+        <div class="offcanvas__menu">
+            <ul>
+                <li><a href="#" class="active">About Us</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="404.html">Error Page</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!--==========================  Offcanvas Section End  ==========================-->
+
+
+<!-- ==================== Header Start Here ==================== -->
+<header class="header__area">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="header__main">
+                    <div class="header__logo">
+                        <a href="index.html"><img src="assets/images/logo/logo.png" alt="logo"></a>
+                    </div>
+                    <div class="header__menu">
+                        <ul>
+                            <li><a href="index.html" class="active">Home</a></li>
+                            <li><a href="#">MOVIE</a></li>
+                            <li><a href="#">TV/LIVE</a></li>
+                            <li><a href="#">DRAMA</a></li>
+                            <li class="header-menu__dropdown dropdown">
+                                <a href="#" class="header-menu__dropdown-toggle" data-bs-toggle="dropdown"
+                                    aria-expanded="false">SPORTS</a>
+                                <ul class="dropdown-menu header-menu__dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Football</a></li>
+                                    <li><a class="dropdown-item" href="#">Cricket</a></li>
+                                    <li><a class="dropdown-item" href="#">Tennis</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">COMING SOON <span class="new-badge">NEW</span></a></li>
+
+                        </ul>
+                    </div>
+                    <div class="header__widgets">
+                        <button type="button" class="header__widgets__search" data-bs-toggle="modal"
+                            data-bs-target="#searchModal" aria-label="Open search">
+                            <svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20" x="0" y="0"
+                                viewBox="0 0 461.516 461.516" style="enable-background:new 0 0 512 512"
+                                xml:space="preserve" class="">
+                                <g>
+                                    <path
+                                        d="M185.746 371.332a185.3 185.3 0 0 0 113.866-39.11L422.39 455c9.172 8.858 23.787 8.604 32.645-.568 8.641-8.947 8.641-23.131 0-32.077L332.257 299.577c62.899-80.968 48.252-197.595-32.716-260.494S101.947-9.169 39.048 71.799-9.204 269.394 71.764 332.293a185.64 185.64 0 0 0 113.982 39.039M87.095 87.059c54.484-54.485 142.82-54.486 197.305-.002s54.486 142.82.002 197.305-142.82 54.486-197.305.002l-.002-.002c-54.484-54.087-54.805-142.101-.718-196.585z"
+                                        fill="currentColor" opacity="1" data-original="currentColor" class=""></path>
+                                </g>
+                            </svg>
+                        </button>
+                        <div class="dropdown">
+                            <div role="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="language__item">
+                                    <img src="assets/images/english.png" alt="image">
+                                    <p>English</p>
+                                </div>
+                            </div>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <div class="language__item dropdown-item">
+                                        <img src="assets/images/english.png" alt="image">
+                                        <p>English</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="language__item dropdown-item">
+                                        <img src="assets/images/bangla.png" alt="image">
+                                        <p>Bangla</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="language__item dropdown-item">
+                                        <img src="assets/images/hindi.png" alt="image">
+                                        <p>Hindi</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="header__login">
+                            <a href="#" class="btn btn--base">Sign in </a>
+                            <!-- <div class="dropdown">
+                                <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Account
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                                </ul>
+                            </div> -->
+                        </div>
+                    </div>
+                    <span class="menu__open"><i class="fa-solid fa-bars"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- ==================== Header End Here ==================== -->
+
+<div class="modal fade header-search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="searchModalLabel">What are you looking for?</h2>
+                    <p>Search movies, live TV, drama and sports</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="search-box" action="#">
+                    <div class="search-box__field">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" class="form-control" placeholder="Search movies, shows..."
+                            aria-label="Search movies and shows">
+                    </div>
+                    <button type="submit" class="btn btn--base">
+                        Search
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<main>
+
+    
+
+</main>
+
+<!-- Jquery js -->
+<script src="assets/js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="assets/js/boostrap.bundle.min.js"></script>
+<!-- Magnific Popup Js -->
+<script src="assets/js/magnific-popup.min.js"></script>
+<!-- Scrollreveal Js -->
+<script src="assets/js/scrollreveal.min.js"></script>
+<!-- Swiper Js -->
+<script src="assets/js/swiper-bundle.min.js"></script>
+<!-- Odometer Js -->
+<script src="assets/js/odometer.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/select2.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/swiper-bundle.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/SplitText.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/gsap.min.js"></script>
+<!-- lenis.min Js -->
+<script src="assets/js/lenis.min.js"></script>
+<!-- main js -->
+<script src="assets/js/main.js"></script>
+</body>
+
+</html>
