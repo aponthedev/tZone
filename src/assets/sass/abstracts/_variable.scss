@@ -1,11 +1,11 @@
 /* Font Family*/
-@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&display=swap');
 
 /* ========================= Css Variables Start ======================== */
 :root {
   /* Font Family */
-  --heading-font: 'Ubuntu', sans-serif;
-  --body-font: 'Geologica', sans-serif;
+  --heading-font:  "Oswald", sans-serif;
+  --body-font: "Inter", sans-serif;
 
   /* ========================= Theme Color Start ============================= */
   @include colorVariable(--base, #CD2429, 10);

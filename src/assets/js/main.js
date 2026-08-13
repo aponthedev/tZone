@@ -139,6 +139,108 @@
   }
   // ============================= Smooth Scroll End =============================
 
+  // ========================= Banner Orbit Slider Start =========================
+  function initializeBannerGsapAnimation() {
+    const orbit = document.querySelector('.banner__orbit');
+    if (!orbit || typeof gsap === 'undefined') return;
+
+    const cards = gsap.utils.toArray('.banner__small', orbit);
+    if (!cards.length) return;
+
+    const state = { progress: 0 };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bannerImage = document.querySelector('.banner__bg img');
+    let activeCardIndex = -1;
+
+    function showCardImage(card) {
+      const image = card.querySelector('img');
+      if (!image || !bannerImage || bannerImage.src === image.src) return;
+
+      gsap.killTweensOf(bannerImage);
+      gsap.to(bannerImage, {
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.inOut',
+        overwrite: true,
+        onComplete: function () {
+          bannerImage.src = image.src;
+          gsap.fromTo(
+            bannerImage,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration: 0.9,
+              ease: 'power2.out',
+              overwrite: true,
+            }
+          );
+        },
+      });
+    }
+
+    function renderCards() {
+      const orbitHeight = orbit.clientHeight;
+      const orbitWidth = orbit.clientWidth;
+      let centerCardIndex = 0;
+      let closestToCenter = 1;
+
+      cards.forEach(function (card, index) {
+        const progress = (state.progress + index / cards.length) % 1;
+        const angle = progress * Math.PI;
+        const x = orbitWidth - 70 - Math.sin(angle) * (orbitWidth - 95);
+        const y = -card.offsetHeight / 2 + progress * orbitHeight;
+        const focus = Math.sin(angle);
+        const edgeFade = Math.min(1, progress * 10, (1 - progress) * 10);
+        const distanceToCenter = Math.abs(progress - 0.5);
+
+        if (distanceToCenter < closestToCenter) {
+          closestToCenter = distanceToCenter;
+          centerCardIndex = index;
+        }
+
+        gsap.set(card, {
+          x: x,
+          y: y,
+          xPercent: -50,
+          yPercent: 0,
+          scale: 0.76 + focus * 0.39,
+          opacity: (0.55 + focus * 0.45) * edgeFade,
+          zIndex: Math.round(focus * 10),
+          force3D: true,
+        });
+      });
+
+      if (centerCardIndex !== activeCardIndex) {
+        cards.forEach(function (card, index) {
+          card.classList.toggle('is-active', index === centerCardIndex);
+          card.setAttribute('aria-current', index === centerCardIndex ? 'true' : 'false');
+        });
+        activeCardIndex = centerCardIndex;
+        showCardImage(cards[centerCardIndex]);
+      }
+    }
+
+    renderCards();
+    window.addEventListener('resize', renderCards);
+
+    if (!reducedMotion) {
+      gsap.to(state, {
+        progress: 1,
+        duration: 26,
+        ease: 'none',
+        repeat: -1,
+        onUpdate: renderCards,
+      });
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        showCardImage(card);
+      });
+    });
+  }
+  // ========================== Banner Orbit Slider End ==========================
+
 
   // ========================= Header Sticky Js Start ==============
   $(window).on('scroll', function () {
@@ -196,10 +298,21 @@
 
 
   // ========================= Magnific Popup Js Start ===================
-  $('.promo__video__play').magnificPopup({
-    type: 'iframe',
-  });
+  if ($('.banner__video').length && $.fn.magnificPopup) {
+    $('.banner__video').magnificPopup({
+      type: 'iframe',
+      mainClass: 'mfp-fade',
+      removalDelay: 200,
+      preloader: false,
+      fixedContentPos: false,
+    });
+  }
   // ========================= Magnific Popup Js End ===================
+  // // ========================= Magnific Popup Js Start ===================
+  // $('.promo__video__play').magnificPopup({
+  //   type: 'iframe',
+  // });
+  // // ========================= Magnific Popup Js End ===================
 
 
   // ========================= Testimonial Swiper Js Start =====================
