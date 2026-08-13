@@ -343,6 +343,27 @@
   });
   // ========================= Testimonial Swiper Js End =====================
 
+  // ========================= New Item Swiper Start =========================
+  if ($('.new-item__slider').length) {
+    new Swiper('.new-item__slider', {
+      slidesPerView: 2,
+      spaceBetween: 14,
+      speed: 700,
+      grabCursor: true,
+      navigation: {
+        nextEl: '.new-item__next',
+        prevEl: '.new-item__prev',
+      },
+      breakpoints: {
+        576: { slidesPerView: 3, spaceBetween: 18 },
+        768: { slidesPerView: 4, spaceBetween: 20 },
+        1200: { slidesPerView: 5, spaceBetween: 24 },
+        1500: { slidesPerView: 6, spaceBetween: 24 },
+      },
+    });
+  }
+  // ========================== New Item Swiper End ==========================
+
 
   // ========================= Select2 Js Start =====================
   if ($('.select2').length) {
