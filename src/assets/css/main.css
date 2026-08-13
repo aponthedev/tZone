@@ -3929,6 +3929,19 @@ input[type=number] {
     gap: 20px;
 }
 
+.header__area .header__main__wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+@media screen and (max-width: 1399px) {
+    .header__area .header__main__wrap {
+        gap: 10px;
+    }
+}
+
 @media screen and (max-width: 1199px) {
     .header__area .header__main {
         gap: 10px;
@@ -6862,4 +6875,12 @@ input[type=number] {
     }
 }
 /* ========================= Dashboard CSS End =========================== */
+/* ======================  Banner Section Start  ======================*/
+.banner {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* ======================  Banner Section End  ======================*/
 /*# sourceMappingURL=main.css.map */
