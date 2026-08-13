@@ -1,0 +1,115 @@
+/* ======================  Category Section Start  ======================*/
+.category{
+    background-color: hsl(var(--white) / 0.06);
+
+    &__slider-wrap {
+        position: relative;
+    }
+
+    &__slider {
+        .swiper-wrapper {
+            flex-wrap: nowrap;
+            margin-left: 0;
+            margin-right: 0;
+            --bs-gutter-x: 0;
+        }
+
+        .swiper-slide {
+            height: auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    &__prev,
+    &__next {
+        position: absolute;
+        top: 50%;
+        z-index: 5;
+        width: 42px;
+        height: 42px;
+        border: 1px solid hsl(var(--white) / 0.25);
+        border-radius: 50%;
+        background-color: hsl(var(--base));
+        color: hsl(var(--white));
+        font-size: 22px;
+        transform: translateY(-50%);
+        transition: 0.3s;
+
+        &:hover {
+            background-color: hsl(var(--white));
+            color: hsl(var(--base));
+        }
+    }
+
+    &__prev {
+        left: -20px;
+    }
+
+    &__next {
+        right: -20px;
+    }
+
+    &-card {
+        display: block;
+        height: 100%;
+        text-align: center;
+        background-color: hsl(var(--white) / 0.06);
+        width: 100%;
+        padding: 24px;
+        border: 1px solid hsl(var(--white) / 0.1);
+        border-radius: 20px;
+
+        &:hover &__icon {
+            animation: category-icon-bounce 0.6s ease;
+        }
+        
+        &__icon{
+            height: 60px;
+            width: 60px;
+            display: flex;
+            justify-content: center;
+            align-items:center;
+            background-color: hsl(var(--white) / 0.1);
+            border: 1px solid hsl(var(--white) / 0.2); 
+            border-radius: 10px;
+            margin: auto;
+            
+
+            color: hsl(var(--white));
+            svg{
+                height: 40px;
+                width: 40px;
+            }
+        }
+
+        &__title{
+            font-size: 40px;
+            margin-bottom: 0;
+            margin-top: 24px;
+        }
+    }
+
+}
+
+@keyframes category-icon-bounce {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    35% {
+        transform: translateY(-9px) rotate(-6deg);
+    }
+
+    65% {
+        transform: translateY(-4px) rotate(6deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-card:hover .category-card__icon {
+        animation: none;
+    }
+}
+/* ======================  Category Section End  ======================*/

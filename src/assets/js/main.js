@@ -150,11 +150,58 @@
     const state = { progress: 0 };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bannerImage = document.querySelector('.banner__bg img');
+    const bannerContent = document.querySelector('.banner__content');
+    const bannerTitle = document.querySelector('.banner__content__title');
+    const bannerDescription = document.querySelector('.banner__content__desc');
+    const bannerTrailer = document.querySelector('.banner__video');
     let activeCardIndex = -1;
+    let orbitTween;
+    let dragStartY = 0;
+    let dragStartProgress = 0;
+    let isDragging = false;
+    let hasDragged = false;
 
     function showCardImage(card) {
       const image = card.querySelector('img');
-      if (!image || !bannerImage || bannerImage.src === image.src) return;
+      if (!image || !bannerImage) return;
+
+      function updateContent() {
+        if (bannerTitle) bannerTitle.textContent = card.dataset.title || '';
+        if (bannerDescription) bannerDescription.textContent = card.dataset.description || '';
+        if (bannerTrailer && card.dataset.trailer) bannerTrailer.href = card.dataset.trailer;
+      }
+
+      if (bannerContent) {
+        const contentItems = [bannerTitle, bannerDescription, bannerTrailer].filter(Boolean);
+        gsap.killTweensOf(contentItems);
+        gsap.to(contentItems, {
+          opacity: 0,
+          y: 10,
+          duration: 0.22,
+          stagger: 0.025,
+          ease: 'power1.in',
+          overwrite: true,
+          onComplete: function () {
+            updateContent();
+            gsap.fromTo(
+              contentItems,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                stagger: 0.09,
+                ease: 'power3.out',
+                overwrite: true,
+              }
+            );
+          },
+        });
+      } else {
+        updateContent();
+      }
+
+      if (bannerImage.src === image.src) return;
 
       gsap.killTweensOf(bannerImage);
       gsap.to(bannerImage, {
@@ -223,9 +270,11 @@
     renderCards();
     window.addEventListener('resize', renderCards);
 
-    if (!reducedMotion) {
-      gsap.to(state, {
-        progress: 1,
+    function startOrbitAnimation() {
+      if (reducedMotion) return;
+      if (orbitTween) orbitTween.kill();
+      orbitTween = gsap.to(state, {
+        progress: state.progress + 1,
         duration: 26,
         ease: 'none',
         repeat: -1,
@@ -233,9 +282,64 @@
       });
     }
 
-    cards.forEach(function (card) {
-      card.addEventListener('click', function () {
+    startOrbitAnimation();
+
+    orbit.addEventListener('pointerdown', function (event) {
+      if (orbitTween) orbitTween.pause();
+      dragStartY = event.clientY;
+      dragStartProgress = state.progress;
+      isDragging = true;
+      hasDragged = false;
+    });
+
+    orbit.addEventListener('pointermove', function (event) {
+      if (!isDragging) return;
+      const dragDistance = event.clientY - dragStartY;
+      if (!hasDragged && Math.abs(dragDistance) > 4) {
+        hasDragged = true;
+        orbit.classList.add('is-dragging');
+        orbit.setPointerCapture(event.pointerId);
+      }
+      if (!hasDragged) return;
+      state.progress = dragStartProgress + dragDistance / orbit.clientHeight;
+      renderCards();
+    });
+
+    function stopOrbitDrag(event) {
+      if (!isDragging) return;
+      isDragging = false;
+      orbit.classList.remove('is-dragging');
+      if (orbit.hasPointerCapture(event.pointerId)) orbit.releasePointerCapture(event.pointerId);
+      startOrbitAnimation();
+    }
+
+    orbit.addEventListener('pointerup', stopOrbitDrag);
+    orbit.addEventListener('pointercancel', stopOrbitDrag);
+
+    cards.forEach(function (card, index) {
+      card.addEventListener('click', function (event) {
+        if (hasDragged) {
+          event.preventDefault();
+          return;
+        }
+
+        if (orbitTween) orbitTween.kill();
+        cards.forEach(function (item, itemIndex) {
+          item.classList.toggle('is-active', itemIndex === index);
+          item.setAttribute('aria-current', itemIndex === index ? 'true' : 'false');
+        });
+        activeCardIndex = index;
         showCardImage(card);
+
+        const centerProgress = 0.5 - index / cards.length;
+        const nearestCenter = centerProgress + Math.round(state.progress - centerProgress);
+        orbitTween = gsap.to(state, {
+          progress: nearestCenter,
+          duration: 0.75,
+          ease: 'power3.inOut',
+          onUpdate: renderCards,
+          onComplete: startOrbitAnimation,
+        });
       });
     });
   }
@@ -363,6 +467,59 @@
     });
   }
   // ========================== New Item Swiper End ==========================
+
+  // ========================= Category Swiper Start =========================
+  if ($('.category__slider').length) {
+    $('.category__slider .col-lg-2:gt(7)').remove();
+    const categorySlides = $('.category__slider .col-lg-2').clone();
+    $('.category__slider .swiper-wrapper').append(categorySlides);
+
+    $('.category__slider .col-lg-2').addClass('swiper-slide');
+
+    new Swiper('.category__slider', {
+      slidesPerView: 1.4,
+      spaceBetween: 16,
+      speed: 700,
+      grabCursor: true,
+      loop: true,
+      navigation: {
+        nextEl: '.category__next',
+        prevEl: '.category__prev',
+      },
+      breakpoints: {
+        480: { slidesPerView: 2, spaceBetween: 16 },
+        768: { slidesPerView: 3, spaceBetween: 16 },
+        992: { slidesPerView: 4, spaceBetween: 16 },
+        1200: { slidesPerView: 5, spaceBetween: 16 },
+        1500: { slidesPerView: 8, spaceBetween: 16 },
+      },
+    });
+  }
+  // ========================== Category Swiper End ==========================
+
+  // ========================= Banner Two Swiper Start ======================
+  if ($('.banner-two__slider').length) {
+    new Swiper('.banner-two__slider', {
+      slidesPerView: 1,
+      speed: 900,
+      loop: true,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      autoplay: {
+        delay: 5500,
+        disableOnInteraction: false,
+      },
+      navigation: {
+        nextEl: '.banner-two__next',
+        prevEl: '.banner-two__prev',
+      },
+      pagination: {
+        el: '.banner-two__pagination',
+        clickable: true,
+      },
+    });
+  }
+  // ========================== Banner Two Swiper End =======================
 
 
   // ========================= Select2 Js Start =====================
