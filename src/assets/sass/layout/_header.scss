@@ -322,6 +322,92 @@
             }
         }
     }
+
+    .header-inline-search {
+        position: relative;
+        z-index: 3;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+
+        &__open {
+            transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+        }
+
+        &__form {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            display: flex;
+            width: min(340px, calc(100vw - 40px));
+            height: 44px;
+            align-items: center;
+            gap: 10px;
+            padding: 0 7px 0 14px;
+            border: 1px solid hsl(var(--base) / .55);
+            border-radius: 10px;
+            opacity: 0;
+            visibility: hidden;
+            background: hsl(var(--black) / .88);
+            box-shadow: 0 12px 34px hsl(var(--black) / .55);
+            backdrop-filter: blur(14px);
+            transform: translateY(-50%) scaleX(.2);
+            transform-origin: right center;
+            transition: .32s ease;
+
+            > i {
+                flex: 0 0 auto;
+                color: hsl(var(--base));
+                font-size: 19px;
+            }
+
+            input {
+                min-width: 0;
+                height: 100%;
+                flex: 1;
+                padding: 0;
+                border: 0;
+                outline: 0;
+                color: hsl(var(--white));
+                background: transparent;
+                font-size: 13px;
+
+                &::placeholder { color: hsl(var(--white) / .48); }
+                &::-webkit-search-cancel-button { display: none; }
+            }
+        }
+
+        &__close {
+            display: grid;
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            color: hsl(var(--white));
+            background: hsl(var(--white) / .1);
+            font-size: 17px;
+            transition: .25s;
+
+            &:hover { background: hsl(var(--base)); }
+        }
+
+        &.is-open {
+            .header-inline-search__open {
+                opacity: 0;
+                visibility: hidden;
+                transform: scale(.75);
+            }
+
+            .header-inline-search__form {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(-50%) scaleX(1);
+            }
+        }
+    }
 }
 
 .language__item {

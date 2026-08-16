@@ -1,6 +1,6 @@
 /* ======================  New-item Section Start  ======================*/
 .new-item {
-  background-color: hsl(var(--black));
+    background-color: hsl(var(--black));
 
     &__header {
         display: flex;
@@ -56,7 +56,7 @@
         border-radius: 14px;
         background: hsl(var(--black));
         box-shadow: 0 12px 32px hsl(var(--black) / .42);
-        isolation: isolate;
+        // isolation: isolate;
         transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
 
         &::after {
@@ -64,7 +64,7 @@
             inset: 35% 0 0;
             z-index: 1;
             content: "";
-          background: linear-gradient(to bottom, transparent, hsl(var(--black) / 0.4) 48%, hsl(var(--black) / 0.9));
+            background: linear-gradient(to bottom, transparent, hsl(var(--black) / 0.4) 48%, hsl(var(--black) / 0.9));
             pointer-events: none;
         }
 
@@ -182,4 +182,220 @@
         }
     }
 }
+
 /* ======================  New-item Section End  ======================*/
+
+
+
+/* Card modal professional style */
+.card__modal {
+    position: fixed;
+    z-index: 9999;
+    width: min(400px, calc(100vw - 24px));
+    max-width: 400px;
+    overflow: hidden;
+    padding: 9px;
+    border: 1px solid hsl(var(--white) / .14);
+    border-radius: 14px;
+    color: hsl(var(--white));
+    background: hsl(210 18% 7% / .98);
+    box-shadow: 0 24px 60px hsl(var(--black) / .7), inset 0 1px 0 hsl(var(--white) / .04);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, calc(-50% + 10px)) scale(.96);
+    transform-origin: center center;
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transition:
+        opacity .24s ease,
+        transform .32s cubic-bezier(.22, 1, .36, 1),
+        visibility 0s linear .32s;
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+        transition-delay: 0s;
+    }
+
+    &__image {
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        margin-bottom: 0;
+        border: 1px solid hsl(var(--white) / .1);
+        border-radius: 10px 10px 4px 4px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+    }
+
+    &:hover &__image img {
+        transform: scale(1.035);
+    }
+
+    &__quality {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 4px 7px;
+        border: 1px solid hsl(var(--white) / .2);
+        border-radius: 5px;
+        color: hsl(var(--white));
+        background: hsl(var(--black) / .65);
+        font-size: 10px;
+        font-weight: 700;
+        backdrop-filter: blur(6px);
+    }
+
+    &__content {
+        padding: 22px 18px 17px;
+        opacity: 0;
+        transform: translateY(7px);
+        transition:
+            opacity .22s ease,
+            transform .3s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    &.is-active &__content {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: .05s;
+    }
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 10px;
+    }
+
+    &__name {
+        margin: 0;
+        font-family: var(--heading-font);
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1;
+        text-transform: uppercase;
+
+        a {
+            color: hsl(var(--white));
+        }
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        color: hsl(var(--white) / .62);
+        font-size: 11px;
+
+        span {
+            display: inline-flex;
+            min-height: 24px;
+            align-items: center;
+            padding: 0 8px;
+            border: 1px solid hsl(var(--white) / .08);
+            border-radius: 6px;
+            background: hsl(var(--white) / .045);
+        }
+
+        span + span::before {
+            display: none;
+        }
+
+        span+span::before {
+            margin-right: 8px;
+            content: "•";
+            color: hsl(var(--base));
+        }
+    }
+
+    &__desc {
+        display: -webkit-box;
+        overflow: hidden;
+        margin: 14px 0 20px;
+        color: hsl(var(--white) / .62);
+        font-size: 13px;
+        line-height: 1.55;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 15px;
+        border-top: 1px solid hsl(var(--white) / .07);
+    }
+
+    &__action {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        &__button {
+            display: grid;
+            width: 40px;
+            min-width: 40px;
+            height: 40px;
+            place-items: center;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            color: hsl(var(--white));
+            background: hsl(var(--white) / .1);
+            font-size: 17px;
+            transition: .25s ease;
+
+            &:hover {
+                color: hsl(var(--white));
+                background: hsl(var(--base));
+                transform: translateY(-2px);
+            }
+
+            &--play {
+                color: hsl(var(--black));
+                background: hsl(var(--white));
+            }
+        }
+    }
+
+    &__volume {
+        margin-left: auto;
+    }
+
+    &__rating {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 5px;
+        min-height: 34px;
+        padding: 0 10px;
+        border: 1px solid hsl(var(--warning) / .16);
+        border-radius: 9px;
+        color: hsl(var(--white));
+        background: hsl(var(--warning) / .07);
+        font-size: 12px;
+
+        i {
+            color: hsl(var(--warning));
+        }
+
+        strong { font-size: 14px; }
+        small { color: hsl(var(--white) / .42); font-size: 10px; }
+    }
+}

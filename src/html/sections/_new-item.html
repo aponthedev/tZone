@@ -1,5 +1,5 @@
 <!--==========================  New-item Section Start  ==========================-->
-<section class="new-item py-100">
+<section class="new-item  py-100">
     <div class="container-fluid">
 
         <div class="new-item__header">
@@ -12,7 +12,8 @@
             </div>
         </div>
 
-        <div class="swiper new-item__slider">
+       <div class="movie__box">
+         <div class="swiper new-item__slider">
           <div class="swiper-wrapper">
             <div class="swiper-slide">
                 <a href="#" class="new-item__card">
@@ -23,7 +24,9 @@
                         <span class="new-item__card__meta"><span>2024</span><span class="new-item__card__rating"><i class="fas fa-star"></i> 7.8</span></span>
                     </span>
                 </a>
+
             </div>
+           
             <div class="swiper-slide">
                 <a href="#" class="new-item__card">
                     <span class="new-item__card__image"><img src="assets/images/new/new2.png" alt="Jackpot poster"></span>
@@ -106,6 +109,8 @@
             </div>
           </div>
         </div>
+        @@include('../components/_card-modal.html')
+       </div>
     </div>
 </section>
 <!--==========================  New-item Section End  ==========================-->

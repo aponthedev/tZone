@@ -453,7 +453,7 @@
       slidesPerView: 2,
       spaceBetween: 14,
       speed: 700,
-      grabCursor: true,
+      grabCursor: false,
       navigation: {
         nextEl: '.new-item__next',
         prevEl: '.new-item__prev',
@@ -467,6 +467,94 @@
     });
   }
   // ========================== New Item Swiper End ==========================
+
+  // ========================= New Item Hover Preview Start =================
+  if (false && $('.new-item__card').length) {
+    const previewCopy = {
+      'new1.png': { title: 'Adam Dulal', description: 'A heartfelt Bengali drama about ordinary lives, unexpected choices and the relationships that hold everything together.' },
+      'new2.png': { title: 'Jackpot', description: 'A twist-filled comedy where one lucky break sends a group of unlikely dreamers into complete chaos.' },
+      'new3.png': { title: 'Bachelor Point Season 5', description: 'The bachelors return with new friendships, bigger problems and the everyday comedy audiences love.' },
+      'new4.png': { title: "It’s Back", description: 'A spectacular comeback story filled with courage, competition and one final chance to reclaim glory.' },
+      'new5.png': { title: 'Bachelor Point', description: 'Friendship, football and hilarious misadventures collide in this energetic ensemble favorite.' },
+      'new6.png': { title: 'Office Prem', description: 'An unexpected workplace romance grows through awkward moments, hidden feelings and everyday office life.' },
+    };
+    const preview = $(`
+      <aside class="new-item-preview" aria-hidden="true">
+        <div class="new-item-preview__media"><img src="" alt=""></div>
+        <div class="new-item-preview__body">
+          <div class="new-item-preview__toolbar">
+            <a class="new-item-preview__play" href="#" aria-label="Play"><i class="las la-play"></i></a>
+            <button type="button" aria-label="Add to list"><i class="las la-plus"></i></button>
+            <button type="button" aria-label="Share"><i class="las la-share-alt"></i></button>
+            <span class="new-item-preview__type">Film</span>
+          </div>
+          <h3 class="new-item-preview__title"></h3>
+          <div class="new-item-preview__meta"><span class="year"></span><span class="quality"></span><span class="rating"></span></div>
+          <p class="new-item-preview__description"></p>
+        </div>
+      </aside>
+    `).appendTo('body');
+    let previewTimer;
+    let activeCard = null;
+
+    const hidePreview = function () {
+      window.clearTimeout(previewTimer);
+      previewTimer = window.setTimeout(function () {
+        preview.removeClass('is-visible').attr('aria-hidden', 'true');
+        activeCard = null;
+      }, 150);
+    };
+
+    const placePreview = function (card) {
+      const rect = card[0].getBoundingClientRect();
+      const previewWidth = Math.min(390, window.innerWidth - 24);
+      const estimatedHeight = 355;
+      const left = Math.max(12, Math.min(window.innerWidth - previewWidth - 12, rect.left + (rect.width - previewWidth) / 2));
+      let top = rect.top - estimatedHeight - 14;
+      let origin = 'center bottom';
+      if (top < 12) {
+        top = Math.min(window.innerHeight - estimatedHeight - 12, rect.bottom + 14);
+        origin = 'center top';
+      }
+      preview.css({ left: left, top: Math.max(12, top), transformOrigin: origin });
+    };
+
+    $(document).on('mouseenter', '.new-item__card', function () {
+      const card = $(this);
+      const image = card.find('.new-item__card__image img');
+      const src = image.attr('src') || '';
+      const fileName = src.split('/').pop();
+      const copy = previewCopy[fileName] || {};
+      const fallbackTitle = (image.attr('alt') || 'Featured title').replace(/\s+poster$/i, '');
+      const meta = card.find('.new-item__card__meta > span');
+
+      window.clearTimeout(previewTimer);
+      activeCard = card[0];
+      preview.find('.new-item-preview__media img').attr({ src: src, alt: (copy.title || fallbackTitle) + ' preview' });
+      preview.find('.new-item-preview__title').text(copy.title || fallbackTitle);
+      preview.find('.new-item-preview__description').text(copy.description || 'Discover this featured title, now streaming on Tzone.');
+      preview.find('.year').text(meta.eq(0).text());
+      preview.find('.quality').text(card.find('.new-item__card__quality').text());
+      preview.find('.rating').html('<i class="fas fa-star"></i> ' + card.find('.new-item__card__rating').text().trim());
+      placePreview(card);
+
+      previewTimer = window.setTimeout(function () {
+        if (activeCard === card[0]) {
+          preview.addClass('is-visible').attr('aria-hidden', 'false');
+        }
+      }, 100);
+    });
+
+    $(document).on('mouseleave', '.new-item__card', hidePreview);
+    preview.on('mouseenter', function () { window.clearTimeout(previewTimer); });
+    preview.on('mouseleave', hidePreview);
+    $(window).on('scroll resize', function () {
+      preview.removeClass('is-visible').attr('aria-hidden', 'true');
+      activeCard = null;
+    });
+    preview.on('click', 'a, button', function (event) { event.preventDefault(); });
+  }
+  // ========================== New Item Hover Preview End ==================
 
   // ========================= Category Swiper Start =========================
   if ($('.category__slider').length) {
@@ -520,6 +608,164 @@
     });
   }
   // ========================== Banner Two Swiper End =======================
+
+  // ========================= Banner Four Swiper Start ====================
+  if ($('.banner-four__slider').length) {
+    new Swiper('.banner-four__slider', {
+      slidesPerView: 1,
+      speed: 900,
+      loop: true,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      autoplay: {
+        delay: 6000,
+        disableOnInteraction: false,
+      },
+      navigation: {
+        nextEl: '.banner-four__next',
+        prevEl: '.banner-four__prev',
+      },
+      pagination: {
+        el: '.banner-four__pagination',
+        clickable: true,
+      },
+    });
+  }
+  // ========================== Banner Four Swiper End =====================
+
+  // ========================= Banner Two Poster Switch Start ==============
+  if ($('.banner-two__posters a').length) {
+    $('.banner-two__posters a').on('click', function (event) {
+      event.preventDefault();
+
+      const item = $(this);
+      const bannerTwo = item.closest('.banner-two');
+      const background = bannerTwo.find('.banner-two__bg');
+      const content = bannerTwo.find('.banner-two__content');
+      const title = content.find('h2');
+      const description = content.find('.banner-two__description');
+      const meta = content.find('.banner-two__meta');
+      const metaItems = (item.data('meta') || '').split('|');
+
+      item.addClass('is-active').siblings().removeClass('is-active');
+
+      gsap.killTweensOf([background[0], content[0]]);
+      gsap.to(content, {
+        opacity: 0,
+        y: 16,
+        duration: 0.25,
+        ease: 'power2.in',
+        overwrite: true,
+        onComplete: function () {
+          title.text(item.data('title'));
+          description.text(item.data('description'));
+          meta.html(metaItems.map(function (value, index) {
+            return index > 2 ? '<b>' + value + '</b>' : '<span>' + value + '</span>';
+          }).join(''));
+          gsap.to(content, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        },
+      });
+
+      gsap.to(background, {
+        opacity: 0,
+        scale: 1.035,
+        duration: 0.35,
+        ease: 'power2.inOut',
+        overwrite: true,
+        onComplete: function () {
+          background.attr('src', item.data('background')).attr('alt', item.data('title'));
+          gsap.fromTo(background, { opacity: 0, scale: 1.035 }, { opacity: 1, scale: 1, duration: 0.75, ease: 'power2.out' });
+        },
+      });
+    });
+  }
+  // ========================== Banner Two Poster Switch End ===============
+
+  // ========================= Banner Two Search Start =====================
+  $(document).on('click', '.banner-two__search-open', function () {
+    const search = $(this).closest('.banner-two__search');
+    search.addClass('is-open');
+    window.setTimeout(function () {
+      search.find('input').trigger('focus');
+    }, 250);
+  });
+
+  $(document).on('click', '.banner-two__search-close', function () {
+    const search = $(this).closest('.banner-two__search');
+    search.removeClass('is-open').find('input').val('');
+  });
+
+  $(document).on('submit', '.banner-two__search-form', function (event) {
+    event.preventDefault();
+  });
+
+  $(document).on('click', '.header__search-open', function () {
+    const search = $(this).closest('.header__search');
+    search.addClass('is-open');
+    window.setTimeout(function () {
+      search.find('input').trigger('focus');
+    }, 250);
+  });
+
+  $(document).on('click', '.header-inline-search__open', function () {
+    const search = $(this).closest('.header-inline-search');
+    search.addClass('is-open');
+    window.setTimeout(function () {
+      search.find('input').trigger('focus');
+    }, 250);
+  });
+
+  $(document).on('click', '.header-left__search', function () {
+    $('.header-inline-search__open').trigger('click');
+  });
+
+  $(document).on('click', '.header-three__search-open', function () {
+    const header = $(this).closest('.header-three');
+    header.addClass('search-open');
+    window.setTimeout(function () {
+      header.find('.header-three__search input').trigger('focus');
+    }, 250);
+  });
+
+  $(document).on('click', '.header-three__search-close', function () {
+    $(this).closest('.header-three').removeClass('search-open').find('.header-three__search input').trigger('blur');
+  });
+
+  $(document).on('click', '.header-inline-search__close', function () {
+    $(this).closest('.header-inline-search').removeClass('is-open').find('input').trigger('blur');
+  });
+
+  $(document).on('submit', '.header-inline-search__form', function (event) {
+    event.preventDefault();
+  });
+
+  $(document).on('click', '.header__search-close', function () {
+    $(this).closest('.header__search').removeClass('is-open').find('input').trigger('blur');
+  });
+
+  $(document).on('submit', '.header__search-form', function (event) {
+    event.preventDefault();
+  });
+
+  $(document).on('keydown', function (event) {
+    if (event.key === 'Escape') {
+      $('.header__search, .header-inline-search').removeClass('is-open').find('input').trigger('blur');
+      $('.header-three').removeClass('search-open').find('.header-three__search input').trigger('blur');
+    }
+  });
+
+  $(document).on('click', function (event) {
+    if (!$(event.target).closest('.header__search, .header-inline-search').length) {
+      $('.header__search, .header-inline-search').removeClass('is-open').find('input').trigger('blur');
+    }
+  });
+
+  $(document).on('keydown', function (event) {
+    if (event.key === 'Escape') {
+      $('.banner-two__search').removeClass('is-open').find('input').trigger('blur');
+    }
+  });
+  // ========================== Banner Two Search End =======================
 
 
   // ========================= Select2 Js Start =====================
@@ -596,6 +842,102 @@
   $(window).on("load", function () {
     $(".preloader").fadeOut();
   })
-  // ========================= Preloader Js End=====================
+  // ========================= Preloader Js End =====================
 
 })(jQuery);
+
+  // ========================= Card Js Start =====================
+const cards = document.querySelectorAll('.new-item__card');
+const modal = document.querySelector('.card__modal');
+
+let activeCard = null;
+let hideTimer = null;
+const hideDelay = 180;
+
+const cancelHide = () => {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+};
+
+const hideModal = () => {
+    cancelHide();
+    hideTimer = setTimeout(() => {
+        if (!modal.matches(':hover') && !activeCard?.matches(':hover')) {
+            modal.classList.remove('is-active');
+            activeCard = null;
+        }
+    }, hideDelay);
+};
+
+if (modal && cards.length) {
+    cards.forEach((card) => {
+
+    card.addEventListener('mouseenter', () => {
+
+        cancelHide();
+
+        if (activeCard !== card) {
+
+            activeCard = card;
+
+            const rect = card.getBoundingClientRect();
+
+            const modalWidth = modal.offsetWidth;
+            const modalHeight = modal.offsetHeight;
+
+            const gap = 15;
+
+            let centerX = rect.left + (rect.width / 2);
+            let centerY = rect.top + (rect.height / 2);
+
+            // Left / Right boundary
+            const minX = modalWidth / 2 + gap;
+            const maxX = window.innerWidth - modalWidth / 2 - gap;
+
+            centerX = Math.max(
+                minX,
+                Math.min(centerX, maxX)
+            );
+
+            // Top / Bottom boundary
+            const minY = modalHeight / 2 + gap;
+            const maxY = window.innerHeight - modalHeight / 2 - gap;
+
+            centerY = Math.max(
+                minY,
+                Math.min(centerY, maxY)
+            );
+
+            modal.style.left = `${centerX}px`;
+            modal.style.top = `${centerY}px`;
+        }
+
+        modal.classList.add('is-active');
+    });
+
+
+    card.addEventListener('mouseleave', () => {
+        hideModal();
+
+    });
+
+    });
+
+
+    modal.addEventListener('mouseenter', () => {
+
+        cancelHide();
+
+        modal.classList.add('is-active');
+
+    });
+
+
+    modal.addEventListener('mouseleave', () => {
+
+        hideModal();
+
+    });
+
+}
+  // ========================= Card Js End =====================
