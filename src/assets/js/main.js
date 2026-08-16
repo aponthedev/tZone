@@ -813,6 +813,100 @@
     origin: 'bottom',
   })
   // ========================= Scroll Reveal Js End ===================
+  // ========================= Reality-Show Js start ===================
+
+ var swiper = new Swiper('.realitySwiper', {
+    slidesPerView: 6,
+    spaceBetween: 16,
+
+    navigation: {
+        nextEl: '.realitySwiper-next',
+        prevEl: '.realitySwiper-prev',
+    },
+
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+
+    breakpoints: {
+        1600: {
+            slidesPerView: 6,
+           
+        },
+
+        1200: {
+            slidesPerView: 5,
+          
+        },
+
+        992: {
+            slidesPerView: 4,
+           
+        },
+
+        768: {
+            slidesPerView: 3,
+           
+        },
+
+        576: {
+            slidesPerView: 2,
+            spaceBetween: 15,
+        },
+
+        320: {
+            slidesPerView: 2,
+            spaceBetween: 12,
+        }
+    }
+});
+  // ========================= Reality-Show Js End ===================
+  // ========================= live Js start ===================
+  var swiper = new Swiper('.liveSwiper', {
+    slidesPerView: 5,
+    spaceBetween: 30,
+
+    navigation: {
+        nextEl: '.realitySwiper-next',
+        prevEl: '.realitySwiper-prev',
+    },
+
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+
+    breakpoints: {
+     
+
+        1200: {
+            slidesPerView: 5,
+            spaceBetween: 25,
+        },
+
+        992: {
+            slidesPerView: 4,
+            spaceBetween: 20,
+        },
+
+        768: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+        },
+
+        576: {
+            slidesPerView: 2,
+            spaceBetween: 15,
+        },
+
+        320: {
+            slidesPerView: 2,
+            spaceBetween: 12,
+        }
+    }
+});
+  // ========================= live Js End ===================
 
 
   // ========================== Table Data Label Js Start =====================

@@ -38,7 +38,7 @@
     --body-bg: 340 30% 4%;
     --heading-color: 0 0% 99%;
     --black: 0 0% 0%;
-    --border-color: 6 13% 15%;
+    --border-color: 0 8% 21%;
     --section-bg: 345 13% 6%;
   /* ================================ Box Shadow Start =============================== */
     --box-shadow: 0px 2px 15px hsl(var(--black) / 0.05);
@@ -9501,4 +9501,284 @@ body:has(.header-three__rail:hover) .new-item__next {
 }
 
 /* ======================= Header Three End ======================= */
+/* ======================  Reality-show Section Start  ======================*/
+.reality__card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border-color));
+    position: relative;
+}
+
+.reality__card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.reality__card:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.08);
+}
+
+/* ======================  Reality-show Section End  ======================*/
+.realitySwiper {
+    position: relative;
+}
+
+.realitySwiper-prev,
+.realitySwiper-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.realitySwiper-prev {
+    left: 15px;
+}
+
+.realitySwiper-next {
+    right: 15px;
+}
+
+.realitySwiper-prev:hover,
+.realitySwiper-next:hover {
+    background: hsl(var(--white));
+    color: hsl(var(--black));
+    transform: translateY(-50%) scale(1.08);
+}
+
+.realitySwiper-prev.swiper-button-disabled,
+.realitySwiper-next.swiper-button-disabled {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ====================== Live Section Start ====================== */
+.live__card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid hsl(var(--white)/0.11);
+    border-radius: 18px;
+    color: hsl(var(--white));
+    background: #0e1016;
+    box-shadow: 0 16px 36px hsl(var(--black)/0.32);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.live__card::after {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px hsl(var(--white)/0.025);
+    content: "";
+    pointer-events: none;
+}
+
+.live__card:hover {
+    color: hsl(var(--white));
+    border-color: hsl(var(--base)/0.48);
+    box-shadow: 0 24px 50px hsl(var(--black)/0.5), 0 0 26px hsl(var(--base)/0.09);
+}
+
+.live__card:hover .live__media img {
+    transform: translateX(-50%) scale(1.06);
+    filter: brightness(0.8) saturate(1.1);
+}
+
+.live__card:hover .live__shine {
+    opacity: 1;
+    transform: translateX(110%) rotate(18deg);
+}
+
+.live__card:hover .live__play {
+    background: hsl(var(--base));
+    box-shadow: 0 8px 24px hsl(var(--base)/0.4);
+    transform: scale(1.08);
+}
+
+.live__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4/3.2;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, hsl(var(--base)/0.13), transparent 42%), linear-gradient(145deg, #11141d, #170c0d);
+}
+
+.live__media::after {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 42%;
+    background: linear-gradient(transparent, #0e1016);
+    content: "";
+    pointer-events: none;
+}
+
+.live__media img {
+    position: absolute;
+    z-index: 1;
+    top: -12%;
+    left: 50%;
+    width: 90%;
+    height: auto;
+    filter: brightness(0.96) saturate(1.05);
+    transform: translateX(-50%);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.live__shine {
+    position: absolute;
+    z-index: 3;
+    top: -35%;
+    left: -55%;
+    width: 34%;
+    height: 170%;
+    background: linear-gradient(90deg, transparent, hsl(var(--white)/0.13), transparent);
+    opacity: 0;
+    transform: rotate(18deg);
+    transition: transform 0.75s ease, opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.live__badge {
+    position: absolute;
+    z-index: 4;
+    top: 15px;
+    left: 15px;
+    display: inline-flex;
+    height: 29px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid hsl(var(--base)/0.55);
+    border-radius: 30px;
+    background: rgba(82, 15, 20, 0.82);
+    box-shadow: 0 5px 18px hsl(var(--base)/0.2);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+}
+
+.live__badge i {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: hsl(var(--white));
+    box-shadow: 0 0 9px hsl(var(--white));
+}
+
+.live__badge i::after {
+    position: absolute;
+    inset: -4px;
+    border: 1px solid hsl(var(--white)/0.42);
+    border-radius: inherit;
+    content: "";
+    animation: livePulse 1.8s ease-out infinite;
+}
+
+.live__content {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: -22px;
+    padding: 18px;
+    background: linear-gradient(180deg, rgba(14, 16, 22, 0.25), #0e1016);
+}
+
+.live__info {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.live__info strong {
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.live__info small {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: hsl(var(--white)/0.55);
+    font-size: 11px;
+}
+
+.live__info small i {
+    width: 5px;
+    height: 5px;
+    margin-left: 2px;
+    border-radius: 50%;
+    background: hsl(var(--base));
+    box-shadow: 0 0 7px hsl(var(--base));
+}
+
+.live__play {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+    border: 1px solid hsl(var(--base)/0.38);
+    border-radius: 50%;
+    color: hsl(var(--white));
+    background: hsl(var(--base)/0.18);
+    font-size: 13px;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes livePulse {
+    from {
+        opacity: 0.75;
+        transform: scale(0.65);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.65);
+    }
+}
+
+@media (max-width: 575px) {
+    .live__content {
+        min-height: 74px;
+        padding: 15px;
+    }
+
+    .live__info strong {
+        font-size: 15px;
+    }
+}
+/* ====================== Live Section End ====================== */
 /*# sourceMappingURL=main.css.map */
