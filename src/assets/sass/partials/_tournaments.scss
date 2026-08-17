@@ -1,0 +1,173 @@
+/* ======================  Tournaments Section Start  ======================*/
+.tournaments {
+    &__card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        border: 1px solid hsl(var(--white) / .12);
+        border-radius: 18px;
+        color: hsl(var(--white));
+        background: hsl(var(--section-bg));
+        box-shadow: 0 12px 28px hsl(var(--black) / .22);
+        isolation: isolate;
+        transition: border-color .35s ease, box-shadow .4s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+
+        &::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: linear-gradient(180deg, hsl(var(--black) / .05) 14%, hsl(var(--black) / .5) 56%, hsl(var(--black) / .94) 100%);
+            content: '';
+            opacity: .55;
+            transition: opacity .4s ease, background .4s ease;
+        }
+
+        &::after {
+            position: absolute;
+            z-index: 1;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(125deg, hsl(var(--base) / .4), transparent 48%);
+            content: '';
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: hsl(var(--white));
+            border-color: hsl(var(--base) / .7);
+            box-shadow: 0 20px 42px hsl(var(--black) / .48), 0 0 0 3px hsl(var(--base) / .1);
+            outline: 0;
+
+
+            &::before {
+                opacity: 1;
+                background: linear-gradient(180deg, hsl(var(--black) / .25), hsl(var(--black) / .96));
+            }
+
+            &::after {
+                opacity: 1;
+            }
+
+            .tournaments__card__media img {
+                transform: scale(1.08);
+            }
+
+            .tournaments__card__content {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .tournaments__card__action {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        &__media {
+            display: block;
+            aspect-ratio: 5 / 4;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+            }
+        }
+
+        &__content {
+            position: absolute;
+            z-index: 2;
+            right: 22px;
+            bottom: 20px;
+            left: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .32s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
+
+            strong {
+                font-size: clamp(18px, 1.4vw, 24px);
+                font-weight: 700;
+                line-height: 1.15;
+            }
+        }
+
+        &__eyebrow {
+            display: inline-flex;
+            padding: 5px 9px;
+            border-radius: 4px;
+            color: hsl(var(--white));
+            background: hsl(var(--base));
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .09em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        &__action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+            color: hsl(var(--white) / .82);
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity .3s ease .08s, transform .35s ease .08s;
+
+            i {
+                font-size: 17px;
+                transition: transform .25s ease;
+            }
+        }
+
+        &:hover &__action i,
+        &:focus-visible &__action i {
+            transform: translateX(4px);
+        }
+    }
+
+    @media (max-width: 575px) {
+        &__card {
+            border-radius: 13px;
+
+            &__content {
+                right: 15px;
+                bottom: 15px;
+                left: 15px;
+                gap: 6px;
+            }
+
+            &__content strong {
+                font-size: 17px;
+            }
+        }
+    }
+
+    @media (hover: none) {
+        &__card {
+            &::before {
+                opacity: .86;
+            }
+
+            &__content,
+            &__action {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+}
+
+/* ======================  Tournaments Section End  ======================*/

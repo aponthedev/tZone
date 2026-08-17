@@ -1,10 +1,10 @@
 @charset "UTF-8";
 /* Font Family*/
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 /* ========================= Css Variables Start ======================== */
 :root {
   /* Font Family */
-    --heading-font: "Oswald", sans-serif;
+    --heading-font: "ABeeZee", sans-serif;
     --body-font: "Inter", sans-serif;
   /* ========================= Theme Color Start ============================= */
     --base-h: 358;
@@ -577,7 +577,7 @@ button:focus {
 }
 
 .section-heading__title {
-    font-size: 80px;
+    font-size: 40px;
     margin-bottom: 0;
 }
 
@@ -8715,10 +8715,13 @@ input[type=number] {
     padding: 24px;
     border: 1px solid hsl(var(--white)/0.1);
     border-radius: 20px;
+    transition: 0.3s ease;
 }
 
 .category-card:hover .category-card__icon {
     animation: category-icon-bounce 0.6s ease;
+    color: hsl(var(--white));
+    background-color: hsl(var(--base));
 }
 
 .category-card__icon {
@@ -8727,8 +8730,7 @@ input[type=number] {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: hsl(var(--white)/0.1);
-    border: 1px solid hsl(var(--white)/0.2);
+    border: 1px solid hsl(var(--base)/0.1);
     border-radius: 10px;
     margin: auto;
     color: hsl(var(--white));
@@ -8740,7 +8742,7 @@ input[type=number] {
 }
 
 .category-card__title {
-    font-size: 40px;
+    font-size: 20px;
     margin-bottom: 0;
     margin-top: 24px;
 }
@@ -9781,4 +9783,398 @@ body:has(.header-three__rail:hover) .new-item__next {
     }
 }
 /* ====================== Live Section End ====================== */
+/* ======================  Add Section Start  ======================*/
+.add__wrap__video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid hsl(var(--border-color));
+}
+
+.add__content__button {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.add__content__title {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.add__content__deg {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: hsl(var(--white)/0.8);
+}
+
+.add__content__desc {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: hsl(var(--body-color));
+}
+
+/* ======================  Add Section End  ======================*/
+/* ======================  Series Section Start  ======================*/
+.series__card {
+    border-radius: 20px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.series__card__wrap {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.series__card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.series__card:hover img {
+    transform: scale(1.02);
+}
+
+.series__card__wrap {
+    display: flex;
+    gap: 20px;
+}
+
+.series__card__wrap .series__card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.series__card__wrap .series__card img {
+    width: 100%;
+    display: block;
+}
+
+.series__card__wrap .series__card:last-child::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: hsl(var(--black)/0.75);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: 0.35s ease;
+    z-index: 1;
+}
+
+.series__card__wrap .series__card:last-child::after {
+    content: "\f06e  View All";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 400;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(10px);
+    color: hsl(var(--white));
+    font-size: 20px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: 0.35s ease;
+    z-index: 2;
+}
+
+.series__card__wrap .series__card:last-child:hover::before {
+    opacity: 1;
+}
+
+.series__card__wrap .series__card:last-child:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0);
+}
+
+/* ======================  Series Section End  ======================*/
+/* ====================== Season Episode Slider Start ====================== */
+.season {
+    overflow: hidden;
+    background: hsl(var(--black));
+}
+
+.season__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.season__title {
+    margin: 0;
+    color: hsl(var(--white));
+    font-size: clamp(18px, 1.35vw, 24px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.season__slider {
+    overflow: hidden;
+}
+
+.season__card {
+    position: relative;
+    display: block;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    border-radius: 7px;
+    color: hsl(var(--white));
+    background: hsl(var(--section-bg));
+    isolation: isolate;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.season__card::after {
+    position: absolute;
+    z-index: 1;
+    inset: 42% 0 0;
+    content: "";
+    background: linear-gradient(180deg, transparent 24%, hsl(var(--black)/0.76) 100%);
+    pointer-events: none;
+}
+
+.season__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.season__card:hover {
+    color: hsl(var(--white));
+    box-shadow: 0 14px 28px hsl(var(--black)/0.52);
+    transform: translateY(-6px);
+}
+
+.season__card:hover img {
+    transform: scale(1.045);
+}
+
+.season__brand {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    color: #ffe500;
+    background: hsl(var(--black)/0.86);
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.season__episode {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 14px;
+    left: 12px;
+    color: hsl(var(--white));
+    font-size: clamp(26px, 2.6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    text-align: center;
+    text-shadow: 0 2px 12px hsl(var(--black)/0.45);
+}
+
+@media (max-width: 575px) {
+    .season__header {
+        margin-bottom: 14px;
+    }
+
+    .season__brand {
+        width: 25px;
+        height: 25px;
+        font-size: 15px;
+    }
+
+    .season__episode {
+        right: 7px;
+        bottom: 9px;
+        left: 7px;
+        font-size: 28px;
+    }
+}
+
+/* ======================= Season Episode Slider End ======================= */
+/* ======================  Tournaments Section Start  ======================*/
+.tournaments__card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid hsl(var(--white)/0.12);
+    border-radius: 18px;
+    color: hsl(var(--white));
+    background: hsl(var(--section-bg));
+    box-shadow: 0 12px 28px hsl(var(--black)/0.22);
+    isolation: isolate;
+    transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tournaments__card::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(180deg, hsl(var(--black)/0.05) 14%, hsl(var(--black)/0.5) 56%, hsl(var(--black)/0.94) 100%);
+    content: "";
+    opacity: 0.55;
+    transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+.tournaments__card::after {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(125deg, hsl(var(--base)/0.4), transparent 48%);
+    content: "";
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tournaments__card:hover, .tournaments__card:focus-visible {
+    color: hsl(var(--white));
+    border-color: hsl(var(--base)/0.7);
+    box-shadow: 0 20px 42px hsl(var(--black)/0.48), 0 0 0 3px hsl(var(--base)/0.1);
+    outline: 0;
+}
+
+.tournaments__card:hover::before, .tournaments__card:focus-visible::before {
+    opacity: 1;
+    background: linear-gradient(180deg, hsl(var(--black)/0.25), hsl(var(--black)/0.96));
+}
+
+.tournaments__card:hover::after, .tournaments__card:focus-visible::after {
+    opacity: 1;
+}
+
+.tournaments__card:hover .tournaments__card__media img, .tournaments__card:focus-visible .tournaments__card__media img {
+    transform: scale(1.08);
+}
+
+.tournaments__card:hover .tournaments__card__content, .tournaments__card:focus-visible .tournaments__card__content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tournaments__card:hover .tournaments__card__action, .tournaments__card:focus-visible .tournaments__card__action {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tournaments__card__media {
+    display: block;
+    aspect-ratio: 5/4;
+    overflow: hidden;
+}
+
+.tournaments__card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tournaments__card__content {
+    position: absolute;
+    z-index: 2;
+    right: 22px;
+    bottom: 20px;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.32s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tournaments__card__content strong {
+    font-size: clamp(18px, 1.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.tournaments__card__eyebrow {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 4px;
+    color: hsl(var(--white));
+    background: hsl(var(--base));
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.tournaments__card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    color: hsl(var(--white)/0.82);
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease 0.08s, transform 0.35s ease 0.08s;
+}
+
+.tournaments__card__action i {
+    font-size: 17px;
+    transition: transform 0.25s ease;
+}
+
+.tournaments__card:hover .tournaments__card__action i, .tournaments__card:focus-visible .tournaments__card__action i {
+    transform: translateX(4px);
+}
+
+@media (max-width: 575px) {
+    .tournaments__card {
+        border-radius: 13px;
+    }
+
+    .tournaments__card__content {
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        gap: 6px;
+    }
+
+    .tournaments__card__content strong {
+        font-size: 17px;
+    }
+}
+
+@media (hover: none) {
+    .tournaments__card::before {
+        opacity: 0.86;
+    }
+
+    .tournaments__card__content, .tournaments__card__action {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================  Tournaments Section End  ======================*/
 /*# sourceMappingURL=main.css.map */

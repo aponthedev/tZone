@@ -1,0 +1,89 @@
+/* ======================  Series Section Start  ======================*/
+.series {
+    &__card {
+        border-radius: 20px;
+        overflow: hidden;
+        width: 100%;
+
+        &__wrap {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        &:hover {
+            img {
+                transform: scale(1.02);
+            }
+        }
+    }
+}
+
+.series__card__wrap {
+    display: flex;
+    gap: 20px;
+
+    .series__card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        border-radius: 12px;
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        &:last-child {
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: hsl(var(--black) / 0.75);
+                backdrop-filter: blur(10px);
+                opacity: 0;
+                transition: 0.35s ease;
+                z-index: 1;
+            }
+
+          &::after {
+   content: "\f06e  View All";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 400;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(10px);
+
+    color: hsl(var(--white));
+    font-size: 20px;
+    white-space: nowrap;
+
+    opacity: 0;
+    transition: 0.35s ease;
+    z-index: 2;
+}
+
+            &:hover {
+                &::before {
+                    opacity: 1;
+                }
+
+                &::after {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) translateY(0);
+                }
+            }
+        }
+    }
+}
+
+/* ======================  Series Section End  ======================*/

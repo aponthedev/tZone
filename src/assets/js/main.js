@@ -468,6 +468,41 @@
   }
   // ========================== New Item Swiper End ==========================
 
+  // ======================== Season Episode Swiper Start ===================
+  if ($('.season__slider').length) {
+    new Swiper('.season__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+      breakpoints: {
+        1600: { slidesPerView: 6, spaceBetween: 16 },
+        1200: { slidesPerView: 5, spaceBetween: 16 },
+        992: { slidesPerView: 4, spaceBetween: 16 },
+        768: { slidesPerView: 3, spaceBetween: 16 },
+        576: { slidesPerView: 2, spaceBetween: 15 },
+        320: { slidesPerView: 2, spaceBetween: 12 },
+      },
+    });
+
+  }
+  // ========================= Season Episode Swiper End ====================
+
+  // ========================= Tournament Swiper Start ======================
+  if ($('.tournamentSwiper').length) {
+    new Swiper('.tournamentSwiper', {
+      slidesPerView: 1.15,
+      spaceBetween: 16,
+      speed: 650,
+      grabCursor: true,
+      breakpoints: {
+        576: { slidesPerView: 2, spaceBetween: 16 },
+        768: { slidesPerView: 3, spaceBetween: 18 },
+        992: { slidesPerView: 4, spaceBetween: 20 },
+      },
+    });
+  }
+  // ========================== Tournament Swiper End =======================
+
   // ========================= New Item Hover Preview Start =================
   if (false && $('.new-item__card').length) {
     const previewCopy = {
