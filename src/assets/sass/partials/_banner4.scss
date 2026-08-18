@@ -9,7 +9,10 @@
     background: hsl(var(--black));
 
     &__slider,
-    &__slide { width: 100%; height: 100%; }
+    &__slide {
+        width: 100%;
+        height: 100%;
+    }
 
     &__slide {
         position: relative;
@@ -44,7 +47,8 @@
         transform: translateY(24px);
         transition: opacity .7s ease .2s, transform .7s ease .2s;
 
-        h1, h2 {
+        h1,
+        h2 {
             margin: 14px 0 18px;
             color: hsl(var(--white));
             font-family: var(--heading-font);
@@ -65,7 +69,10 @@
         }
     }
 
-    .swiper-slide-active &__content { opacity: 1; transform: translateY(0); }
+    .swiper-slide-active &__content {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
     &__brand {
         display: inline-flex;
@@ -77,7 +84,13 @@
         letter-spacing: .16em;
         text-transform: uppercase;
 
-        img { width: 25px; height: 25px; padding: 3px; border-radius: 7px; background: hsl(var(--white)); }
+        img {
+            width: 25px;
+            height: 25px;
+            padding: 3px;
+            border-radius: 7px;
+            background: hsl(var(--white));
+        }
     }
 
     &__meta {
@@ -89,8 +102,24 @@
         font-size: 13px;
         font-weight: 600;
 
-        span + span::before { display: inline-block; width: 4px; height: 4px; margin: 0 10px 2px 0; content: ""; border-radius: 50%; background: hsl(var(--white) / .42); }
-        b { padding: 3px 7px; border: 1px solid hsl(var(--white) / .3); border-radius: 4px; color: hsl(var(--white)); font-size: 11px; line-height: 1; }
+        span+span::before {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            margin: 0 10px 2px 0;
+            content: "";
+            border-radius: 50%;
+            background: hsl(var(--white) / .42);
+        }
+
+        b {
+            padding: 3px 7px;
+            border: 1px solid hsl(var(--white) / .3);
+            border-radius: 4px;
+            color: hsl(var(--white));
+            font-size: 11px;
+            line-height: 1;
+        }
     }
 
     &__actions {
@@ -112,7 +141,11 @@
             backdrop-filter: blur(8px);
             transition: .3s;
 
-            &:hover { border-color: hsl(var(--base)); background: hsl(var(--base)); transform: rotate(90deg); }
+            &:hover {
+                border-color: hsl(var(--base));
+                background: hsl(var(--base));
+                transform: rotate(90deg);
+            }
         }
     }
 
@@ -132,8 +165,15 @@
         text-transform: uppercase;
         transition: .3s;
 
-        i { font-size: 20px; }
-        &:hover { color: hsl(var(--base)); background: hsl(var(--white)); transform: translateY(-2px); }
+        i {
+            font-size: 20px;
+        }
+
+        &:hover {
+            color: hsl(var(--base));
+            background: hsl(var(--white));
+            transform: translateY(-2px);
+        }
     }
 
     &__footer {
@@ -154,8 +194,20 @@
         gap: 8px;
         pointer-events: auto;
 
-        .swiper-pagination-bullet { width: 30px; height: 3px; margin: 0 !important; border-radius: 20px; opacity: 1; background: hsl(var(--white) / .28); transition: .35s; }
-        .swiper-pagination-bullet-active { width: 62px; background: hsl(var(--base)); }
+        .swiper-pagination-bullet {
+            width: 30px;
+            height: 3px;
+            margin: 0 !important;
+            border-radius: 20px;
+            opacity: 1;
+            background: hsl(var(--white) / .28);
+            transition: .35s;
+        }
+
+        .swiper-pagination-bullet-active {
+            width: 62px;
+            background: hsl(var(--base));
+        }
     }
 
     &__controls {
@@ -163,20 +215,67 @@
         gap: 9px;
         pointer-events: auto;
 
-        button { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid hsl(var(--white) / .2); border-radius: 50%; color: hsl(var(--white)); background: hsl(var(--black) / .32); font-size: 19px; backdrop-filter: blur(10px); transition: .3s; }
-        button:hover { border-color: hsl(var(--base)); background: hsl(var(--base)); }
+        button {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid hsl(var(--white) / .2);
+            border-radius: 50%;
+            color: hsl(var(--white));
+            background: hsl(var(--black) / .32);
+            font-size: 19px;
+            backdrop-filter: blur(10px);
+            transition: .3s;
+        }
+
+        button:hover {
+            border-color: hsl(var(--base));
+            background: hsl(var(--base));
+        }
     }
 
     @media (max-width: 767px) {
         min-height: 620px;
         height: 82svh;
-        &__slide::before { background: linear-gradient(90deg, hsl(var(--black) / .88), hsl(var(--black) / .28)), linear-gradient(0deg, hsl(var(--black) / .92), transparent 65%); }
-        &__image { object-position: 62% center; }
-        &__content { width: calc(100% - 36px); margin-left: 18px; padding-top: 20px; }
-        &__content h1, &__content h2 { font-size: clamp(48px, 16vw, 72px); }
-        &__content p { display: -webkit-box; overflow: hidden; font-size: 13px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-        &__footer { right: 18px; bottom: 20px; left: 18px; }
-        &__controls { display: none; }
+
+        &__slide::before {
+            background: linear-gradient(90deg, hsl(var(--black) / .88), hsl(var(--black) / .28)), linear-gradient(0deg, hsl(var(--black) / .92), transparent 65%);
+        }
+
+        &__image {
+            object-position: 62% center;
+        }
+
+        &__content {
+            width: calc(100% - 36px);
+            margin-left: 18px;
+            padding-top: 20px;
+        }
+
+        &__content h1,
+        &__content h2 {
+            font-size: clamp(48px, 16vw, 72px);
+        }
+
+        &__content p {
+            display: -webkit-box;
+            overflow: hidden;
+            font-size: 13px;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+
+        &__footer {
+            right: 18px;
+            bottom: 20px;
+            left: 18px;
+        }
+
+        &__controls {
+            display: none;
+        }
     }
 }
+
 /* ======================= Banner Four End ======================= */

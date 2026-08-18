@@ -34,7 +34,7 @@
   });
   //============================ Scroll To Top Js End ========================
 
-   // ============================ Smooth Scroll Start ============================
+  // ============================ Smooth Scroll Start ============================
   $(document).ready(function () {
     initializeLenis();
     if (typeof initializeBannerGsapAnimation === 'function') {
@@ -486,6 +486,88 @@
 
   }
   // ========================= Season Episode Swiper End ====================
+  // ======================== Season Episode Swiper Start ===================
+if ($('.ten-item__slider').length) {
+  new Swiper('.ten-item__slider', {
+    slidesPerView: 6,
+    spaceBetween: 16,
+    grabCursor: true,
+
+    navigation: {
+      nextEl: '.top-ten__next',
+      prevEl: '.top-ten__prev',
+    },
+
+    breakpoints: {
+      1600: {
+        slidesPerView: 6,
+        spaceBetween: 16
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 16
+      },
+      992: {
+        slidesPerView: 4,
+        spaceBetween: 16
+      },
+      768: {
+        slidesPerView: 3,
+        spaceBetween: 16
+      },
+      576: {
+        slidesPerView: 2,
+        spaceBetween: 15
+      },
+      320: {
+        slidesPerView: 2,
+        spaceBetween: 12
+      }
+    }
+  });
+}
+  // ========================= Season Episode Swiper End ====================
+  // ======================== Season Episode Swiper Start ===================
+if ($('.popular-item__slider').length) {
+  new Swiper('.popular-item__slider', {
+    slidesPerView: 6,
+    spaceBetween: 16,
+    grabCursor: true,
+
+    navigation: {
+      nextEl: '.popular-item__next',
+      prevEl: '.popular-item__prev',
+    },
+
+    breakpoints: {
+      1600: {
+        slidesPerView: 6,
+        spaceBetween: 16
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 16
+      },
+      992: {
+        slidesPerView: 4,
+        spaceBetween: 16
+      },
+      768: {
+        slidesPerView: 3,
+        spaceBetween: 16
+      },
+      576: {
+        slidesPerView: 2,
+        spaceBetween: 15
+      },
+      320: {
+        slidesPerView: 2,
+        spaceBetween: 12
+      }
+    }
+  });
+}
+  // ========================= Season Episode Swiper End ====================
 
   // ========================= Tournament Swiper Start ======================
   if ($('.tournamentSwiper').length) {
@@ -504,91 +586,91 @@
   // ========================== Tournament Swiper End =======================
 
   // ========================= New Item Hover Preview Start =================
-  if (false && $('.new-item__card').length) {
-    const previewCopy = {
-      'new1.png': { title: 'Adam Dulal', description: 'A heartfelt Bengali drama about ordinary lives, unexpected choices and the relationships that hold everything together.' },
-      'new2.png': { title: 'Jackpot', description: 'A twist-filled comedy where one lucky break sends a group of unlikely dreamers into complete chaos.' },
-      'new3.png': { title: 'Bachelor Point Season 5', description: 'The bachelors return with new friendships, bigger problems and the everyday comedy audiences love.' },
-      'new4.png': { title: "It’s Back", description: 'A spectacular comeback story filled with courage, competition and one final chance to reclaim glory.' },
-      'new5.png': { title: 'Bachelor Point', description: 'Friendship, football and hilarious misadventures collide in this energetic ensemble favorite.' },
-      'new6.png': { title: 'Office Prem', description: 'An unexpected workplace romance grows through awkward moments, hidden feelings and everyday office life.' },
-    };
-    const preview = $(`
-      <aside class="new-item-preview" aria-hidden="true">
-        <div class="new-item-preview__media"><img src="" alt=""></div>
-        <div class="new-item-preview__body">
-          <div class="new-item-preview__toolbar">
-            <a class="new-item-preview__play" href="#" aria-label="Play"><i class="las la-play"></i></a>
-            <button type="button" aria-label="Add to list"><i class="las la-plus"></i></button>
-            <button type="button" aria-label="Share"><i class="las la-share-alt"></i></button>
-            <span class="new-item-preview__type">Film</span>
-          </div>
-          <h3 class="new-item-preview__title"></h3>
-          <div class="new-item-preview__meta"><span class="year"></span><span class="quality"></span><span class="rating"></span></div>
-          <p class="new-item-preview__description"></p>
-        </div>
-      </aside>
-    `).appendTo('body');
-    let previewTimer;
-    let activeCard = null;
+  // if (false && $('.new-item__card').length) {
+  //   const previewCopy = {
+  //     'new1.png': { title: 'Adam Dulal', description: 'A heartfelt Bengali drama about ordinary lives, unexpected choices and the relationships that hold everything together.' },
+  //     'new2.png': { title: 'Jackpot', description: 'A twist-filled comedy where one lucky break sends a group of unlikely dreamers into complete chaos.' },
+  //     'new3.png': { title: 'Bachelor Point Season 5', description: 'The bachelors return with new friendships, bigger problems and the everyday comedy audiences love.' },
+  //     'new4.png': { title: "It’s Back", description: 'A spectacular comeback story filled with courage, competition and one final chance to reclaim glory.' },
+  //     'new5.png': { title: 'Bachelor Point', description: 'Friendship, football and hilarious misadventures collide in this energetic ensemble favorite.' },
+  //     'new6.png': { title: 'Office Prem', description: 'An unexpected workplace romance grows through awkward moments, hidden feelings and everyday office life.' },
+  //   };
+  //   const preview = $(`
+  //     <aside class="new-item-preview" aria-hidden="true">
+  //       <div class="new-item-preview__media"><img src="" alt=""></div>
+  //       <div class="new-item-preview__body">
+  //         <div class="new-item-preview__toolbar">
+  //           <a class="new-item-preview__play" href="#" aria-label="Play"><i class="las la-play"></i></a>
+  //           <button type="button" aria-label="Add to list"><i class="las la-plus"></i></button>
+  //           <button type="button" aria-label="Share"><i class="las la-share-alt"></i></button>
+  //           <span class="new-item-preview__type">Film</span>
+  //         </div>
+  //         <h3 class="new-item-preview__title"></h3>
+  //         <div class="new-item-preview__meta"><span class="year"></span><span class="quality"></span><span class="rating"></span></div>
+  //         <p class="new-item-preview__description"></p>
+  //       </div>
+  //     </aside>
+  //   `).appendTo('body');
+  //   let previewTimer;
+  //   let activeCard = null;
 
-    const hidePreview = function () {
-      window.clearTimeout(previewTimer);
-      previewTimer = window.setTimeout(function () {
-        preview.removeClass('is-visible').attr('aria-hidden', 'true');
-        activeCard = null;
-      }, 150);
-    };
+  //   const hidePreview = function () {
+  //     window.clearTimeout(previewTimer);
+  //     previewTimer = window.setTimeout(function () {
+  //       preview.removeClass('is-visible').attr('aria-hidden', 'true');
+  //       activeCard = null;
+  //     }, 150);
+  //   };
 
-    const placePreview = function (card) {
-      const rect = card[0].getBoundingClientRect();
-      const previewWidth = Math.min(390, window.innerWidth - 24);
-      const estimatedHeight = 355;
-      const left = Math.max(12, Math.min(window.innerWidth - previewWidth - 12, rect.left + (rect.width - previewWidth) / 2));
-      let top = rect.top - estimatedHeight - 14;
-      let origin = 'center bottom';
-      if (top < 12) {
-        top = Math.min(window.innerHeight - estimatedHeight - 12, rect.bottom + 14);
-        origin = 'center top';
-      }
-      preview.css({ left: left, top: Math.max(12, top), transformOrigin: origin });
-    };
+  //   const placePreview = function (card) {
+  //     const rect = card[0].getBoundingClientRect();
+  //     const previewWidth = Math.min(390, window.innerWidth - 24);
+  //     const estimatedHeight = 355;
+  //     const left = Math.max(12, Math.min(window.innerWidth - previewWidth - 12, rect.left + (rect.width - previewWidth) / 2));
+  //     let top = rect.top - estimatedHeight - 14;
+  //     let origin = 'center bottom';
+  //     if (top < 12) {
+  //       top = Math.min(window.innerHeight - estimatedHeight - 12, rect.bottom + 14);
+  //       origin = 'center top';
+  //     }
+  //     preview.css({ left: left, top: Math.max(12, top), transformOrigin: origin });
+  //   };
 
-    $(document).on('mouseenter', '.new-item__card', function () {
-      const card = $(this);
-      const image = card.find('.new-item__card__image img');
-      const src = image.attr('src') || '';
-      const fileName = src.split('/').pop();
-      const copy = previewCopy[fileName] || {};
-      const fallbackTitle = (image.attr('alt') || 'Featured title').replace(/\s+poster$/i, '');
-      const meta = card.find('.new-item__card__meta > span');
+  //   $(document).on('mouseenter', '.new-item__card', function () {
+  //     const card = $(this);
+  //     const image = card.find('.new-item__card__image img');
+  //     const src = image.attr('src') || '';
+  //     const fileName = src.split('/').pop();
+  //     const copy = previewCopy[fileName] || {};
+  //     const fallbackTitle = (image.attr('alt') || 'Featured title').replace(/\s+poster$/i, '');
+  //     const meta = card.find('.new-item__card__meta > span');
 
-      window.clearTimeout(previewTimer);
-      activeCard = card[0];
-      preview.find('.new-item-preview__media img').attr({ src: src, alt: (copy.title || fallbackTitle) + ' preview' });
-      preview.find('.new-item-preview__title').text(copy.title || fallbackTitle);
-      preview.find('.new-item-preview__description').text(copy.description || 'Discover this featured title, now streaming on Tzone.');
-      preview.find('.year').text(meta.eq(0).text());
-      preview.find('.quality').text(card.find('.new-item__card__quality').text());
-      preview.find('.rating').html('<i class="fas fa-star"></i> ' + card.find('.new-item__card__rating').text().trim());
-      placePreview(card);
+  //     window.clearTimeout(previewTimer);
+  //     activeCard = card[0];
+  //     preview.find('.new-item-preview__media img').attr({ src: src, alt: (copy.title || fallbackTitle) + ' preview' });
+  //     preview.find('.new-item-preview__title').text(copy.title || fallbackTitle);
+  //     preview.find('.new-item-preview__description').text(copy.description || 'Discover this featured title, now streaming on Tzone.');
+  //     preview.find('.year').text(meta.eq(0).text());
+  //     preview.find('.quality').text(card.find('.new-item__card__quality').text());
+  //     preview.find('.rating').html('<i class="fas fa-star"></i> ' + card.find('.new-item__card__rating').text().trim());
+  //     placePreview(card);
 
-      previewTimer = window.setTimeout(function () {
-        if (activeCard === card[0]) {
-          preview.addClass('is-visible').attr('aria-hidden', 'false');
-        }
-      }, 100);
-    });
+  //     previewTimer = window.setTimeout(function () {
+  //       if (activeCard === card[0]) {
+  //         preview.addClass('is-visible').attr('aria-hidden', 'false');
+  //       }
+  //     }, 100);
+  //   });
 
-    $(document).on('mouseleave', '.new-item__card', hidePreview);
-    preview.on('mouseenter', function () { window.clearTimeout(previewTimer); });
-    preview.on('mouseleave', hidePreview);
-    $(window).on('scroll resize', function () {
-      preview.removeClass('is-visible').attr('aria-hidden', 'true');
-      activeCard = null;
-    });
-    preview.on('click', 'a, button', function (event) { event.preventDefault(); });
-  }
+  //   $(document).on('mouseleave', '.new-item__card', hidePreview);
+  //   preview.on('mouseenter', function () { window.clearTimeout(previewTimer); });
+  //   preview.on('mouseleave', hidePreview);
+  //   $(window).on('scroll resize', function () {
+  //     preview.removeClass('is-visible').attr('aria-hidden', 'true');
+  //     activeCard = null;
+  //   });
+  //   preview.on('click', 'a, button', function (event) { event.preventDefault(); });
+  // }
   // ========================== New Item Hover Preview End ==================
 
   // ========================= Category Swiper Start =========================
@@ -850,98 +932,141 @@
   // ========================= Scroll Reveal Js End ===================
   // ========================= Reality-Show Js start ===================
 
- var swiper = new Swiper('.realitySwiper', {
+  var swiper = new Swiper('.realitySwiper', {
     slidesPerView: 6,
     spaceBetween: 16,
 
     navigation: {
-        nextEl: '.realitySwiper-next',
-        prevEl: '.realitySwiper-prev',
+      nextEl: '.realitySwiper-next',
+      prevEl: '.realitySwiper-prev',
     },
 
     pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
+      el: '.swiper-pagination',
+      clickable: true,
     },
 
     breakpoints: {
-        1600: {
-            slidesPerView: 6,
-           
-        },
+      1600: {
+        slidesPerView: 6,
 
-        1200: {
-            slidesPerView: 5,
-          
-        },
+      },
 
-        992: {
-            slidesPerView: 4,
-           
-        },
+      1200: {
+        slidesPerView: 5,
 
-        768: {
-            slidesPerView: 3,
-           
-        },
+      },
 
-        576: {
-            slidesPerView: 2,
-            spaceBetween: 15,
-        },
+      992: {
+        slidesPerView: 4,
 
-        320: {
-            slidesPerView: 2,
-            spaceBetween: 12,
-        }
+      },
+
+      768: {
+        slidesPerView: 3,
+
+      },
+
+      576: {
+        slidesPerView: 2,
+        spaceBetween: 15,
+      },
+
+      320: {
+        slidesPerView: 2,
+        spaceBetween: 12,
+      }
     }
-});
+  });
   // ========================= Reality-Show Js End ===================
   // ========================= live Js start ===================
   var swiper = new Swiper('.liveSwiper', {
     slidesPerView: 5,
-    spaceBetween: 30,
+    spaceBetween: 20,
 
     navigation: {
-        nextEl: '.realitySwiper-next',
-        prevEl: '.realitySwiper-prev',
+      nextEl: '.realitySwiper-next',
+      prevEl: '.realitySwiper-prev',
     },
 
     pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
+      el: '.swiper-pagination',
+      clickable: true,
     },
 
     breakpoints: {
-     
 
-        1200: {
-            slidesPerView: 5,
-            spaceBetween: 25,
-        },
 
-        992: {
-            slidesPerView: 4,
-            spaceBetween: 20,
-        },
+      1200: {
+        slidesPerView: 5,
 
-        768: {
-            slidesPerView: 3,
-            spaceBetween: 20,
-        },
+      },
 
-        576: {
-            slidesPerView: 2,
-            spaceBetween: 15,
-        },
+      992: {
+        slidesPerView: 4,
 
-        320: {
-            slidesPerView: 2,
-            spaceBetween: 12,
-        }
+      },
+
+      768: {
+        slidesPerView: 3,
+
+      },
+
+      576: {
+        slidesPerView: 2,
+        spaceBetween: 15,
+      },
+
+      320: {
+        slidesPerView: 2,
+        spaceBetween: 12,
+      }
     }
-});
+  });
   // ========================= live Js End ===================
+  // ========================= free-item__slider start ===================
+  var swiper = new Swiper('.free-item__slider', {
+    slidesPerView: 6,
+    spaceBetween: 20,
+
+    navigation: {
+      nextEl: '.free-item__next',
+      prevEl: '.free-item__prev',
+    },
+
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+
+    breakpoints: {
+      1200: {
+        slidesPerView: 6,
+
+      },
+
+      992: {
+        slidesPerView: 4,
+
+      },
+
+      768: {
+        slidesPerView: 3,
+
+      },
+
+      576: {
+        slidesPerView: 2,
+        spaceBetween: 15,
+      },
+
+      320: {
+        slidesPerView: 2,
+        spaceBetween: 12,
+      }
+    }
+  });
+  // ========================= free-item Js End ===================
 
 
   // ========================== Table Data Label Js Start =====================
@@ -974,99 +1099,3 @@
   // ========================= Preloader Js End =====================
 
 })(jQuery);
-
-  // ========================= Card Js Start =====================
-const cards = document.querySelectorAll('.new-item__card');
-const modal = document.querySelector('.card__modal');
-
-let activeCard = null;
-let hideTimer = null;
-const hideDelay = 180;
-
-const cancelHide = () => {
-    clearTimeout(hideTimer);
-    hideTimer = null;
-};
-
-const hideModal = () => {
-    cancelHide();
-    hideTimer = setTimeout(() => {
-        if (!modal.matches(':hover') && !activeCard?.matches(':hover')) {
-            modal.classList.remove('is-active');
-            activeCard = null;
-        }
-    }, hideDelay);
-};
-
-if (modal && cards.length) {
-    cards.forEach((card) => {
-
-    card.addEventListener('mouseenter', () => {
-
-        cancelHide();
-
-        if (activeCard !== card) {
-
-            activeCard = card;
-
-            const rect = card.getBoundingClientRect();
-
-            const modalWidth = modal.offsetWidth;
-            const modalHeight = modal.offsetHeight;
-
-            const gap = 15;
-
-            let centerX = rect.left + (rect.width / 2);
-            let centerY = rect.top + (rect.height / 2);
-
-            // Left / Right boundary
-            const minX = modalWidth / 2 + gap;
-            const maxX = window.innerWidth - modalWidth / 2 - gap;
-
-            centerX = Math.max(
-                minX,
-                Math.min(centerX, maxX)
-            );
-
-            // Top / Bottom boundary
-            const minY = modalHeight / 2 + gap;
-            const maxY = window.innerHeight - modalHeight / 2 - gap;
-
-            centerY = Math.max(
-                minY,
-                Math.min(centerY, maxY)
-            );
-
-            modal.style.left = `${centerX}px`;
-            modal.style.top = `${centerY}px`;
-        }
-
-        modal.classList.add('is-active');
-    });
-
-
-    card.addEventListener('mouseleave', () => {
-        hideModal();
-
-    });
-
-    });
-
-
-    modal.addEventListener('mouseenter', () => {
-
-        cancelHide();
-
-        modal.classList.add('is-active');
-
-    });
-
-
-    modal.addEventListener('mouseleave', () => {
-
-        hideModal();
-
-    });
-
-}
-  // ========================= Card Js End =====================
