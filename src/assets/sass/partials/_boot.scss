@@ -1,0 +1,130 @@
+/* ======================  Boot Section Start  ======================*/
+.boot-item {
+    background-color: hsl(var(--black));
+    position: relative;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 38px;
+    }
+
+    &__slider {
+        overflow: hidden;
+        padding: 8px 2px 32px;
+    }
+
+    &__navigation {
+        display: flex;
+        gap: 12px;
+    }
+
+    &__prev,
+    &__next {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        color: hsl(var(--white));
+        font-size: 22px;
+        place-items: center;
+        border: 1px solid hsl(var(--white) / .25);
+        border-radius: 8px;
+        background: hsl(var(--white) / .06);
+        transition: color .3s ease, border-color .3s ease, background .3s ease;
+
+        &:hover {
+            color: hsl(var(--white));
+            border-color: hsl(var(--base));
+            background: hsl(var(--base));
+        }
+
+        &.swiper-button-disabled {
+            cursor: not-allowed;
+            opacity: .35;
+        }
+    }
+
+    &__card {
+        position: relative;
+        display: block;
+        aspect-ratio: 2 / 3;
+        overflow: hidden;
+        color: hsl(var(--white));
+        border: 1px solid hsl(var(--white) / .22);
+        border-radius: 10px;
+        background: hsl(var(--black));
+        box-shadow: 0 14px 30px hsl(var(--black) / .48), inset 0 1px 0 hsl(var(--white) / .1);
+        isolation: isolate;
+        transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+
+
+
+        &:hover {
+            color: hsl(var(--white));
+            border-color: hsl(var(--base) / .62);
+            box-shadow: 0 20px 42px hsl(var(--black) / .62), 0 0 0 3px hsl(var(--warning) / .1);
+            transform: translateY(-7px);
+
+            .boot-item__card__image img {
+                transform: scale(1.06);
+            }
+        }
+
+        &__image {
+            position: absolute;
+            inset: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                transition: transform .5s ease;
+            }
+        }
+
+        &__quality {
+            position: absolute;
+            z-index: 2;
+            top: 0px;
+            height: 40px;
+            right: 13px;
+            padding: 6px;
+            color: hsl(var(--white));
+            font-size: 10px;
+            font-weight: 800;
+            background-color: hsl(var(--base));
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%);
+
+        }
+
+    }
+
+    @media (max-width: 575px) {
+        &__header {
+            margin-bottom: 24px;
+        }
+
+        &__prev,
+        &__next {
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+        }
+
+        &__card {
+            border-radius: 10px;
+
+            &__quality {
+                top: 9px;
+                right: 9px;
+                font-size: 11px;
+            }
+
+        }
+    }
+}
+/* ======================  Boot Section End  ======================*/

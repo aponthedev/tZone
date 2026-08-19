@@ -1,0 +1,147 @@
+/* ======================  Live-tv Section Start  ======================*/
+// .live-tv{
+// &__card{
+//     height: 100%;
+//     width: 100%;
+//     overflow: hidden;
+//     border-radius: 20px;
+  
+    
+
+//   img {
+//         height: 100%;
+//         width: 100%;
+//         object-fit: cover;
+//         border-radius: 20px;
+//         transition: transform 0.5s ease;
+//     }
+
+//     &:hover {
+//         img {
+//             transform: scale(1.08);
+//         }
+//     }
+
+// }
+// }
+.live-tv {
+    &__card {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: hsl(var(--black));
+        isolation: isolate;
+
+        // Image
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: inherit;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        // Dark gradient overlay
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            background: linear-gradient(
+                180deg,
+                hsl(var(--black) / 0.05) 20%,
+                hsl(var(--black) / 0.15) 50%,
+                hsl(var(--black) / 0.75) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        // Play icon
+        &::after {
+            content: "\f04b";
+            font-family: "Line Awesome Free";
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 3;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: hsl(var(--white));
+            background: hsl(var(--base));
+            box-shadow: 0 10px 30px hsl(var(--base) / 0.35);
+            transform: translate(-50%, -50%) scale(0.7);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        // LIVE badge
+        .live-tv__badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            color: hsl(var(--white));
+            background: hsl(var(--danger));
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+
+            &::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: hsl(var(--white));
+                box-shadow: 0 0 0 0 hsl(var(--white) / 0.5);
+                animation: livePulse 1.5s infinite;
+            }
+        }
+
+        &:hover {
+            img {
+                transform: scale(1.08);
+            }
+
+            &::before {
+                opacity: 1;
+            }
+
+            &::after {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+    }
+}
+
+@keyframes livePulse {
+    0% {
+        box-shadow: 0 0 0 0 hsl(var(--white) / 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px hsl(var(--white) / 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 hsl(var(--white) / 0);
+    }
+}
+
+/* ======================  Live-tv Section End  ======================*/
