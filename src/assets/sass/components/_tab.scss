@@ -3,7 +3,7 @@
 
     border-radius: 6px;
     margin-bottom: 40px;
-    background-color: hsl(var(--white) / 0.1);
+
 
     .nav-item {
         border-bottom: 0;
@@ -11,29 +11,29 @@
 
         .nav-link {
             color: hsl(var(--heading-color));
-            padding: 14px 30px;
-            background-color: hsl(var(--white)) !important;
-            border-radius: 12px;
+            padding: 6px 19px;
+            background-color: hsl(var(--white) / 0.1) !important;
+            border-radius: 8px;
             transition: .4s;
             font-weight: 600;
-            border: 1px solid hsl(var(--black) / .08) !important;
+            border: 1px solid hsl(var(--white) / .08) !important;
 
             @include lg-screen {
                 padding: 12px 15px;
             }
 
             &.active {
-                color: hsl(var(--black));
+                color: hsl(var(--white));
                 background-color: hsl(var(--base)) !important;
                 border: 1px solid transparent !important;
 
                 &:hover {
-                    color: hsl(var(--black));
+                    color: hsl(var(--white));
                 }
             }
 
             &:hover {
-                color: hsl(var(--black));
+                color: hsl(var(--white));
             }
         }
 

@@ -1,0 +1,294 @@
+/* ======================  Series-details Section Start  ======================*/
+.series-details {
+
+    &__video {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid hsl(var(--white) / 0.1);
+        margin-bottom: 24px;
+
+
+        .video__wrapper {
+            width: 100%;
+        }
+
+        .video__player {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+        }
+    }
+
+    &__sale {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: hsl(var(--white) / 0.05);
+        padding: 10px;
+        border-radius: 16px;
+        border: 1px solid hsl(var(--white) / 0.1);
+        margin-bottom: 24px;
+
+
+        &__left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        &__icon {
+            height: 60px;
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: hsl(var(--base));
+            color: hsl(var(--white));
+            border-radius: 10px;
+
+            svg {
+                height: 40px;
+                width: 40px;
+            }
+        }
+
+        &__title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        &__desc {
+            color: hsl(var(--body-color));
+            font-size: 16px;
+        }
+    }
+
+    &__info {
+        max-width: 600px;
+
+        &__title {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        &__details {
+            font-size: 16px;
+            color: hsl(var(--white) / 0.7);
+            margin-bottom: 24px;
+        }
+
+        &__desc {
+            font-size: 16px;
+            color: hsl(var(--body-color));
+        }
+    }
+
+    &__info__wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 30px;
+    }
+
+    &__info__links {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 16px;
+
+        svg {
+            color: hsl(var(--white));
+            height: 20px;
+            width: 20px;
+        }
+    }
+
+    &__info__link {
+        height: 40px;
+        width: 40px;
+        background-color: hsl(var(--white) / 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid hsl(var(--border-color));
+        border-radius: 50%;
+        transition: 0.3s;
+
+        &:hover {
+            background-color: hsl(var(--base));
+        }
+
+    }
+
+    &__creator {
+        &__image {
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+            border: 3px solid hsl(var(--white));
+            overflow: hidden;
+        }
+
+        &__title {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        &__left {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+    }
+
+    &__lists{
+        background-color: hsl(var(--white) / 0.04);
+        padding: 20px;
+        border: 1px solid hsl(var(--white) / 0.1);
+        border-radius: 16px;
+        &__title{
+            font-size: 25px;
+        }
+        
+    }
+
+    &__list {
+
+
+
+        &__item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: hsl(var(--white) / 0.04);
+            border: 1px solid hsl(var(--white) / 0.1);
+            padding: 10px;
+            border-radius: 16px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 16px;
+
+            &:last-child{
+                margin-bottom: 0;
+            }
+
+        }
+
+        &__content {
+            max-width: 800px;
+        }
+
+        &__image {
+            height: 150px;
+            width: 300px;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid hsl(var(--border-color));
+
+            img {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+            }
+
+        }
+
+        &__title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        &__desc {
+            font-size: 16px;
+        }
+
+        &__number {
+            font-size: 51px;
+            font-weight: 700;
+            color: hsl(var(--white) / 0.2);
+            position: absolute;
+            top: -1px;
+            right: 16px;
+            z-index: 1;
+        }
+    }
+
+    &__meta{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+
+        &__desc{
+            font-size: 14px;
+            color: hsl(var(--white));
+        }
+    }
+}
+
+.series-details__info__links__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+
+    span {
+        font-size: 14px;
+    }
+}
+
+.creator__wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    flex-direction: column;
+}
+
+.series-details__info__main {
+    background-color: hsl(var(--white) / 0.04);
+    padding: 20px;
+    border: 1px solid hsl(var(--white) / 0.1);
+    border-radius: 20px;
+    margin-bottom: 24px;
+
+}
+
+.series-details__dropdown {
+    margin-bottom: 24px;
+}
+
+.series-details__dropdown .dropdown-toggle {
+    background-color: transparent;
+    border: 0;
+
+    &:hover {
+        background-color: transparent;
+        border: 0;
+        transform: unset !important;
+    }
+}
+
+.series-details__dropdown .dropdown-menu {
+    margin-top: 0;
+}
+
+.plyr--full-ui input[type=range]{
+    color: hsl(var(--base));
+}
+
+.plyr--video .plyr__control:focus-visible, .plyr--video .plyr__control:hover, .plyr--video .plyr__control[aria-expanded=true]{
+    background: hsl(var(--base));
+}
+
+
+.plyr__control--overlaid{
+    background-color: hsl(var(--white) / 0.1);
+    backdrop-filter: blur(10px);
+    color: hsl(var(--white));
+    border: 1px solid hsl(var(--white) / 0.4);
+    
+}
+
+/* ======================  Series-details Section End  ======================*/

@@ -1,9 +1,20 @@
 /* ====================== Breadcrumb Css Start ==================== */
 .breadcrumb {
-  background-color: hsl(var(--warning));
+
   margin-bottom: 0;
-  padding-top: 150px;
+  padding-top: 110px;
   padding-bottom: 100px;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid hsl(var(--white) / 0.1);
+  
+  &__bg {
+    opacity: 0.4;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+  }
 
   &__wrapper {
     text-align: center;
@@ -11,7 +22,7 @@
 
   &__title {
     margin-bottom: 10px;
-    color: hsl(var(--black));
+    color: hsl(var(--base));
   }
 
   &__list {
@@ -22,7 +33,7 @@
   }
 
   &__item {
-    color: hsl(var(--black));
+    color: hsl(var(--wgute));
     font-weight: 400;
     font-size: 16px;
     display: flex;
@@ -31,7 +42,7 @@
     &-dot {
       width: 6px;
       height: 6px;
-      background-color: hsl(var(--black));
+      background-color: hsl(var(--white));
       border-radius: 50%;
     }
 
@@ -41,7 +52,7 @@
   }
 
   &__link {
-    color: hsl(var(--black));
+    color: hsl(var(--white));
     font-weight: 500;
 
     &:hover {

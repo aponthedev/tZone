@@ -47,11 +47,11 @@ label.required:after {
   padding: 14px 18px;
   background-color: hsl(var(--white) / 0.02);
   border: 1px solid hsl(var(--border-color));
-  color: hsl(var(--heading-color));
+  color: hsl(var(--white)) !important;
   line-height: 1;
 
   &::placeholder {
-    color: hsl(var(--black) / 0.6);
+    color: hsl(var(--white) / 0.6);
     font-size: 14px;
   }
 
@@ -121,8 +121,8 @@ input:-webkit-autofill,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
   -webkit-box-shadow: 0 0 0px 1000px transparent inset;
-  -webkit-text-fill-color: hsl(var(--black)) !important;
-  caret-color: hsl(var(--black));
+  -webkit-text-fill-color: hsl(var(--white)) !important;
+  caret-color: hsl(var(--white));
 }
 
 /* Autofill Css End */

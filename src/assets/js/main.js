@@ -487,271 +487,521 @@
   }
   // ========================= Season Episode Swiper End ====================
   // ======================== Season Episode Swiper Start ===================
-if ($('.ten-item__slider').length) {
-  new Swiper('.ten-item__slider', {
-    slidesPerView: 6,
-    spaceBetween: 16,
-    grabCursor: true,
+  if ($('.ten-item__slider').length) {
+    new Swiper('.ten-item__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
 
-    navigation: {
-      nextEl: '.top-ten__next',
-      prevEl: '.top-ten__prev',
-    },
+      navigation: {
+        nextEl: '.top-ten__next',
+        prevEl: '.top-ten__prev',
+      },
 
-    breakpoints: {
-      1600: {
-        slidesPerView: 6,
-        spaceBetween: 16
-      },
-      1200: {
-        slidesPerView: 5,
-        spaceBetween: 16
-      },
-      992: {
-        slidesPerView: 4,
-        spaceBetween: 16
-      },
-      768: {
-        slidesPerView: 3,
-        spaceBetween: 16
-      },
-      576: {
-        slidesPerView: 2,
-        spaceBetween: 15
-      },
-      320: {
-        slidesPerView: 2,
-        spaceBetween: 12
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12
+        }
       }
-    }
-  });
-}
+    });
+  }
   // ========================= Season Episode Swiper End ====================
   // ======================== Season Episode Swiper Start ===================
-if ($('.popular-item__slider').length) {
-  new Swiper('.popular-item__slider', {
+  if ($('.popular-item__slider').length) {
+    new Swiper('.popular-item__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.popular-item__next',
+        prevEl: '.popular-item__prev',
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12
+        }
+      }
+    });
+  }
+  // ========================= Season Episode Swiper End ====================
+  // ========================= Season Episode Swiper End ====================
+  if ($('.live-tvSwiper').length) {
+    new Swiper('.live-tvSwiper', {
+      slidesPerView: 7,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.live-tv-item__next',
+        prevEl: '.live-tv-item__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 7,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= Season Episode Swiper End ====================
+  // ========================= Season Episode Swiper End ====================
+  if ($('.boot-item__slider').length) {
+    new Swiper('.boot-item__slider', {
+      slidesPerView: 7,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.boot-item__next',
+        prevEl: '.boot-item__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 7,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= Season Episode Swiper End ====================
+  // ========================= Season Episode Swiper End ====================
+  if ($('.tv-shows-item__slider').length) {
+    new Swiper('.tv-shows-item__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.tv-shows-item__next',
+        prevEl: '.tv-shows-item__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= Season Episode Swiper End ====================
+  // ========================= Season Episode Swiper End ====================
+  if ($('.kids-item__slider').length) {
+    new Swiper('.kids-item__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.kids-item__next',
+        prevEl: '.kids-item__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= Season Episode Swiper End ====================
+  // ========================= sports Episode Swiper End ====================
+  if ($('.sports-item__slider').length) {
+    new Swiper('.sports-item__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.sports-item__next',
+        prevEl: '.sports-item__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= sports Episode Swiper End ====================
+  // ========================= sports Episode Swiper End ====================
+  if ($('.dabbed-content-item__slider').length) {
+    new Swiper('.dabbed-content-item__slider', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: '.dabbed-content-item__next',
+        prevEl: '.dabbed-content-item__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= sports Episode Swiper End ====================
+  // ========================= sports Episode Swiper End ====================
+  // ========================= sports Episode Swiper End ====================
+  if ($('.sportsSwiper').length) {
+    new Swiper('.sportsSwiper', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
+
+      navigation: {
+        nextEl: 'sports-swiper__next',
+        prevEl: '.sports-swiper__prev',
+      },
+
+      pagination: {
+        el: '.live-tvSwiper .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
+      }
+    });
+  }
+  // ========================= sports Episode Swiper End ====================
+  // ========================= sports Episode Swiper End ====================
+ if ($('.recommendedSwiper').length) {
+  new Swiper('.recommendedSwiper', {
     slidesPerView: 6,
     spaceBetween: 16,
     grabCursor: true,
 
-    navigation: {
-      nextEl: '.popular-item__next',
-      prevEl: '.popular-item__prev',
+    pagination: {
+      el: '.recommendedSwiper .swiper-pagination',
+      clickable: true,
     },
 
     breakpoints: {
       1600: {
         slidesPerView: 6,
-        spaceBetween: 16
+        spaceBetween: 16,
       },
       1200: {
         slidesPerView: 5,
-        spaceBetween: 16
+        spaceBetween: 16,
       },
       992: {
         slidesPerView: 4,
-        spaceBetween: 16
+        spaceBetween: 16,
       },
       768: {
         slidesPerView: 3,
-        spaceBetween: 16
+        spaceBetween: 16,
       },
       576: {
         slidesPerView: 2,
-        spaceBetween: 15
+        spaceBetween: 15,
       },
       320: {
         slidesPerView: 2,
-        spaceBetween: 12
+        spaceBetween: 12,
       }
     }
   });
 }
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
-if ($('.live-tvSwiper').length) {
-    new Swiper('.live-tvSwiper', {
-        slidesPerView: 7,
-        spaceBetween: 16,
-        grabCursor: true,
+  // ========================= sports Episode Swiper End ====================
+  // ========================= Date Range Picker Start ====================
+  const dateRangeInput = $('#date-range');
 
-        navigation: {
-            nextEl: '.live-tv-item__next',
-            prevEl: '.live-tv-item__prev',
-        },
+  if (dateRangeInput.length && typeof $.fn.daterangepicker === 'function') {
+    dateRangeInput.daterangepicker({
+        autoUpdateInput: false,
+        opens: 'left',
+        drops: 'auto',
 
-        pagination: {
-            el: '.live-tvSwiper .swiper-pagination',
-            clickable: true,
-        },
-
-        breakpoints: {
-            1600: {
-                slidesPerView: 7,
-                spaceBetween: 16,
-            },
-            1200: {
-                slidesPerView: 5,
-                spaceBetween: 16,
-            },
-            992: {
-                slidesPerView: 4,
-                spaceBetween: 16,
-            },
-            768: {
-                slidesPerView: 3,
-                spaceBetween: 16,
-            },
-            576: {
-                slidesPerView: 2,
-                spaceBetween: 15,
-            },
-            320: {
-                slidesPerView: 2,
-                spaceBetween: 12,
-            }
+        locale: {
+            format: 'DD MMM, YYYY',
+            separator: ' - ',
+            applyLabel: 'Apply',
+            cancelLabel: 'Clear'
         }
     });
-}
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
-if ($('.boot-item__slider').length) {
-    new Swiper('.boot-item__slider', {
-        slidesPerView: 7,
-        spaceBetween: 16,
-        grabCursor: true,
 
-        navigation: {
-            nextEl: '.boot-item__next',
-            prevEl: '.boot-item__prev',
-        },
-
-        pagination: {
-            el: '.live-tvSwiper .swiper-pagination',
-            clickable: true,
-        },
-
-        breakpoints: {
-            1600: {
-                slidesPerView: 7,
-                spaceBetween: 16,
-            },
-            1200: {
-                slidesPerView: 5,
-                spaceBetween: 16,
-            },
-            992: {
-                slidesPerView: 4,
-                spaceBetween: 16,
-            },
-            768: {
-                slidesPerView: 3,
-                spaceBetween: 16,
-            },
-            576: {
-                slidesPerView: 2,
-                spaceBetween: 15,
-            },
-            320: {
-                slidesPerView: 2,
-                spaceBetween: 12,
-            }
-        }
+    dateRangeInput.on('apply.daterangepicker', function (ev, picker) {
+        $(this).val(
+            picker.startDate.format('DD MMM, YYYY') +
+            ' - ' +
+            picker.endDate.format('DD MMM, YYYY')
+        );
     });
-}
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
-if ($('.tv-shows-item__slider').length) {
-    new Swiper('.tv-shows-item__slider', {
-        slidesPerView: 6,
-        spaceBetween: 16,
-        grabCursor: true,
 
-        navigation: {
-            nextEl: '.tv-shows-item__next',
-            prevEl: '.tv-shows-item__prev',
-        },
-
-        pagination: {
-            el: '.live-tvSwiper .swiper-pagination',
-            clickable: true,
-        },
-
-        breakpoints: {
-            1600: {
-                slidesPerView: 6,
-                spaceBetween: 16,
-            },
-            1200: {
-                slidesPerView: 5,
-                spaceBetween: 16,
-            },
-            992: {
-                slidesPerView: 4,
-                spaceBetween: 16,
-            },
-            768: {
-                slidesPerView: 3,
-                spaceBetween: 16,
-            },
-            576: {
-                slidesPerView: 2,
-                spaceBetween: 15,
-            },
-            320: {
-                slidesPerView: 2,
-                spaceBetween: 12,
-            }
-        }
+    dateRangeInput.on('cancel.daterangepicker', function () {
+        $(this).val('');
     });
-}
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
-if ($('.kids-item__slider').length) {
-    new Swiper('.kids-item__slider', {
-        slidesPerView: 6,
-        spaceBetween: 16,
-        grabCursor: true,
+  }
+  // ========================= Date Range Picker End ====================
 
-        navigation: {
-            nextEl: '.kids-item__next',
-            prevEl: '.kids-item__prev',
-        },
-
-        pagination: {
-            el: '.live-tvSwiper .swiper-pagination',
-            clickable: true,
-        },
-
-        breakpoints: {
-            1600: {
-                slidesPerView: 6,
-                spaceBetween: 16,
-            },
-            1200: {
-                slidesPerView: 5,
-                spaceBetween: 16,
-            },
-            992: {
-                slidesPerView: 4,
-                spaceBetween: 16,
-            },
-            768: {
-                slidesPerView: 3,
-                spaceBetween: 16,
-            },
-            576: {
-                slidesPerView: 2,
-                spaceBetween: 15,
-            },
-            320: {
-                slidesPerView: 2,
-                spaceBetween: 12,
-            }
-        }
+  // ==================== Tournament Details Hero Swiper Start ====================
+  if ($('.tournamentDetailsSwiper').length) {
+    new Swiper('.tournamentDetailsSwiper', {
+      slidesPerView: 1,
+      speed: 900,
+      loop: true,
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true,
+      },
+      autoplay: {
+        delay: 6500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      navigation: {
+        nextEl: '.tournaments-details__next',
+        prevEl: '.tournaments-details__prev',
+      },
+      pagination: {
+        el: '.tournaments-details__pagination',
+        clickable: true,
+      },
+      keyboard: {
+        enabled: true,
+      },
     });
-}
-  // ========================= Season Episode Swiper End ====================
+
+    $('.tournaments-details__toggle').on('click', function () {
+      const toggle = $(this);
+      const details = $('#' + toggle.attr('aria-controls'));
+      const isOpen = toggle.attr('aria-expanded') === 'true';
+
+      toggle.attr('aria-expanded', String(!isOpen));
+      toggle.find('span').text(isOpen ? 'See more' : 'See less');
+      details.toggleClass('is-open', !isOpen);
+    });
+  }
+  // ===================== Tournament Details Hero Swiper End =====================
 
   // ========================= Tournament Swiper Start ======================
   if ($('.tournamentSwiper').length) {
@@ -768,6 +1018,124 @@ if ($('.kids-item__slider').length) {
     });
   }
   // ========================== Tournament Swiper End =======================
+
+  // plyr start //
+
+  // $(document).ready(function () {
+  //   if ($('.video__player').length) {
+  //     const player = new Plyr('.video__player', {
+  //       controls: [
+  //         'play-large',
+  //         'play',
+  //         'progress',
+  //         'current-time',
+  //         'duration',
+  //         'mute',
+  //         'volume',
+  //         'settings',
+  //         'fullscreen'
+  //       ],
+
+  //       settings: ['quality', 'speed'],
+
+  //       speed: {
+  //         selected: 1,
+  //         options: [0.5, 0.75, 1, 1.25, 1.5, 2]
+  //       },
+
+  //       autoplay: true,
+  //       muted: true,
+  //       loop: {
+  //         active: true
+  //       },
+
+  //       clickToPlay: true,
+  //       hideControls: true,
+  //       keyboard: {
+  //         focused: true,
+  //         global: true
+  //       }
+  //     });
+  //   }
+  // });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('videoPlayer');
+
+    if (video) {
+      const player = new Plyr(video, {
+        controls: [
+          'play-large',
+          'play',
+          'progress',
+          'current-time',
+          'duration',
+          'mute',
+          'volume',
+          'settings',
+          'fullscreen'
+        ],
+
+        settings: [
+          'speed',
+          'quality'
+        ],
+
+        speed: {
+          selected: 1,
+          options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+        },
+
+        ratio: '16:9',
+
+        autoplay: false,
+
+        muted: false,
+
+        loop: {
+          active: false
+        },
+
+        fullscreen: {
+          enabled: true,
+          fallback: true,
+          iosNative: true
+        },
+
+        keyboard: {
+          focused: true,
+          global: true
+        },
+
+        tooltips: {
+          controls: true,
+          seek: true
+        }
+      });
+
+      // Player ready
+      player.on('ready', function () {
+        console.log('Plyr video is ready');
+      });
+
+      // Play event
+      player.on('play', function () {
+        console.log('Video started');
+      });
+
+      // Pause event
+      player.on('pause', function () {
+        console.log('Video paused');
+      });
+
+      // Ended event
+      player.on('ended', function () {
+        console.log('Video ended');
+      });
+    }
+  });
+
+  // plyr end //
 
   // ========================= New Item Hover Preview Start =================
   // if (false && $('.new-item__card').length) {
