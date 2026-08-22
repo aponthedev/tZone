@@ -40,8 +40,8 @@
     if (typeof initializeBannerGsapAnimation === 'function') {
       initializeBannerGsapAnimation();
     }
-    initializeAboutGsapAnimation();
-    initializeHowWorkGsapAnimation();
+    // initializeAboutGsapAnimation();
+    // initializeHowWorkGsapAnimation();
   });
 
   function initializeLenis() {
@@ -1438,8 +1438,27 @@
 
 
   // ========================= Select2 Js Start =====================
-  if ($('.select2').length) {
-    $('.select2').select2();
+  const accountCountry = $('.account__country.select2');
+
+  if (accountCountry.length && $.fn.select2 && !accountCountry.hasClass('select2-hidden-accessible')) {
+    accountCountry.select2({
+      minimumResultsForSearch: Infinity,
+      dropdownCssClass: 'account__country-dropdown',
+      dropdownParent: $('.account'),
+      templateSelection: function (country) {
+        return country.id || accountCountry.val();
+      }
+    });
+
+    accountCountry.trigger('change.select2');
+
+    accountCountry.on('change', function () {
+      $('.account__country-value').text($(this).val());
+    });
+  }
+
+  if ($('.select2').length && $.fn.select2) {
+    $('.select2').not('.select2-hidden-accessible').select2();
   }
   // ========================= Select2 Js End =====================
 
@@ -1642,6 +1661,46 @@
     }
   });
   // ========================== Label Required Js End =====================
+
+
+  // ========================= Live Chat Emoji Js Start ===================
+  const liveCommentInput = $('.live-chat__form-input');
+
+  if (liveCommentInput.length && $.fn.emojioneArea) {
+    liveCommentInput.emojioneArea({
+      pickerPosition: 'top',
+      filtersPosition: 'top',
+      searchPosition: 'top',
+      hidePickerOnBlur: true,
+      saveEmojisAs: 'unicode',
+      shortnames: true,
+      recentEmojis: true,
+      events: {
+        change: function () {
+          liveCommentInput.val(this.getText());
+        }
+      }
+    });
+
+    const liveEmojiPicker = liveCommentInput[0].emojioneArea;
+
+    $('.live-chat__form-emoji').on('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (liveEmojiPicker.picker.hasClass('hidden')) {
+        liveEmojiPicker.showPicker();
+        liveEmojiPicker.setFocus();
+      } else {
+        liveEmojiPicker.hidePicker();
+      }
+    });
+
+    $('.live-chat__form').on('submit', function () {
+      liveCommentInput.val(liveEmojiPicker.getText());
+    });
+  }
+  // ========================= Live Chat Emoji Js End =====================
 
 
   // ========================= Preloader Js Start =====================

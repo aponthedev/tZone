@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title -->
+  <title>Tzone</title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/images/logo/favicon.png">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- Font awesome -->
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <!-- line awesome -->
+  <link rel="stylesheet" href="assets/css/line-awesome.min.css">
+  <!-- Magnific Popup -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/plyr.css">
+  <!-- emoji.min.css-->
+  <link rel="stylesheet" href="assets/css/emoji.min.css">
+
+  <link rel="stylesheet" href="assets/css/lenis.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="assets/css/select2.min.css">
+  <!-- Date Range Picker -->
+  <link rel="stylesheet" href="assets/css/daterangepicker.css">
+  <!-- Main css -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!--==================== Preloader Start ====================-->
+<div class="preloader">
+    <div class="loader__text" data-text="Tzone"></div>
+    
+</div>
+<!--==================== Preloader End ====================-->
+
+
+  <!-- ==================== Scroll to Top Start ==================== -->
+  <a class="scroll-top"><i class="fas fa-angle-double-up"></i></a>
+  <!-- ==================== Scroll to Top End ==================== -->
+
+
+  <!--==========================  Overlay Start  ==========================-->
+  <div class="overlay"></div>
+  <!--==========================  Overlay End  ==========================-->
+
+
+<main>
+    <section class="account">
+
+
+        <div class="account__card">
+            <a class="account__close" href="index.html" aria-label="Close login">
+                <i class="account__close-icon las la-times"></i>
+            </a>
+
+            <div class="account__content">
+                <a href="#" class="account__logo"><img src="assets/images/logo/logo.png" alt="image"></a>
+                <h1 class="account__title">Log in or sign up</h1>
+                <p class="account__subtitle">Stream Bengali originals, movies and shows.</p>
+
+                <form class="account__form" action="#">
+                    <div class="account__phone">
+                        <label class="visually-hidden" for="country-code">Country code</label>
+                        <select class="account__country select2" id="country-code" name="country_code"
+                            aria-label="Country code">
+                            <option value="+880" selected>Bangladesh (+880)</option>
+                            <option value="+91">India (+91)</option>
+                            <option value="+1">United States (+1)</option>
+                            <option value="+44">United Kingdom (+44)</option>
+                            <option value="+92">Pakistan (+92)</option>
+                            <option value="+971">United Arab Emirates (+971)</option>
+                            <option value="+966">Saudi Arabia (+966)</option>
+                            <option value="+60">Malaysia (+60)</option>
+                            <option value="+65">Singapore (+65)</option>
+                            <option value="+61">Australia (+61)</option>
+                        </select>
+                        <span class="account__country-value" aria-hidden="true">+880</span>
+                        <span class="account__phone-divider" aria-hidden="true"></span>
+                        <label class="visually-hidden" for="mobile-number">Mobile number</label>
+                        <input class="account__phone-input" id="mobile-number" name="mobile_number" type="tel"
+                            inputmode="numeric" autocomplete="tel" aria-label="Mobile number">
+                    </div>
+
+                    <button class="btn btn--base w-100 mt-4" type="submit">Continue with mobile number</button>
+                </form>
+
+                <!-- <div class="account__separator">
+                    <span class="account__separator-line"></span>
+                    <span class="account__separator-text">or continue with</span>
+                    <span class="account__separator-line"></span>
+                </div> -->
+
+                <div class="account__socials mt-4">
+                    <button class="account__social account__social--facebook" type="button"
+                        aria-label="Continue with Facebook">
+                        <i class="account__social-icon fa-brands fa-facebook"></i>
+                    </button>
+                    <button class="account__social account__social--google" type="button"
+                        aria-label="Continue with Google">
+                        <span class="account__google">G</span>
+                    </button>
+                    <button class="account__social account__social--apple" type="button"
+                        aria-label="Continue with Apple">
+                        <i class="account__social-icon fa-brands fa-apple"></i>
+                    </button>
+                    <button class="account__social account__social--email" type="button"
+                        aria-label="Continue with email">
+                        <i class="account__social-icon lar la-envelope"></i>
+                    </button>
+                </div>
+
+                <button class="account__email-button mt-4" type="button">
+             
+                   Already have an account? <a class="text--base" href="#">Sign Up</a>
+                </button>
+
+                <p class="account__legal">
+                    By continuing you confirm you're above 18 and agree to our
+                    <a class="account__legal-link" href="#">Terms of Service</a> and
+                    <a class="account__legal-link" href="#">Privacy Policy</a>.
+                </p>
+
+                <div class="account__help">
+                    <span class="account__help-text">Trouble signing in?</span>
+                    <a class="account__help-link" href="#">Get Help</a>
+                </div>
+            </div>
+
+            <div class="account__visual" aria-hidden="true">
+                <img class="account__visual-image" src="assets/images/login.png" alt="">
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Jquery js -->
+<script src="assets/js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="assets/js/boostrap.bundle.min.js"></script>
+<!-- Magnific Popup Js -->
+<script src="assets/js/magnific-popup.min.js"></script>
+<!-- Scrollreveal Js -->
+<script src="assets/js/scrollreveal.min.js"></script>
+<!-- Swiper Js -->
+<script src="assets/js/swiper-bundle.min.js"></script>
+<!-- Odometer Js -->
+<script src="assets/js/odometer.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/select2.min.js"></script>
+<!-- Moment Js (required by Date Range Picker) -->
+<script src="assets/js/moment.min.js"></script>
+<!-- Date Range Picker Js -->
+<script src="assets/js/daterangepicker.min.js"></script>
+<!-- Date Range Picker Js -->
+<script src="assets/js/emoji.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/plyr.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/SplitText.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/gsap.min.js"></script>
+<!-- lenis.min Js -->
+<script src="assets/js/lenis.min.js"></script>
+<!-- main js -->
+<script src="assets/js/main.js"></script>
+</body>
+
+</html>
+

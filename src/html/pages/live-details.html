@@ -12,23 +12,23 @@
                             <source src="assets/images/banner/nature.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <span class="live-details__live-badge"><i class="las la-broadcast-tower"></i> Live</span>
+                        <span class="live-details__live-badge"><i class="live-details__live-icon las la-broadcast-tower"></i> Live</span>
                     </div>
 
                     <div class="live-details__info">
-                        <h1 class="live-details__title">Bangladesh Premier League — Live Match</h1>
+                     
                         <div class="live-details__meta">
                             <div class="live-details__channel">
-                                <img src="assets/images/channels/channels1.png" alt="Sports TV">
-                                <div>
-                                    <h2>Sports TV</h2>
-                                    <span><i class="las la-check-circle"></i> Verified channel</span>
+                                <img class="live-details__channel-image" src="assets/images/channels/channels1.png" alt="Sports TV">
+                                <div class="live-details__channel-content">
+                                    <h2 class="live-details__channel-title">Sports TV</h2>
+                                    <span class="live-details__channel-status"><i class="live-details__channel-status-icon las la-check-circle"></i> Verified channel</span>
                                 </div>
                             </div>
                             <div class="live-details__actions">
-                                <span class="live-details__viewers"><i class="las la-eye"></i> 18.4K watching</span>
-                                <button type="button"><i class="las la-thumbs-up"></i> 2.8K</button>
-                                <button type="button"><i class="las la-share"></i> Share</button>
+                             
+                                <button class="live-details__action" type="button"><i class="fa-regular fa-thumbs-up"></i> 2.8K</button>
+                                <button class="live-details__action" type="button"><i class="live-details__action-icon las la-share"></i> Share</button>
                             </div>
                         </div>
                         <p class="live-details__description">Watch the match live in HD. Stay with us for real-time coverage, scores and match updates.</p>
@@ -38,46 +38,51 @@
                 <aside class="live-chat" aria-label="Live chat">
                     <div class="live-chat__header">
                         <div>
-                            <h2>Live chat</h2>
-                            <span><i></i> 1,284 people online</span>
+                            <h2 class="live-chat__title">Live chat</h2>
+                            <span class="live-chat__status"><i class="live-chat__status-dot"></i> 1,284 people online</span>
                         </div>
-                        <button type="button" aria-label="Chat options"><i class="las la-ellipsis-v"></i></button>
+                        
                     </div>
 
                     <div class="live-chat__messages">
                         <article class="live-chat__message">
-                            <img src="assets/images/user1.jpg" alt="Arif Hasan">
-                            <div><p><strong>Arif Hasan</strong><time>10:24 PM</time></p><span>What a fantastic start to the match! 🔥</span></div>
+                            <img class="live-chat__message-image" src="assets/images/user1.jpg" alt="Arif Hasan">
+                            <div class="live-chat__message-content"><p class="live-chat__message-header"><strong class="live-chat__message-author">Arif Hasan</strong><time class="live-chat__message-time">10:24 PM</time></p><span class="live-chat__message-text">What a fantastic start to the match! 🔥</span></div>
                         </article>
                         <article class="live-chat__message">
-                            <img src="assets/images/user2.jpg" alt="Nusrat Jahan">
-                            <div><p><strong>Nusrat Jahan</strong><time>10:25 PM</time></p><span>The video quality is excellent today.</span></div>
+                            <img class="live-chat__message-image" src="assets/images/user2.jpg" alt="Nusrat Jahan">
+                            <div class="live-chat__message-content"><p class="live-chat__message-header"><strong class="live-chat__message-author">Nusrat Jahan</strong><time class="live-chat__message-time">10:25 PM</time></p><span class="live-chat__message-text">The video quality is excellent today.</span></div>
                         </article>
                         <article class="live-chat__message live-chat__message--highlight">
-                            <img src="assets/images/channels/channels1.png" alt="Sports TV">
-                            <div><p><strong>Sports TV <i class="las la-check-circle"></i></strong><time>10:26 PM</time></p><span>Thanks for joining! Please keep the chat respectful.</span></div>
+                            <img class="live-chat__message-image" src="assets/images/channels/channels1.png" alt="Sports TV">
+                            <div class="live-chat__message-content"><p class="live-chat__message-header"><strong class="live-chat__message-author">Sports TV <i class="live-chat__message-verified las la-check-circle"></i></strong><time class="live-chat__message-time">10:26 PM</time></p><span class="live-chat__message-text">Thanks for joining! Please keep the chat respectful.</span></div>
                         </article>
                         <article class="live-chat__message">
-                            <img src="assets/images/user3.jpg" alt="Sabbir Khan">
-                            <div><p><strong>Sabbir Khan</strong><time>10:27 PM</time></p><span>Who do you think will win tonight?</span></div>
+                            <img class="live-chat__message-image" src="assets/images/user3.jpg" alt="Sabbir Khan">
+                            <div class="live-chat__message-content"><p class="live-chat__message-header"><strong class="live-chat__message-author">Sabbir Khan</strong><time class="live-chat__message-time">10:27 PM</time></p><span class="live-chat__message-text">Who do you think will win tonight?</span></div>
                         </article>
                         <article class="live-chat__message">
                             <span class="live-chat__avatar">M</span>
-                            <div><p><strong>Mahin Ahmed</strong><time>10:28 PM</time></p><span>That was so close! Great save 👏</span></div>
+                            <div class="live-chat__message-content"><p class="live-chat__message-header"><strong class="live-chat__message-author">Mahin Ahmed</strong><time class="live-chat__message-time">10:28 PM</time></p><span class="live-chat__message-text">That was so close! Great save 👏</span></div>
                         </article>
                     </div>
 
                     <form class="live-chat__form" action="#">
-                        <span class="live-chat__avatar">Y</span>
+                        <span class="live-chat__avatar live-chat__form-avatar">Y</span>
                         <label class="visually-hidden" for="live-comment">Add a comment</label>
-                        <input id="live-comment" type="text" placeholder="Say something...">
-                        <button type="submit" aria-label="Send comment"><i class="las la-paper-plane"></i></button>
+                        <div class="live-chat__form-input-wrap">
+                            <input class="live-chat__form-input" id="live-comment" type="text" placeholder="Say something...">
+                            <button class="live-chat__form-emoji" type="button" aria-label="Choose an emoji">
+                                <i class="live-chat__form-emoji-icon lar la-smile"></i>
+                            </button>
+                        </div>
+                        <button class="live-chat__form-button" type="submit" aria-label="Send comment"><i class="live-chat__form-button-icon las la-paper-plane"></i></button>
                     </form>
                 </aside>
             </div>
 
             <div class="live-details__more">
-                <h2>More <span class="text--base">Live Channels</span></h2>
+                <h2 class="live-details__more-title">More <span class="text--base">Live Channels</span></h2>
                 <div class="news-channel__wrap">
                     <a class="news-channel__item" href="#"><span class="news-channel__premium"><i class="las la-crown"></i></span><img src="assets/images/channels/channels1.png" alt="Channel 1"></a>
                     <a class="news-channel__item" href="#"><img src="assets/images/channels/channels2.png" alt="Channel 2"></a>
