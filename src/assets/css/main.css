@@ -1,9 +1,9 @@
 /* Font Family*/
-@import url("https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 /* ========================= Css Variables Start ======================== */
 :root {
   /* Font Family */
-    --heading-font: "ABeeZee", sans-serif;
+    --heading-font: "Funnel Display", sans-serif;
     --body-font: "Inter", sans-serif;
   /* ========================= Theme Color Start ============================= */
     --base-h: 358;
@@ -12740,4 +12740,544 @@ body:has(.header-three__rail:hover) .new-item__next {
         object-position: 62% center;
     }
 }
+
+/* ====================== Live Page Section Start ====================== */
+.live-page {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.live-page__banner {
+    width: 100%;
+    aspect-ratio: 16/9;
+    max-height: calc(100vh - 160px);
+    overflow: hidden;
+    border: 1px solid hsl(var(--white)/0.12);
+    border-radius: 16px;
+    background-color: hsl(var(--black));
+    box-shadow: 0 20px 50px hsl(var(--black)/0.35);
+}
+
+.live-page__banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-channel {
+    padding-top: 48px;
+}
+
+.news-channel__title {
+    margin-bottom: 24px;
+    color: hsl(var(--white));
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.news-channel__item {
+    position: relative;
+    display: block;
+    max-width: 140px;
+    aspect-ratio: 1;
+    overflow: visible;
+    border: 2px solid hsl(var(--white));
+    border-radius: 14px;
+    background-color: hsl(var(--white)/0.04);
+    box-shadow: 0 12px 30px hsl(var(--black)/0.25);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.news-channel__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    clip-path: circle(50% at 50% 50%);
+    transition: transform 0.4s ease;
+}
+
+.news-channel__item:hover {
+    border-color: hsl(var(--base));
+    box-shadow: 0 18px 38px hsl(var(--black)/0.4);
+}
+
+.news-channel__item:hover img {
+    transform: scale(1.06);
+}
+
+.news-channel__premium {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    z-index: 2;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    color: hsl(var(--white));
+    font-size: 19px;
+    place-items: center;
+    border: 1px solid hsl(var(--white)/0.55);
+    border-radius: 50%;
+    background-color: hsl(var(--base));
+    box-shadow: 0 6px 18px hsl(var(--black)/0.35);
+}
+
+@media (max-width: 767px) {
+    .news-channel {
+        padding-top: 32px;
+    }
+
+    .news-channel__title {
+        margin-bottom: 18px;
+    }
+}
+
+.news-channel__wrap {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 28px 20px;
+}
+
+@media (max-width: 1199px) {
+    .news-channel__wrap {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .news-channel__wrap {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    .news-channel__wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+    }
+}
+
+/* ====================== Live Page Section End ====================== */
+/* ====================== Live Details Section Start ====================== */
+.live-details {
+    min-height: 100vh;
+    background: radial-gradient(circle at 12% 8%, hsl(var(--base)/0.1), transparent 28%), hsl(var(--black));
+}
+
+.live-details__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    align-items: start;
+    gap: 24px;
+}
+
+.live-details__main {
+    min-width: 0;
+}
+
+.live-details__player {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    border: 1px solid hsl(var(--white)/0.12);
+    border-radius: 14px;
+    background: #000;
+    box-shadow: 0 22px 55px hsl(var(--black)/0.42);
+}
+
+.live-details__player video,
+.live-details__player .plyr,
+.live-details__player .plyr__video-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.live-details__player video {
+    display: block;
+    object-fit: cover;
+}
+
+.live-details__live-badge {
+    position: absolute;
+    z-index: 4;
+    top: 16px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 5px;
+    color: hsl(var(--white));
+    background: hsl(var(--danger));
+    box-shadow: 0 7px 20px hsl(var(--danger)/0.3);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.live-details__info {
+    padding: 20px 4px 0;
+}
+
+.live-details__title {
+    margin-bottom: 18px;
+    color: hsl(var(--white));
+    font-size: clamp(23px, 2.3vw, 34px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.live-details__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid hsl(var(--white)/0.1);
+}
+
+.live-details__channel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.live-details__channel > img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border: 2px solid hsl(var(--base));
+    border-radius: 50%;
+}
+
+.live-details__channel h2 {
+    margin-bottom: 3px;
+    color: hsl(var(--white));
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.live-details__channel span {
+    color: hsl(var(--white)/0.55);
+    font-size: 12px;
+}
+
+.live-details__channel span i {
+    color: hsl(var(--base));
+}
+
+.live-details__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.live-details__actions button,
+.live-details__actions > span {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid hsl(var(--white)/0.12);
+    border-radius: 20px;
+    color: hsl(var(--white)/0.78);
+    background: hsl(var(--white)/0.07);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.live-details__actions button {
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.live-details__actions button:hover {
+    color: hsl(var(--white));
+    border-color: hsl(var(--base));
+    background: hsl(var(--base));
+}
+
+.live-details__viewers i {
+    color: hsl(var(--danger));
+}
+
+.live-details__description {
+    max-width: 850px;
+    margin: 16px 0 0;
+    color: hsl(var(--white)/0.58);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.live-details__more {
+    margin-top: 48px;
+    padding-top: 30px;
+    border-top: 1px solid hsl(var(--white)/0.1);
+}
+
+.live-details__more > h2 {
+    margin-bottom: 24px;
+    color: hsl(var(--white));
+    font-size: 25px;
+    font-weight: 600;
+}
+
+@media (max-width: 1199px) {
+    .live-details__layout {
+        grid-template-columns: minmax(0, 1fr) 340px;
+    }
+}
+
+@media (max-width: 991px) {
+    .live-details__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .live-details__meta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .live-details__actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 575px) {
+    .live-details__player {
+        border-radius: 8px;
+    }
+
+    .live-details__live-badge {
+        top: 10px;
+        left: 10px;
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .live-details__info {
+        padding-top: 16px;
+    }
+
+    .live-details__actions {
+        width: 100%;
+    }
+
+    .live-details__actions button, .live-details__actions > span {
+        padding: 0 10px;
+    }
+
+    .live-details__more {
+        margin-top: 36px;
+    }
+}
+
+.live-chat {
+    display: flex;
+    height: min(650px, 100vh - 135px);
+    min-height: 520px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid hsl(var(--white)/0.12);
+    border-radius: 14px;
+    background: hsl(var(--white)/0.045);
+    box-shadow: 0 22px 55px hsl(var(--black)/0.32);
+    backdrop-filter: blur(14px);
+}
+
+.live-chat__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 20px;
+    border-bottom: 1px solid hsl(var(--white)/0.1);
+}
+
+.live-chat__header h2 {
+    margin-bottom: 4px;
+    color: hsl(var(--white));
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.live-chat__header span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: hsl(var(--white)/0.5);
+    font-size: 11px;
+}
+
+.live-chat__header span i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35d07f;
+    box-shadow: 0 0 0 4px rgba(53, 208, 127, 0.12);
+}
+
+.live-chat__header button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: hsl(var(--white)/0.65);
+    background: transparent;
+    font-size: 20px;
+}
+
+.live-chat__header button:hover {
+    background: hsl(var(--white)/0.08);
+}
+
+.live-chat__messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 10px 18px;
+    scrollbar-color: hsl(var(--white)/0.2) transparent;
+    scrollbar-width: thin;
+}
+
+.live-chat__message {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 9px;
+    transition: background 0.2s ease;
+}
+
+.live-chat__message:hover {
+    background: hsl(var(--white)/0.05);
+}
+
+.live-chat__message > img,
+.live-chat__message > .live-chat__avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.live-chat__message > div {
+    min-width: 0;
+}
+
+.live-chat__message p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 3px;
+    line-height: 1.3;
+}
+
+.live-chat__message strong {
+    color: hsl(var(--white)/0.86);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.live-chat__message strong i {
+    color: hsl(var(--base));
+}
+
+.live-chat__message time {
+    color: hsl(var(--white)/0.32);
+    font-size: 9px;
+}
+
+.live-chat__message div > span {
+    color: hsl(var(--white)/0.66);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.live-chat__message--highlight {
+    border: 1px solid hsl(var(--base)/0.18);
+    background: hsl(var(--base)/0.08);
+}
+
+.live-chat__avatar {
+    display: grid;
+    color: hsl(var(--white));
+    background: linear-gradient(135deg, hsl(var(--base)), hsl(var(--base)/0.55));
+    font-size: 13px;
+    font-weight: 700;
+    place-items: center;
+}
+
+.live-chat__form {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 38px;
+    align-items: center;
+    gap: 9px;
+    padding: 14px;
+    border-top: 1px solid hsl(var(--white)/0.1);
+    background: hsl(var(--black)/0.18);
+}
+
+.live-chat__form > .live-chat__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
+.live-chat__form input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid hsl(var(--white)/0.12);
+    outline: none;
+    border-radius: 20px;
+    color: hsl(var(--white));
+    background: hsl(var(--white)/0.06);
+    font-size: 12px;
+}
+
+.live-chat__form input::placeholder {
+    color: hsl(var(--white)/0.4);
+}
+
+.live-chat__form input:focus {
+    border-color: hsl(var(--base));
+}
+
+.live-chat__form button {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: hsl(var(--white));
+    background: hsl(var(--base));
+    font-size: 17px;
+    place-items: center;
+}
+
+@media (max-width: 991px) {
+    .live-chat {
+        height: 560px;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .live-chat {
+        height: 500px;
+        border-radius: 10px;
+    }
+}
+
+/* ====================== Live Details Section End ====================== */
 /*# sourceMappingURL=main.css.map */
