@@ -1,0 +1,81 @@
+/* ======================  My-wishlist Section Start  ======================*/
+.my-wishlist {
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        background-color: hsl(var(--white) / 0.1);
+        border: 1px solid hsl(var(--border-color));
+        padding: 16px;
+        border-radius: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    &__close {
+        height: 30px;
+        width: 30px;
+        background-color: hsl(var(--white) / 0.06);
+        border-radius: 50%;
+        font-size: 20px;
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 2;
+        color: hsl(var(--white));
+        border: 1px solid hsl(var(--border-color));
+        transition: 0.3s;
+
+        &:hover{
+            background-color: hsl(var(--base));
+            color: hsl(var(--white));
+            transform: rotate(90deg);
+        }
+        
+    }
+
+    &__image {
+        height: 250px;
+        width: 400px;
+        overflow: hidden;
+        border-radius: 10px;
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+
+    }
+
+    &__badge {
+        background-color: hsl(var(--base));
+        color: hsl(var(--white));
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 1px 8px;
+        border-radius: 6px;
+        border: 1px solid hsl(var(--base));
+        margin-bottom: 10px;
+
+    }
+
+    &__title {
+        font-size: 30px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    &__desc {
+        font-size: 18px;
+        font-weight: 400;
+        max-width: 750px;
+        margin-bottom: 18px;
+    }
+
+}
+
+/* ======================  My-wishlist Section End  ======================*/

@@ -55,437 +55,153 @@
 
 <main>
   <section class="dashboard">
-    <!-- dashboard sidebar -->
-<aside class="dashboard-sidebar" id="dashboard-sidebar">
-  <div class="dashboard-sidebar__header">
-    <a class="dashboard-sidebar__logo" href="index.html">
-      <img class="dashboard-sidebar__logo-img" src="assets/images/logo/logo.png" alt="RapidLab">
-    </a>
-    <button class="dashboard-sidebar__close dashboard-mobile-only" type="button" aria-label="Close dashboard menu"></button>
-  </div>
+      <header class="dashboard__topbar">
+      <div class="container">
+        <div class="dashboard__topbar-inner">
+          <div class="dashboard__topbar-left">
+            <a class="dashboard__topbrand" href="index.html">
+              <img src="assets/images/logo/logo.png" alt="Tzone">
+            </a>
+          </div>
 
+          <div class="dashboard__topbar-right">
+            <div class="dashboard__profile">
+              <button class="dashboard__avatar" type="button" aria-label="Profile menu" aria-expanded="false">
+                <img src="assets/images/user1.jpg" alt="Ashraf Smith">
+              </button>
 
+              <div class="dashboard__dropdown dashboard__dropdown--static">
+                <div class="dashboard__dropdown-item-wrap">
+                  <a class="dropdown-item dashboard__dropdown-parent" href="#" aria-expanded="false">
+                    <span class="dashboard__dropdown-user">
+                      <img src="assets/images/user1.jpg" alt="Ashraf Smith">
+                    </span>
+                    <span>Account &amp; Settings</span>
+                    <i class="fa-solid fa-angle-right dashboard__dropdown-caret"></i>
+                  </a>
 
-  <div class="dashboard-sidebar__balance">
-    <div class="dashboard-sidebar__balance-top">
-      <span class="dashboard-sidebar__balance-label">Current Balance</span>
-      <i class="fa-regular fa-eye"></i>
-    </div>
-    <h3 class="dashboard-sidebar__balance-amount">$12,540.00</h3>
-    <span class="dashboard-sidebar__balance-credit">Available Credit</span>
-    <p class="dashboard-sidebar__balance-limit">$50,000.00</p>
-    <div class="dashboard-sidebar__balance-actions">
-      <a href="#" class="dashboard-sidebar__balance-btn"><i class="fa-solid fa-arrow-down"></i> Deposit</a>
-      <a href="#" class="dashboard-sidebar__balance-btn dashboard-sidebar__balance-btn--outline"><i class="fa-solid fa-arrow-up"></i> Withdraw</a>
-    </div>
-  </div>
+                  <div class="dashboard__submenu">
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-regular fa-user"></i>
+                      <span>My Profile</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-credit-card"></i>
+                      <span>Billing History</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-mobile-screen-button"></i>
+                      <span>Manage Devices</span>
+                    </a>
+                  </div>
+                </div>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Subscribe</span>
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-tv"></i>
+                  <span>Sign in to TV</span>
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-regular fa-circle-question"></i>
+                  <span>Help &amp; Support</span>
+                </a>
+                <div class="dashboard__dropdown-item-wrap">
+                  <a class="dropdown-item dashboard__dropdown-parent" href="#" aria-expanded="false">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                    <span>More</span>
+                    <i class="fa-solid fa-angle-right dashboard__dropdown-caret"></i>
+                  </a>
 
-  <div class="dashboard-sidebar__body">
-    <span class="dashboard-sidebar__nav-title">Main Menu</span>
-    <ul class="dashboard-sidebar__menu">
-      <li class="dashboard-sidebar__menu-item active">
-        <a class="dashboard-sidebar__menu-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-building-columns"></i><span>Take Loan</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-regular fa-file-lines"></i><span>My Loans</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-wallet"></i><span>Deposit</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-money-bill-transfer"></i><span>Withdraw</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-receipt"></i><span>Transactions</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-regular fa-circle-question"></i><span>Support Ticket</span><small>2</small></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-shield-halved"></i><span>2FA Setting</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-regular fa-user"></i><span>Profile</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-lock"></i><span>Change Password</span></a>
-      </li>
-      <li class="dashboard-sidebar__menu-item">
-        <a class="dashboard-sidebar__menu-link" href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a>
-      </li>
-    </ul>
-  </div>
-
-  <div class="dashboard-sidebar__help">
-    <span class="dashboard-sidebar__help-icon"><i class="fa-solid fa-headset"></i></span>
-    <div>
-      <p class="dashboard-sidebar__help-title">Need Help?</p>
-      <a class="dashboard-sidebar__help-link" href="mailto:support@rapidlab.com">Contact Support</a>
-    </div>
-  </div>
-</aside>
-<!-- dashboard sidebar -->
-
-
-    <div class="dashboard-content">
-      <!-- dashboard header -->
-<header class="dashboard-header">
-  <div class="dashboard-header__left">
-    <button class="dashboard-header__menu dashboard-mobile-only" type="button" data-toggle="offcanvas-sidebar" data-target="#dashboard-sidebar">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-    <form class="dashboard-header__search">
-      <input class="dashboard-header__search-input" type="text" placeholder="Search here...">
-      <button class="dashboard-header__search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-    </form>
-  </div>
-
-  <div class="dashboard-header__right">
-    <div class="dashboard-header__profile dropdown">
-      <button class="dashboard-header__avatar" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-        <span class="dashboard-header__avatar-text">AS</span>
-      </button>
-      <div class="dropdown-menu dropdown-menu-end dashboard-header__dropdown">
-        <div class="dashboard-header__dropdown-user">
-          <span class="dashboard-header__dropdown-avatar">AS</span>
-          <div>
-            <div class="h6 dashboard-header__dropdown-name">Ashraf Smith</div>
-            <p>Premium Member</p>
+                  <div class="dashboard__submenu">
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-circle-info"></i>
+                      <span>About Us</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-shield-halved"></i>
+                      <span>Privacy Policy</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-regular fa-file-lines"></i>
+                      <span>Terms &amp; Conditions</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item dashboard__dropdown-logout btn btn--base" href="login.html">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  <span>Sign Out</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-        <a class="dropdown-item" href="#">
-          <i class="fa-regular fa-user"></i>
-          My Profile
-        </a>
-        <a class="dropdown-item" href="#">
-          <i class="fa-solid fa-gear"></i>
-          Settings
-        </a>
-        <a class="dropdown-item" href="#">
-          <i class="fa-solid fa-shield-halved"></i>
-          Security
-        </a>
-        <div class="dropdown-divider"></div>
-        <a class="dropdown-item dashboard-header__dropdown-logout" href="login.html">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          Logout
-        </a>
       </div>
-    </div>
-  </div>
-</header>
-<!-- dashboard header -->
+    </header>
+    <div class="container">
+      <div class="dashboard__shell">
+        <aside class="dashboard__sidebar">
+          <a class="dashboard__brand d-none" href="index.html">
+            <img src="assets/images/logo/logo.png" alt="Tzone">
+          </a>
 
-
-      <div class="dashboard-body">
-        <div class="dashboard-welcome">
-          <div class="dashboard-welcome__content">
-            <span class="dashboard-welcome__subtitle">Loan Dashboard</span>
-            <h1 class="dashboard-welcome__title">Welcome back, John</h1>
-            <p class="dashboard-welcome__text">
-              Track your loan applications, deposits, repayments, and support
-              activity from one focused workspace.
-            </p>
+          <div class="dashboard__sidebar-card">
+            <span class="dashboard__sidebar-label">Account & Settings</span>
+            <ul class="dashboard__nav">
+              <li class="dashboard__nav-item active">
+                <a class="dashboard__nav-link" href="dashboard.html">
+                  <i class="fa-solid fa-house"></i>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-tv"></i>
+                  <span>My List</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-regular fa-clock"></i>
+                  <span>Watch History</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-regular fa-user"></i>
+                  <span>My Profile</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-receipt"></i>
+                  <span>Billing History</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-display"></i>
+                  <span>Sign in to TV</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-computer"></i>
+                  <span>Manage Devices</span>
+                </a>
+              </li>
+            </ul>
           </div>
-          <div class="dashboard-welcome__actions">
-            <a class="dashboard-btn dashboard-btn--light" href="#"
-              ><i class="fa-solid fa-plus"></i> Apply Loan</a
-            >
-            <a class="dashboard-btn dashboard-btn--white" href="#"
-              ><i class="fa-solid fa-wallet"></i> Deposit</a
-            >
-          </div>
-        </div>
-
-        <div class="dashboard-summary">
-          <div class="dashboard-summary__card">
-            <span class="dashboard-summary__icon dashboard-summary__icon--base"
-              ><i class="fa-solid fa-wallet"></i
-            ></span>
-            <span class="dashboard-summary__label">Available Balance</span>
-            <div class="h3 dashboard-summary__value">$12,540.00</div>
-            <p class="dashboard-summary__meta dashboard-summary__meta--up">
-              <i class="fa-solid fa-arrow-trend-up"></i> 18.5% this month
-            </p>
-          </div>
-          <div class="dashboard-summary__card">
-            <span class="dashboard-summary__icon dashboard-summary__icon--green"
-              ><i class="fa-solid fa-building-columns"></i
-            ></span>
-            <span class="dashboard-summary__label">Active Loan</span>
-            <div class="h3 dashboard-summary__value">$15,000.00</div>
-            <p class="dashboard-summary__meta">3 running loans</p>
-          </div>
-          <div class="dashboard-summary__card">
-            <span
-              class="dashboard-summary__icon dashboard-summary__icon--orange"
-              ><i class="fa-solid fa-calendar-check"></i
-            ></span>
-            <span class="dashboard-summary__label">Next Installment</span>
-            <div class="h3 dashboard-summary__value">$500.00</div>
-            <p class="dashboard-summary__meta">Due on 15 May</p>
-          </div>
-          <div class="dashboard-summary__card">
-            <span class="dashboard-summary__icon dashboard-summary__icon--blue"
-              ><i class="fa-solid fa-headset"></i
-            ></span>
-            <span class="dashboard-summary__label">Support Tickets</span>
-            <div class="h3 dashboard-summary__value">02</div>
-            <p class="dashboard-summary__meta">1 ticket pending</p>
-          </div>
-        </div>
-
-        <div class="row gy-4">
-          <div class="col-lg-6">
-            <div class="dashboard-panel dashboard-panel--overview">
-              <div class="dashboard-panel__header">
-                <div>
-                  <span class="dashboard-panel__subtitle">Overview</span>
-                  <h4 class="dashboard-panel__title">Account Overview</h4>
-                </div>
-              </div>
-              <div class="dashboard-overview">
-                <div class="dashboard-overview__item">
-                  <span
-                    class="dashboard-overview__icon dashboard-overview__icon--base"
-                    ><i class="fa-solid fa-piggy-bank"></i
-                  ></span>
-                  <div class="dashboard-overview__content">
-                    <span class="dashboard-overview__label"
-                      >Total Deposits</span
-                    >
-                    <h5 class="dashboard-overview__value">$12,500.00</h5>
-                  </div>
-                  <span
-                    class="dashboard-overview__badge dashboard-overview__badge--up"
-                    >+18.5%</span
-                  >
-                </div>
-                <div class="dashboard-overview__item">
-                  <span
-                    class="dashboard-overview__icon dashboard-overview__icon--green"
-                    ><i class="fa-solid fa-arrow-trend-up"></i
-                  ></span>
-                  <div class="dashboard-overview__content">
-                    <span class="dashboard-overview__label"
-                      >Monthly Profit</span
-                    >
-                    <h5 class="dashboard-overview__value">$2,350.00</h5>
-                  </div>
-                  <span
-                    class="dashboard-overview__badge dashboard-overview__badge--up"
-                    >+25.1%</span
-                  >
-                </div>
-                <div class="dashboard-overview__item">
-                  <span
-                    class="dashboard-overview__icon dashboard-overview__icon--orange"
-                    ><i class="fa-solid fa-arrow-up-from-bracket"></i
-                  ></span>
-                  <div class="dashboard-overview__content">
-                    <span class="dashboard-overview__label"
-                      >Total Withdraw</span
-                    >
-                    <h5 class="dashboard-overview__value">$4,750.00</h5>
-                  </div>
-                  <span class="dashboard-overview__badge">12.4%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="dashboard-panel dashboard-panel--status">
-              <div class="dashboard-panel__header">
-                <div>
-                  <span class="dashboard-panel__subtitle">Status</span>
-                  <h4 class="dashboard-panel__title">Loan Progress</h4>
-                </div>
-              </div>
-              <div class="dashboard-progress">
-                <div class="dashboard-progress__circle">
-                  <span class="dashboard-progress__number">72%</span>
-                  <span class="dashboard-progress__text">Paid</span>
-                </div>
-                <div class="dashboard-progress__list">
-                  <p class="dashboard-progress__item">
-                    <span
-                      class="dashboard-progress__dot dashboard-progress__dot--base"
-                    ></span>
-                    Paid Amount <strong>$10,800</strong>
-                  </p>
-                  <p class="dashboard-progress__item">
-                    <span
-                      class="dashboard-progress__dot dashboard-progress__dot--green"
-                    ></span>
-                    Remaining <strong>$4,200</strong>
-                  </p>
-                  <p class="dashboard-progress__item">
-                    <span
-                      class="dashboard-progress__dot dashboard-progress__dot--orange"
-                    ></span>
-                    Next Due <strong>$500</strong>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="dashboard-panel dashboard-panel--activity">
-              <div class="dashboard-panel__header">
-                <div>
-                  <span class="dashboard-panel__subtitle">Today</span>
-                  <h4 class="dashboard-panel__title">Recent Activity</h4>
-                </div>
-              </div>
-              <div class="dashboard-activity">
-                <div class="dashboard-activity__item">
-                  <span
-                    class="dashboard-activity__icon dashboard-activity__icon--green"
-                    ><i class="fa-solid fa-arrow-down"></i
-                  ></span>
-                  <div class="dashboard-activity__content">
-                    <h5 class="h6 dashboard-activity__title">
-                      Deposit completed <span>+$500.00</span>
-                    </h5>
-                    <p class="dashboard-activity__time">Today, 10:30 AM</p>
-                  </div>
-                </div>
-                <div class="dashboard-activity__item">
-                  <span
-                    class="dashboard-activity__icon dashboard-activity__icon--orange"
-                    ><i class="fa-solid fa-arrow-up"></i
-                  ></span>
-                  <div class="dashboard-activity__content">
-                    <h5 class="h6 dashboard-activity__title">
-                      Withdraw request <span>-$100.00</span>
-                    </h5>
-                    <p class="dashboard-activity__time">Yesterday, 04:20 PM</p>
-                  </div>
-                </div>
-                <div class="dashboard-activity__item">
-                  <span
-                    class="dashboard-activity__icon dashboard-activity__icon--base"
-                    ><i class="fa-solid fa-building-columns"></i
-                  ></span>
-                  <div class="dashboard-activity__content">
-                    <h5 class="h6 dashboard-activity__title">
-                      Loan approved <span>+$10,000</span>
-                    </h5>
-                    <p class="dashboard-activity__time">2 days ago</p>
-                  </div>
-                </div>
-                <a class="dashboard-link" href="#"
-                  >View all activity <i class="fa-solid fa-arrow-right"></i
-                ></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="dashboard-panel dashboard-panel--table">
-              <div class="dashboard-panel__header">
-                <div>
-                  <span class="dashboard-panel__subtitle">Loans</span>
-                  <h4 class="dashboard-panel__title">Running Loan Plans</h4>
-                </div>
-                <a class="dashboard-link dashboard-link--inline" href="#"
-                  >View all <i class="fa-solid fa-arrow-right"></i
-                ></a>
-              </div>
-              <div class="dashboard-table-wrap">
-                <table class="dashboard-table">
-                  <thead>
-                    <tr>
-                      <th>Loan ID</th>
-                      <th>Plan</th>
-                      <th>Amount</th>
-                      <th>Interest</th>
-                      <th>Next Date</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td data-label="Loan ID">LN-2024-001</td>
-                      <td data-label="Plan">Personal Loan</td>
-                      <td data-label="Amount">$5,000.00</td>
-                      <td data-label="Interest">10.5%</td>
-                      <td data-label="Next Date">15 May 2024</td>
-                      <td data-label="Status">
-                        <span class="dashboard-status">Running</span>
-                      </td>
-                      <td data-label="Action">
-                        <a class="dashboard-table__action" href="#"
-                          ><i class="fa-regular fa-eye"></i
-                        ></a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-label="Loan ID">LN-2024-002</td>
-                      <td data-label="Plan">Business Loan</td>
-                      <td data-label="Amount">$8,000.00</td>
-                      <td data-label="Interest">12.0%</td>
-                      <td data-label="Next Date">20 May 2024</td>
-                      <td data-label="Status">
-                        <span class="dashboard-status">Running</span>
-                      </td>
-                      <td data-label="Action">
-                        <a class="dashboard-table__action" href="#"
-                          ><i class="fa-regular fa-eye"></i
-                        ></a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td data-label="Loan ID">LN-2024-003</td>
-                      <td data-label="Plan">Education Loan</td>
-                      <td data-label="Amount">$3,000.00</td>
-                      <td data-label="Interest">9.5%</td>
-                      <td data-label="Next Date">25 May 2024</td>
-                      <td data-label="Status">
-                        <span class="dashboard-status">Running</span>
-                      </td>
-                      <td data-label="Action">
-                        <a class="dashboard-table__action" href="#"
-                          ><i class="fa-regular fa-eye"></i
-                        ></a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="dashboard-panel dashboard-panel--actions">
-              <div class="dashboard-panel__header">
-                <div>
-                  <span class="dashboard-panel__subtitle">Shortcuts</span>
-                  <h4 class="dashboard-panel__title">Quick Actions</h4>
-                </div>
-              </div>
-              <div class="dashboard-actions">
-                <a class="dashboard-action" href="#"
-                  ><i class="fa-solid fa-building-columns"></i
-                  ><span>Take Loan</span></a
-                >
-                <a class="dashboard-action" href="#"
-                  ><i class="fa-solid fa-wallet"></i><span>Deposit</span></a
-                >
-                <a class="dashboard-action" href="#"
-                  ><i class="fa-solid fa-money-bill-transfer"></i
-                  ><span>Withdraw</span></a
-                >
-                <a class="dashboard-action" href="#"
-                  ><i class="fa-solid fa-shield-halved"></i
-                  ><span>Installment</span></a
-                >
-              </div>
+        </aside>
+        <div class="dashboard__content">
+          <div class="dashboard__body" data-lenis-prevent>
+            <div class="dashboard__empty">
+              <h1 class="dashboard__empty-title">Add content to your list to watch later!</h1>
+              <p class="dashboard__empty-text">
+                Navigate to any content and click on the Plus (+) icon to add them to your list.
+              </p>
             </div>
           </div>
         </div>
@@ -527,4 +243,3 @@
 </body>
 
 </html>
-

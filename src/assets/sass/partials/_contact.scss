@@ -1,0 +1,365 @@
+/* ========================= Contact CSS Start ================================== */
+.contact {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--section-radius);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 40px;
+        right: -120px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: hsl(var(--base) / .12);
+        filter: blur(60px);
+        pointer-events: none;
+    }
+
+    &__header {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto 44px;
+        text-align: center;
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        padding: 7px 15px;
+        border: 1px solid hsl(var(--base) / .35);
+        border-radius: 999px;
+        color: hsl(var(--base));
+        background: hsl(var(--base) / .1);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    &__title {
+        margin-bottom: 14px;
+        color: hsl(var(--heading-color));
+        font-size: clamp(32px, 4vw, 56px);
+        font-weight: 750;
+        line-height: 1.08;
+    }
+
+    &__subtitle {
+        max-width: 610px;
+        margin: 0 auto;
+        color: hsl(var(--white) / .7);
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}
+
+.contact-info {
+    position: relative;
+    height: 100%;
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid hsl(var(--white) / .12);
+    border-radius: 16px;
+    background: hsl(var(--white) / .055);
+    text-align: center;
+    transition: border-color .25s ease, transform .25s ease, background .25s ease;
+
+    &:hover {
+        border-color: hsl(var(--base) / .5);
+        background: hsl(var(--white) / .08);
+
+    }
+
+    &__icon {
+        --size: 64px;
+        display: flex;
+        width: var(--size);
+        height: var(--size);
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        color: hsl(var(--white));
+        background: hsl(var(--base));
+
+    }
+
+    &__icon-symbol {
+        color: hsl(var(--white));
+        font-size: 30px;
+        line-height: 1;
+    }
+
+    &__title {
+        margin-bottom: 10px;
+        color: hsl(var(--heading-color));
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    &__desc {
+        min-height: 54px;
+        margin-bottom: 0;
+        color: hsl(var(--white) / .68);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    &__link {
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 22px;
+        color: hsl(var(--white));
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+
+        &:hover {
+            color: hsl(var(--base));
+        }
+
+        svg {
+            width: 1.15em;
+            height: 1.15em;
+            flex: 0 0 auto;
+        }
+    }
+}
+
+.contact-card {
+    position: relative;
+    z-index: 1;
+    padding: 34px;
+    overflow: hidden;
+    border: 1px solid hsl(var(--white) / .12);
+    border-radius: 20px;
+    background: linear-gradient(145deg, hsl(var(--white) / .075), hsl(var(--white) / .035));
+    box-shadow: 0 24px 70px hsl(var(--black) / .25);
+
+    >.row {
+        --bs-gutter-x: 56px;
+        --bs-gutter-y: 34px;
+        align-items: stretch;
+
+        >[class*=col-]:first-child {
+            position: relative;
+
+
+        }
+    }
+
+    .section-heading {
+        margin-bottom: 26px;
+    }
+
+    .section-heading__name {
+        margin-bottom: 10px;
+    }
+
+    .section-heading__title {
+        margin-bottom: 16px;
+        color: hsl(var(--heading-color));
+        font-size: clamp(32px, 3.5vw, 48px);
+        line-height: 1.12;
+    }
+
+    .section-heading__desc {
+        max-width: 500px;
+        margin-bottom: 22px;
+        color: hsl(var(--white) / .68);
+    }
+}
+
+.contact-step {
+    display: grid;
+    max-width: 583px;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-step-item {
+    padding: 18px;
+    border: 1px solid hsl(var(--white) / .1);
+    border-radius: 14px;
+    background: hsl(var(--black) / .18);
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid hsl(var(--white) / .1);
+    }
+
+    &__icon {
+        --size: 42px;
+        display: flex;
+        width: var(--size);
+        height: var(--size);
+        flex: 0 0 var(--size);
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: hsl(var(--base));
+
+    }
+
+    &__icon-symbol {
+        color: hsl(var(--white));
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        margin-bottom: 0;
+        color: hsl(var(--heading-color));
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    &__desc {
+        margin-bottom: 0;
+        color: hsl(var(--white) / .65);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.65;
+    }
+}
+
+.contact-form {
+    height: 100%;
+    padding: 26px;
+    border: 1px solid hsl(var(--white) / .1);
+    border-radius: 16px;
+    background: hsl(var(--black) / .2);
+
+    &__body {
+        display: grid;
+        gap: 18px;
+    }
+
+    .row {
+        --bs-gutter-y: 18px;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .form--label {
+        margin-bottom: 8px;
+        color: hsl(var(--white) / .86);
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .form--control {
+        min-height: 52px;
+        border-color: hsl(var(--white) / .12);
+        border-radius: 10px;
+        color: hsl(var(--white));
+        background: hsl(var(--white) / .06);
+
+        &::placeholder {
+            color: hsl(var(--white) / .45);
+        }
+
+        &:focus {
+            border-color: hsl(var(--base));
+            box-shadow: 0 0 0 3px hsl(var(--base) / .12);
+        }
+    }
+
+    textarea.form--control {
+        min-height: 158px;
+        resize: vertical;
+    }
+
+    .g-recaptcha {
+        overflow: hidden;
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 1199px) {
+    .contact-info {
+        padding: 22px;
+
+        &__icon {
+            --size: 56px;
+        }
+    }
+
+    .contact-card {
+        padding: 26px;
+
+        >.row {
+            --bs-gutter-x: 40px;
+        }
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .contact-card {
+        >.row>[class*=col-]:first-child::after {
+            display: none;
+        }
+    }
+
+    .contact-step {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .contact {
+        &__header {
+            margin-bottom: 32px;
+        }
+    }
+
+    .contact-info {
+        padding: 20px;
+    }
+
+    .contact-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .contact-form {
+        padding: 18px;
+    }
+}
+
+.google__maps iframe {
+    height: 400px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 24px;
+}
+
+/* ========================================== Contact Css End ======================================*/

@@ -37,6 +37,7 @@
   // ============================ Smooth Scroll Start ============================
   $(document).ready(function () {
     initializeLenis();
+    initializeDashboardDropdown();
     if (typeof initializeBannerGsapAnimation === 'function') {
       initializeBannerGsapAnimation();
     }
@@ -69,7 +70,7 @@
 
         return Boolean(
           node.closest(
-            '[data-lenis-prevent], .select2-results__options, .modal, .offcanvas__area, .product-sidebar'
+            '[data-lenis-prevent], .select2-results__options, .modal, .offcanvas__area, .product-sidebar, .dashboard-body, .dashboard-sidebar__body'
           )
         );
       },
@@ -136,6 +137,66 @@
         }
       });
     }
+  }
+
+  function initializeDashboardDropdown() {
+    const profile = document.querySelector('.dashboard__profile');
+    if (!profile) return;
+
+    const avatar = profile.querySelector('.dashboard__avatar');
+    const submenuParents = profile.querySelectorAll('.dashboard__dropdown-parent');
+
+    function closeSubmenus(exceptWrap) {
+      submenuParents.forEach(function (parent) {
+        const wrap = parent.closest('.dashboard__dropdown-item-wrap');
+        if (wrap !== exceptWrap) {
+          wrap.classList.remove('is-submenu-open');
+          parent.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    function closeDropdown() {
+      profile.classList.remove('is-open');
+      closeSubmenus();
+    }
+
+    if (avatar) {
+      avatar.addEventListener('click', function (event) {
+        event.stopPropagation();
+        const isOpen = profile.classList.toggle('is-open');
+        avatar.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    submenuParents.forEach(function (parent) {
+      parent.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const wrap = parent.closest('.dashboard__dropdown-item-wrap');
+        if (!wrap) return;
+
+        const willOpen = !wrap.classList.contains('is-submenu-open');
+        closeSubmenus(wrap);
+        wrap.classList.toggle('is-submenu-open', willOpen);
+        parent.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!profile.contains(event.target)) {
+        closeDropdown();
+        if (avatar) avatar.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeDropdown();
+        if (avatar) avatar.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
   // ============================= Smooth Scroll End =============================
 
