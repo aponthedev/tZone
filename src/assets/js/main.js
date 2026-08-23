@@ -659,49 +659,47 @@ if ($('.ten-item__slider').length) {
     },
   });
 }
-  // ========================= Season Episode Swiper End ====================
-  // ======================== Season Episode Swiper Start ===================
-  if ($('.popular-item__slider').length) {
-    new Swiper('.popular-item__slider', {
-      slidesPerView: 6,
-      spaceBetween: 16,
-      grabCursor: true,
+  // ========================= top 10 Episode Swiper End ====================
+  // ======================== populer Episode Swiper Start ===================
+if ($('.popular-item__slider').length) {
+  new Swiper('.popular-item__slider', {
+    slidesPerView: 1,
+    spaceBetween: 14,
+    speed: 700,
+    grabCursor: false,
 
-      navigation: {
-        nextEl: '.popular-item__next',
-        prevEl: '.popular-item__prev',
+    navigation: {
+      nextEl: '.popular-item__prev',
+      prevEl: '.popular-item__next',
+    },
+
+    breakpoints: {
+      424: {
+        slidesPerView: 2,
+        spaceBetween: 18,
       },
+      576: {
+        slidesPerView: 3,
+        spaceBetween: 18,
+      },
+      768: {
+        slidesPerView: 4,
+        spaceBetween: 20,
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 24,
+      },
+      1500: {
+        slidesPerView: 6,
+        spaceBetween: 24,
+      },
+    },
+  });
+}
 
-      breakpoints: {
-        1600: {
-          slidesPerView: 6,
-          spaceBetween: 16
-        },
-        1200: {
-          slidesPerView: 5,
-          spaceBetween: 16
-        },
-        992: {
-          slidesPerView: 4,
-          spaceBetween: 16
-        },
-        768: {
-          slidesPerView: 3,
-          spaceBetween: 16
-        },
-        576: {
-          slidesPerView: 2,
-          spaceBetween: 15
-        },
-        320: {
-          slidesPerView: 2,
-          spaceBetween: 12
-        }
-      }
-    });
-  }
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
+  // ========================= popular Episode Swiper End ====================
+  // ========================= live Episode Swiper End ====================
   if ($('.live-tvSwiper').length) {
     new Swiper('.live-tvSwiper', {
       slidesPerView: 7,
@@ -740,13 +738,13 @@ if ($('.ten-item__slider').length) {
           spaceBetween: 15,
         },
         320: {
-          slidesPerView: 2,
+          slidesPerView: 1,
           spaceBetween: 12,
         }
       }
     });
   }
-  // ========================= Season Episode Swiper End ====================
+  // ========================= live Episode Swiper End ====================
   // ========================= Season Episode Swiper End ====================
   if ($('.boot-item__slider').length) {
     new Swiper('.boot-item__slider', {
