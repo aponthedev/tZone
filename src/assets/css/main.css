@@ -548,6 +548,12 @@ button:focus {
     padding-left: 110px;
 }
 
+@media screen and (max-width: 767px) {
+    .container-fluid {
+        padding: 0 10px;
+    }
+}
+
 .section-padding {
     padding-left: 30px;
 }
@@ -4955,19 +4961,95 @@ input[type=number] {
 }
 
 /* ================= Responsive ================= */
-@media (max-width: 1199px) {
+@media (min-width: 1600px) {
+    .footer {
+        padding-top: 86px;
+    }
+
+    .footer__wrap {
+        padding-bottom: 50px;
+    }
+
+    .footer__left {
+        max-width: 400px;
+    }
+
+    .footer__desc {
+        max-width: 380px;
+        font-size: 16px;
+    }
+
+    .footer__title {
+        font-size: 24px;
+    }
+
+    .footer__center ul li a {
+        font-size: 17px;
+    }
+
+    .footer__right {
+        max-width: 470px;
+    }
+
+    .footer__info {
+        max-width: 1440px;
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .footer {
+        padding-top: 66px;
+    }
+
+    .footer__logo {
+        max-width: 155px;
+    }
+
+    .footer__left {
+        max-width: 320px;
+    }
+
+    .footer__right {
+        max-width: 100%;
+    }
+
+    .footer__info {
+        max-width: 100%;
+    }
+
     .footer__info__item {
-        padding: 24px 22px;
+        padding: 24px 28px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .footer__wrap {
+        padding-bottom: 34px;
+    }
+
+    .footer__left {
+        max-width: 100%;
+    }
+
+    .footer__info__item {
+        padding: 22px 18px;
+        gap: 16px;
     }
 
     .footer__info__icon {
         flex-basis: 64px;
         width: 64px;
         height: 64px;
+        padding: 16px;
     }
 
     .footer__info__title {
         font-size: 18px;
+    }
+
+    .footer__info__desc {
+        font-size: 14px;
     }
 }
 
@@ -4976,20 +5058,26 @@ input[type=number] {
         padding-top: 55px;
     }
 
+    .footer__wrap > .row {
+        row-gap: 32px;
+    }
+
     .footer__left, .footer__right {
         max-width: 100%;
     }
 
     .footer__center, .footer__right {
-        margin-top: 35px;
+        margin-top: 0;
     }
 
     .footer__info {
         grid-template-columns: 1fr;
+        margin-top: 34px;
     }
 
     .footer__info__item {
         min-height: auto;
+        padding: 22px 24px;
     }
 
     .footer__info__item:not(:last-child)::after {
@@ -5004,24 +5092,44 @@ input[type=number] {
 
 @media (max-width: 575px) {
     .footer {
-        padding-top: 45px;
+        padding-top: 42px;
+        padding-bottom: 14px;
     }
 
     .footer__logo {
-        max-width: 145px;
+        max-width: 136px;
+        margin-bottom: 18px;
     }
 
     .footer__title {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
         font-size: 20px;
+    }
+
+    .footer__desc {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .footer__center ul {
+        gap: 12px;
+    }
+
+    .footer__center ul li a {
+        gap: 10px;
+        font-size: 15px;
     }
 
     .footer__input__wrapper {
         min-height: 52px;
+        margin-bottom: 22px;
     }
 
     .footer__input__button {
-        width: 72px;
-        min-width: 72px;
+        width: 68px;
+        min-width: 68px;
+        font-size: 18px;
     }
 
     .footer__info {
@@ -5029,23 +5137,24 @@ input[type=number] {
     }
 
     .footer__info__item {
-        gap: 15px;
-        padding: 22px 18px;
+        gap: 14px;
+        padding: 18px 16px;
     }
 
     .footer__info__icon {
-        flex-basis: 58px;
-        width: 58px;
-        height: 58px;
-        padding: 15px;
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+        padding: 14px;
     }
 
     .footer__info__title {
-        font-size: 17px;
+        margin-bottom: 5px;
+        font-size: 16px;
     }
 
     .footer__info__desc {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .footer .social__icon {
@@ -5053,8 +5162,63 @@ input[type=number] {
     }
 
     .footer .social__icon li a {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 375px) {
+    .footer__wrap {
+        padding-bottom: 28px;
+    }
+
+    .footer__logo {
+        max-width: 126px;
+    }
+
+    .footer__title {
+        font-size: 18px;
+    }
+
+    .footer__desc {
+        font-size: 13px;
+    }
+
+    .footer__center ul li a {
+        font-size: 14px;
+    }
+
+    .footer__input__wrapper {
+        min-height: 48px;
+    }
+
+    .footer__input__button {
+        width: 60px;
+        min-width: 60px;
+    }
+
+    .footer__info {
+        margin-top: 24px;
+    }
+
+    .footer__info__item {
+        padding: 16px 14px;
+        gap: 12px;
+    }
+
+    .footer__info__icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        padding: 12px;
+    }
+
+    .footer__info__title {
+        font-size: 15px;
+    }
+
+    .footer__info__desc {
+        font-size: 11px;
     }
 }
 /* ====================== Footer Section End ====================== */
@@ -7949,6 +8113,11 @@ body:has(.header-three__rail:hover) .new-item__next {
     pointer-events: none;
 }
 
+@media (max-width: 768px) {
+    .header-three__rail {
+        background-color: hsl(var(--black));
+    }
+}
 /* ======================= Header Three End ======================= */
 /* ======================  Reality-show Section Start  ======================*/
 .reality__card {

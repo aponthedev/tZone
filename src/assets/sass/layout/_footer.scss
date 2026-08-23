@@ -460,21 +460,97 @@
 
 /* ================= Responsive ================= */
 
+@media (min-width: 1600px) {
+    .footer {
+        padding-top: 86px;
+
+        &__wrap {
+            padding-bottom: 50px;
+        }
+
+        &__left {
+            max-width: 400px;
+        }
+
+        &__desc {
+            max-width: 380px;
+            font-size: 16px;
+        }
+
+        &__title {
+            font-size: 24px;
+        }
+
+        &__center ul li a {
+            font-size: 17px;
+        }
+
+        &__right {
+            max-width: 470px;
+        }
+
+        &__info {
+            max-width: 1440px;
+            margin-top: 50px;
+        }
+    }
+}
+
+@media (max-width: 1399px) {
+    .footer {
+        padding-top: 66px;
+
+        &__logo {
+            max-width: 155px;
+        }
+
+        &__left {
+            max-width: 320px;
+        }
+
+        &__right {
+            max-width: 100%;
+        }
+
+        &__info {
+            max-width: 100%;
+
+            &__item {
+                padding: 24px 28px;
+            }
+        }
+    }
+}
+
 @media (max-width: 1199px) {
     .footer {
+        &__wrap {
+            padding-bottom: 34px;
+        }
+
+        &__left {
+            max-width: 100%;
+        }
+
         &__info {
             &__item {
-                padding: 24px 22px;
+                padding: 22px 18px;
+                gap: 16px;
             }
 
             &__icon {
                 flex-basis: 64px;
                 width: 64px;
                 height: 64px;
+                padding: 16px;
             }
 
             &__title {
                 font-size: 18px;
+            }
+
+            &__desc {
+                font-size: 14px;
             }
         }
     }
@@ -484,6 +560,10 @@
     .footer {
         padding-top: 55px;
 
+        &__wrap > .row {
+            row-gap: 32px;
+        }
+
         &__left,
         &__right {
             max-width: 100%;
@@ -491,14 +571,16 @@
 
         &__center,
         &__right {
-            margin-top: 35px;
+            margin-top: 0;
         }
 
         &__info {
             grid-template-columns: 1fr;
+            margin-top: 34px;
 
             &__item {
                 min-height: auto;
+                padding: 22px 24px;
 
                 &:not(:last-child)::after {
                     top: auto;
@@ -515,46 +597,67 @@
 
 @media (max-width: 575px) {
     .footer {
-        padding-top: 45px;
+        padding-top: 42px;
+        padding-bottom: 14px;
 
         &__logo {
-            max-width: 145px;
+            max-width: 136px;
+            margin-bottom: 18px;
         }
 
         &__title {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
             font-size: 20px;
+        }
+
+        &__desc {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        &__center ul {
+            gap: 12px;
+        }
+
+        &__center ul li a {
+            gap: 10px;
+            font-size: 15px;
         }
 
         &__input__wrapper {
             min-height: 52px;
+            margin-bottom: 22px;
         }
 
         &__input__button {
-            width: 72px;
-            min-width: 72px;
+            width: 68px;
+            min-width: 68px;
+            font-size: 18px;
         }
 
         &__info {
             margin-top: 30px;
 
             &__item {
-                gap: 15px;
-                padding: 22px 18px;
+                gap: 14px;
+                padding: 18px 16px;
             }
 
             &__icon {
-                flex-basis: 58px;
-                width: 58px;
-                height: 58px;
-                padding: 15px;
+                flex-basis: 54px;
+                width: 54px;
+                height: 54px;
+                padding: 14px;
             }
 
             &__title {
-                font-size: 17px;
+                margin-bottom: 5px;
+                font-size: 16px;
             }
 
             &__desc {
-                font-size: 13px;
+                font-size: 12px;
             }
         }
     }
@@ -563,8 +666,65 @@
         gap: 10px;
 
         li a {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
+        }
+    }
+}
+
+@media (max-width: 375px) {
+    .footer {
+        &__wrap {
+            padding-bottom: 28px;
+        }
+
+        &__logo {
+            max-width: 126px;
+        }
+
+        &__title {
+            font-size: 18px;
+        }
+
+        &__desc {
+            font-size: 13px;
+        }
+
+        &__center ul li a {
+            font-size: 14px;
+        }
+
+        &__input__wrapper {
+            min-height: 48px;
+        }
+
+        &__input__button {
+            width: 60px;
+            min-width: 60px;
+        }
+
+        &__info {
+            margin-top: 24px;
+
+            &__item {
+                padding: 16px 14px;
+                gap: 12px;
+            }
+
+            &__icon {
+                flex-basis: 48px;
+                width: 48px;
+                height: 48px;
+                padding: 12px;
+            }
+
+            &__title {
+                font-size: 15px;
+            }
+
+            &__desc {
+                font-size: 11px;
+            }
         }
     }
 }
