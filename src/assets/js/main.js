@@ -553,29 +553,14 @@
 
 
   // ========================= Testimonial Swiper Js Start =====================
-  const swiperTestimonials = new Swiper('.slider__class', {
+  const swiperBanner = new Swiper('.banner__slider', {
     loop: true,
     speed: 1000,
-    spaceBeteen: 32,
-    grabCursor: true,
-    effect: 'creative',
-    creativeEffect: {
-      prev: {
-        scale: ['0.9'],
-        opacity: 0,
-      },
-      next: {
-        scale: ['0.9'],
-        opacity: 0,
-      },
-    },
+    spaceBetween: 24,
+    effect: 'fade',
     autoplay: {
-      delay: 3500,
+      delay: 2500,
       disableOnInteraction: false,
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
     },
   });
   // ========================= Testimonial Swiper Js End =====================
@@ -1025,73 +1010,73 @@
   }
   // ========================= sports Episode Swiper End ====================
   // ========================= sports Episode Swiper End ====================
- if ($('.recommendedSwiper').length) {
-  new Swiper('.recommendedSwiper', {
-    slidesPerView: 6,
-    spaceBetween: 16,
-    grabCursor: true,
+  if ($('.recommendedSwiper').length) {
+    new Swiper('.recommendedSwiper', {
+      slidesPerView: 6,
+      spaceBetween: 16,
+      grabCursor: true,
 
-    pagination: {
-      el: '.recommendedSwiper .swiper-pagination',
-      clickable: true,
-    },
+      pagination: {
+        el: '.recommendedSwiper .swiper-pagination',
+        clickable: true,
+      },
 
-    breakpoints: {
-      1600: {
-        slidesPerView: 6,
-        spaceBetween: 16,
-      },
-      1200: {
-        slidesPerView: 5,
-        spaceBetween: 16,
-      },
-      992: {
-        slidesPerView: 4,
-        spaceBetween: 16,
-      },
-      768: {
-        slidesPerView: 3,
-        spaceBetween: 16,
-      },
-      576: {
-        slidesPerView: 2,
-        spaceBetween: 15,
-      },
-      320: {
-        slidesPerView: 2,
-        spaceBetween: 12,
+      breakpoints: {
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 16,
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 16,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 16,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        320: {
+          slidesPerView: 2,
+          spaceBetween: 12,
+        }
       }
-    }
-  });
-}
+    });
+  }
   // ========================= sports Episode Swiper End ====================
   // ========================= Date Range Picker Start ====================
   const dateRangeInput = $('#date-range');
 
   if (dateRangeInput.length && typeof $.fn.daterangepicker === 'function') {
     dateRangeInput.daterangepicker({
-        autoUpdateInput: false,
-        opens: 'left',
-        drops: 'auto',
+      autoUpdateInput: false,
+      opens: 'left',
+      drops: 'auto',
 
-        locale: {
-            format: 'DD MMM, YYYY',
-            separator: ' - ',
-            applyLabel: 'Apply',
-            cancelLabel: 'Clear'
-        }
+      locale: {
+        format: 'DD MMM, YYYY',
+        separator: ' - ',
+        applyLabel: 'Apply',
+        cancelLabel: 'Clear'
+      }
     });
 
     dateRangeInput.on('apply.daterangepicker', function (ev, picker) {
-        $(this).val(
-            picker.startDate.format('DD MMM, YYYY') +
-            ' - ' +
-            picker.endDate.format('DD MMM, YYYY')
-        );
+      $(this).val(
+        picker.startDate.format('DD MMM, YYYY') +
+        ' - ' +
+        picker.endDate.format('DD MMM, YYYY')
+      );
     });
 
     dateRangeInput.on('cancel.daterangepicker', function () {
-        $(this).val('');
+      $(this).val('');
     });
   }
   // ========================= Date Range Picker End ====================
