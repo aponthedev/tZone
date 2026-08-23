@@ -36,11 +36,23 @@
         left: 0;
         height: 100%;
         width: 100%;
+        overflow: hidden;
+        background: hsl(var(--black));
 
         img {
+            position: absolute;
+            inset: 0;
             height: 100%;
             width: 100%;
             object-fit: cover;
+            opacity: 0;
+            transform: scale(1.02);
+            transition: opacity .9s ease, transform 1.6s ease;
+        }
+
+        img.is-active {
+            opacity: 1;
+            transform: scale(1);
         }
     }
 
@@ -59,6 +71,11 @@
         touch-action: none;
         user-select: none;
 
+        &,
+        * {
+            pointer-events: none;
+        }
+
         &.is-dragging {
             cursor: grabbing;
         }
@@ -75,7 +92,7 @@
         height: var(--orbit-card-height);
         padding: 0;
         overflow: hidden;
-        cursor: pointer;
+        cursor: default;
         border: 2px solid hsl(var(--white) / .65);
         border-radius: 12px;
         background: hsl(var(--black));

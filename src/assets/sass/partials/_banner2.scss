@@ -307,6 +307,8 @@
         border-radius: 10px;
         background: hsl(var(--black));
         transition: .3s;
+        pointer-events: none;
+        cursor: default;
     }
 
     &__posters img {

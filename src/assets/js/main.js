@@ -1,6 +1,22 @@
 (function ($) {
   'use strict';
 
+  // Banner thumbnails are decorative only. Block any old/delegated click
+  // handler before it can replace the large banner background.
+  document.addEventListener(
+    'click',
+    function (event) {
+      const bannerThumbnail = event.target.closest(
+        '.banner__small, .banner-two__posters a'
+      );
+      if (!bannerThumbnail) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true
+  );
+
   // Keep a single Lenis instance available to every scroll control.
   let lenisInstance = null;
 
@@ -35,109 +51,109 @@
   //============================ Scroll To Top Js End ========================
 
   // ============================ Smooth Scroll Start ============================
-  $(document).ready(function () {
-    initializeLenis();
-    initializeDashboardDropdown();
-    if (typeof initializeBannerGsapAnimation === 'function') {
-      initializeBannerGsapAnimation();
-    }
-    // initializeAboutGsapAnimation();
-    // initializeHowWorkGsapAnimation();
-  });
+  // $(document).ready(function () {
+  //   initializeLenis();
+  //   initializeDashboardDropdown();
+  //   if (typeof initializeBannerGsapAnimation === 'function') {
+  //     initializeBannerGsapAnimation();
+  //   }
+  //   // initializeAboutGsapAnimation();
+  //   // initializeHowWorkGsapAnimation();
+  // });
 
-  function initializeLenis() {
-    if (
-      typeof Lenis === 'undefined' ||
-      lenisInstance ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
+  // function initializeLenis() {
+  //   if (
+  //     typeof Lenis === 'undefined' ||
+  //     lenisInstance ||
+  //     window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  //   ) {
+  //     return;
+  //   }
 
-    lenisInstance = new Lenis({
-      duration: 1.35,
-      easing: function (t) {
-        return Math.min(1, 1.001 - Math.pow(2, -10 * t));
-      },
-      smoothWheel: true,
-      syncTouch: false,
-      wheelMultiplier: 0.75,
-      touchMultiplier: 0.9,
-      autoRaf: true,
-      overscroll: true,
-      prevent: function (node) {
-        if (!(node instanceof Element)) return false;
+  //   lenisInstance = new Lenis({
+  //     duration: 1.35,
+  //     easing: function (t) {
+  //       return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+  //     },
+  //     smoothWheel: true,
+  //     syncTouch: false,
+  //     wheelMultiplier: 0.75,
+  //     touchMultiplier: 0.9,
+  //     autoRaf: true,
+  //     overscroll: true,
+  //     prevent: function (node) {
+  //       if (!(node instanceof Element)) return false;
 
-        return Boolean(
-          node.closest(
-            '[data-lenis-prevent], .select2-results__options, .modal, .offcanvas__area, .product-sidebar, .dashboard-body, .dashboard-sidebar__body'
-          )
-        );
-      },
-    });
+  //       return Boolean(
+  //         node.closest(
+  //           '[data-lenis-prevent], .select2-results__options, .modal, .offcanvas__area, .product-sidebar, .dashboard-body, .dashboard-sidebar__body'
+  //         )
+  //       );
+  //     },
+  //   });
 
-    // Keep scroll-dependent UI and animation libraries in sync with Lenis.
-    lenisInstance.on('scroll', function () {
-      if (typeof ScrollTrigger !== 'undefined') {
-        ScrollTrigger.update();
-      }
-    });
+  //   // Keep scroll-dependent UI and animation libraries in sync with Lenis.
+  //   lenisInstance.on('scroll', function () {
+  //     if (typeof ScrollTrigger !== 'undefined') {
+  //       ScrollTrigger.update();
+  //     }
+  //   });
 
-    function getHeaderOffset() {
-      const header = document.querySelector('.header__area');
-      return header ? -header.getBoundingClientRect().height : 0;
-    }
+  //   function getHeaderOffset() {
+  //     const header = document.querySelector('.header__area');
+  //     return header ? -header.getBoundingClientRect().height : 0;
+  //   }
 
-    $(document).on(
-      'click.lenisAnchors',
-      'a[href*="#"]:not([href="#"]):not([data-bs-toggle]):not([data-sidebar-toggle])',
-      function (e) {
-        const linkUrl = new URL(this.href, window.location.href);
-        const currentUrl = new URL(window.location.href);
+  //   $(document).on(
+  //     'click.lenisAnchors',
+  //     'a[href*="#"]:not([href="#"]):not([data-bs-toggle]):not([data-sidebar-toggle])',
+  //     function (e) {
+  //       const linkUrl = new URL(this.href, window.location.href);
+  //       const currentUrl = new URL(window.location.href);
 
-        if (
-          linkUrl.origin !== currentUrl.origin ||
-          linkUrl.pathname.replace(/\/$/, '') !== currentUrl.pathname.replace(/\/$/, '') ||
-          !linkUrl.hash
-        ) {
-          return;
-        }
+  //       if (
+  //         linkUrl.origin !== currentUrl.origin ||
+  //         linkUrl.pathname.replace(/\/$/, '') !== currentUrl.pathname.replace(/\/$/, '') ||
+  //         !linkUrl.hash
+  //       ) {
+  //         return;
+  //       }
 
-        const targetId = decodeURIComponent(linkUrl.hash.slice(1));
-        const target = document.getElementById(targetId);
+  //       const targetId = decodeURIComponent(linkUrl.hash.slice(1));
+  //       const target = document.getElementById(targetId);
 
-        if (!target) return;
+  //       if (!target) return;
 
-        e.preventDefault();
+  //       e.preventDefault();
 
-        $('.offcanvas__area, .overlay').removeClass('active');
+  //       $('.offcanvas__area, .overlay').removeClass('active');
 
-        lenisInstance.scrollTo(target, {
-          offset: getHeaderOffset(),
-          duration: 1.35,
-          onComplete: function () {
-            if (window.location.hash !== linkUrl.hash) {
-              window.history.pushState(null, '', linkUrl.hash);
-            }
-          },
-        });
-      }
-    );
+  //       lenisInstance.scrollTo(target, {
+  //         offset: getHeaderOffset(),
+  //         duration: 1.35,
+  //         onComplete: function () {
+  //           if (window.location.hash !== linkUrl.hash) {
+  //             window.history.pushState(null, '', linkUrl.hash);
+  //           }
+  //         },
+  //       });
+  //     }
+  //   );
 
-    if (window.location.hash) {
-      window.requestAnimationFrame(function () {
-        const targetId = decodeURIComponent(window.location.hash.slice(1));
-        const target = document.getElementById(targetId);
+  //   if (window.location.hash) {
+  //     window.requestAnimationFrame(function () {
+  //       const targetId = decodeURIComponent(window.location.hash.slice(1));
+  //       const target = document.getElementById(targetId);
 
-        if (target) {
-          lenisInstance.scrollTo(target, {
-            offset: getHeaderOffset(),
-            immediate: true,
-          });
-        }
-      });
-    }
-  }
+  //       if (target) {
+  //         lenisInstance.scrollTo(target, {
+  //           offset: getHeaderOffset(),
+  //           immediate: true,
+  //         });
+  //       }
+  //     });
+  //   }
+  // }
 
   function initializeDashboardDropdown() {
     const profile = document.querySelector('.dashboard__profile');
@@ -201,209 +217,265 @@
   // ============================= Smooth Scroll End =============================
 
   // ========================= Banner Orbit Slider Start =========================
-  function initializeBannerGsapAnimation() {
-    const orbit = document.querySelector('.banner__orbit');
-    if (!orbit || typeof gsap === 'undefined') return;
+  // function initializeBannerGsapAnimation() {
+  //   return;
 
-    const cards = gsap.utils.toArray('.banner__small', orbit);
-    if (!cards.length) return;
+  //   const orbit = document.querySelector('.banner__orbit');
+  //   if (!orbit || typeof gsap === 'undefined') return;
 
-    const state = { progress: 0 };
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const bannerImage = document.querySelector('.banner__bg img');
-    const bannerContent = document.querySelector('.banner__content');
-    const bannerTitle = document.querySelector('.banner__content__title');
-    const bannerDescription = document.querySelector('.banner__content__desc');
-    const bannerTrailer = document.querySelector('.banner__video');
-    let activeCardIndex = -1;
-    let orbitTween;
-    let dragStartY = 0;
-    let dragStartProgress = 0;
-    let isDragging = false;
-    let hasDragged = false;
+  //   const cards = gsap.utils.toArray('.banner__small', orbit);
+  //   if (!cards.length) return;
 
-    function showCardImage(card) {
-      const image = card.querySelector('img');
-      if (!image || !bannerImage) return;
+  //   const state = { progress: 0 };
+  //   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  //   const bannerBg = document.querySelector('.banner__bg');
+  //   const bannerImages = bannerBg ? Array.from(bannerBg.querySelectorAll('img')) : [];
+  //   const bannerContent = document.querySelector('.banner__content');
+  //   const bannerTitle = document.querySelector('.banner__content__title');
+  //   const bannerDescription = document.querySelector('.banner__content__desc');
+  //   const bannerTrailer = document.querySelector('.banner__video');
+  //   let activeCardIndex = -1;
+  //   let orbitTween;
+  //   let backgroundTween;
+  //   let autoplayTimer;
+  //   let activeBgIndex = 0;
+  //   let dragStartY = 0;
+  //   let dragStartProgress = 0;
+  //   let isDragging = false;
+  //   let hasDragged = false;
 
-      function updateContent() {
-        if (bannerTitle) bannerTitle.textContent = card.dataset.title || '';
-        if (bannerDescription) bannerDescription.textContent = card.dataset.description || '';
-        if (bannerTrailer && card.dataset.trailer) bannerTrailer.href = card.dataset.trailer;
-      }
+  //   function showBackground(imageSrc, imageAlt) {
+  //     if (!bannerImages.length || !imageSrc) return;
 
-      if (bannerContent) {
-        const contentItems = [bannerTitle, bannerDescription, bannerTrailer].filter(Boolean);
-        gsap.killTweensOf(contentItems);
-        gsap.to(contentItems, {
-          opacity: 0,
-          y: 10,
-          duration: 0.22,
-          stagger: 0.025,
-          ease: 'power1.in',
-          overwrite: true,
-          onComplete: function () {
-            updateContent();
-            gsap.fromTo(
-              contentItems,
-              { opacity: 0, y: 18 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                stagger: 0.09,
-                ease: 'power3.out',
-                overwrite: true,
-              }
-            );
-          },
-        });
-      } else {
-        updateContent();
-      }
+  //     const currentImage = bannerImages[activeBgIndex];
+  //     const nextBgIndex = (activeBgIndex + 1) % bannerImages.length;
+  //     const nextImage = bannerImages[nextBgIndex];
 
-      if (bannerImage.src === image.src) return;
+  //     if (currentImage && currentImage.getAttribute('src') === imageSrc) {
+  //       return;
+  //     }
 
-      gsap.killTweensOf(bannerImage);
-      gsap.to(bannerImage, {
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power2.inOut',
-        overwrite: true,
-        onComplete: function () {
-          bannerImage.src = image.src;
-          gsap.fromTo(
-            bannerImage,
-            { opacity: 0 },
-            {
-              opacity: 1,
-              duration: 0.9,
-              ease: 'power2.out',
-              overwrite: true,
-            }
-          );
-        },
-      });
-    }
+  //     if (backgroundTween) backgroundTween.kill();
 
-    function renderCards() {
-      const orbitHeight = orbit.clientHeight;
-      const orbitWidth = orbit.clientWidth;
-      let centerCardIndex = 0;
-      let closestToCenter = 1;
+  //     nextImage.src = imageSrc;
+  //     nextImage.alt = imageAlt || '';
+  //     nextImage.classList.add('is-active');
 
-      cards.forEach(function (card, index) {
-        const progress = (state.progress + index / cards.length) % 1;
-        const angle = progress * Math.PI;
-        const x = orbitWidth - 70 - Math.sin(angle) * (orbitWidth - 95);
-        const y = -card.offsetHeight / 2 + progress * orbitHeight;
-        const focus = Math.sin(angle);
-        const edgeFade = Math.min(1, progress * 10, (1 - progress) * 10);
-        const distanceToCenter = Math.abs(progress - 0.5);
+  //     if (currentImage && currentImage !== nextImage) {
+  //       gsap.killTweensOf(currentImage);
+  //       backgroundTween = gsap.timeline({
+  //         defaults: { ease: 'power2.out' },
+  //       });
 
-        if (distanceToCenter < closestToCenter) {
-          closestToCenter = distanceToCenter;
-          centerCardIndex = index;
-        }
+  //       backgroundTween.to(currentImage, {
+  //         opacity: 0,
+  //         scale: 1.035,
+  //         duration: 0.9,
+  //       }, 0);
 
-        gsap.set(card, {
-          x: x,
-          y: y,
-          xPercent: -50,
-          yPercent: 0,
-          scale: 0.76 + focus * 0.39,
-          opacity: (0.55 + focus * 0.45) * edgeFade,
-          zIndex: Math.round(focus * 10),
-          force3D: true,
-        });
-      });
+  //       backgroundTween.fromTo(
+  //         nextImage,
+  //         { opacity: 0, scale: 1.035 },
+  //         {
+  //           opacity: 1,
+  //           scale: 1,
+  //           duration: 1,
+  //         },
+  //         0
+  //       );
 
-      if (centerCardIndex !== activeCardIndex) {
-        cards.forEach(function (card, index) {
-          card.classList.toggle('is-active', index === centerCardIndex);
-          card.setAttribute('aria-current', index === centerCardIndex ? 'true' : 'false');
-        });
-        activeCardIndex = centerCardIndex;
-        showCardImage(cards[centerCardIndex]);
-      }
-    }
+  //       currentImage.classList.remove('is-active');
+  //     } else {
+  //       nextImage.style.opacity = '1';
+  //       nextImage.style.transform = 'scale(1)';
+  //     }
 
-    renderCards();
-    window.addEventListener('resize', renderCards);
+  //     activeBgIndex = nextBgIndex;
+  //   }
 
-    function startOrbitAnimation() {
-      if (reducedMotion) return;
-      if (orbitTween) orbitTween.kill();
-      orbitTween = gsap.to(state, {
-        progress: state.progress + 1,
-        duration: 26,
-        ease: 'none',
-        repeat: -1,
-        onUpdate: renderCards,
-      });
-    }
+  //   function showCardImage(card) {
+  //     const image = card.querySelector('img');
+  //     if (!image) return;
 
-    startOrbitAnimation();
+  //     function updateContent() {
+  //       if (bannerTitle) bannerTitle.textContent = card.dataset.title || '';
+  //       if (bannerDescription) bannerDescription.textContent = card.dataset.description || '';
+  //       if (bannerTrailer && card.dataset.trailer) bannerTrailer.href = card.dataset.trailer;
+  //     }
 
-    orbit.addEventListener('pointerdown', function (event) {
-      if (orbitTween) orbitTween.pause();
-      dragStartY = event.clientY;
-      dragStartProgress = state.progress;
-      isDragging = true;
-      hasDragged = false;
-    });
+  //     if (bannerContent) {
+  //       const contentItems = [bannerTitle, bannerDescription, bannerTrailer].filter(Boolean);
+  //       gsap.killTweensOf(contentItems);
+  //       gsap.to(contentItems, {
+  //         opacity: 0,
+  //         y: 10,
+  //         duration: 0.22,
+  //         stagger: 0.025,
+  //         ease: 'power1.in',
+  //         overwrite: true,
+  //         onComplete: function () {
+  //           updateContent();
+  //           gsap.fromTo(
+  //             contentItems,
+  //             { opacity: 0, y: 18 },
+  //             {
+  //               opacity: 1,
+  //               y: 0,
+  //               duration: 0.7,
+  //               stagger: 0.09,
+  //               ease: 'power3.out',
+  //               overwrite: true,
+  //             }
+  //           );
+  //         },
+  //       });
+  //     } else {
+  //       updateContent();
+  //     }
 
-    orbit.addEventListener('pointermove', function (event) {
-      if (!isDragging) return;
-      const dragDistance = event.clientY - dragStartY;
-      if (!hasDragged && Math.abs(dragDistance) > 4) {
-        hasDragged = true;
-        orbit.classList.add('is-dragging');
-        orbit.setPointerCapture(event.pointerId);
-      }
-      if (!hasDragged) return;
-      state.progress = dragStartProgress + dragDistance / orbit.clientHeight;
-      renderCards();
-    });
+  //     showBackground(image.src, image.alt);
+  //   }
 
-    function stopOrbitDrag(event) {
-      if (!isDragging) return;
-      isDragging = false;
-      orbit.classList.remove('is-dragging');
-      if (orbit.hasPointerCapture(event.pointerId)) orbit.releasePointerCapture(event.pointerId);
-      startOrbitAnimation();
-    }
+  //   function startAutoplay() {
+  //     if (reducedMotion || cards.length < 2) return;
+  //     stopAutoplay();
+  //     autoplayTimer = window.setInterval(function () {
+  //       const nextIndex = (activeCardIndex + 1) % cards.length;
+  //       const nextCard = cards[nextIndex];
+  //       if (!nextCard) return;
+  //       showCardImage(nextCard);
+  //     }, 6500);
+  //   }
 
-    orbit.addEventListener('pointerup', stopOrbitDrag);
-    orbit.addEventListener('pointercancel', stopOrbitDrag);
+  //   function stopAutoplay() {
+  //     if (autoplayTimer) {
+  //       window.clearInterval(autoplayTimer);
+  //       autoplayTimer = null;
+  //     }
+  //   }
 
-    cards.forEach(function (card, index) {
-      card.addEventListener('click', function (event) {
-        if (hasDragged) {
-          event.preventDefault();
-          return;
-        }
+  //   function renderCards() {
+  //     const orbitHeight = orbit.clientHeight;
+  //     const orbitWidth = orbit.clientWidth;
+  //     let centerCardIndex = 0;
+  //     let closestToCenter = 1;
 
-        if (orbitTween) orbitTween.kill();
-        cards.forEach(function (item, itemIndex) {
-          item.classList.toggle('is-active', itemIndex === index);
-          item.setAttribute('aria-current', itemIndex === index ? 'true' : 'false');
-        });
-        activeCardIndex = index;
-        showCardImage(card);
+  //     cards.forEach(function (card, index) {
+  //       const progress = (state.progress + index / cards.length) % 1;
+  //       const angle = progress * Math.PI;
+  //       const x = orbitWidth - 70 - Math.sin(angle) * (orbitWidth - 95);
+  //       const y = -card.offsetHeight / 2 + progress * orbitHeight;
+  //       const focus = Math.sin(angle);
+  //       const edgeFade = Math.min(1, progress * 10, (1 - progress) * 10);
+  //       const distanceToCenter = Math.abs(progress - 0.5);
 
-        const centerProgress = 0.5 - index / cards.length;
-        const nearestCenter = centerProgress + Math.round(state.progress - centerProgress);
-        orbitTween = gsap.to(state, {
-          progress: nearestCenter,
-          duration: 0.75,
-          ease: 'power3.inOut',
-          onUpdate: renderCards,
-          onComplete: startOrbitAnimation,
-        });
-      });
-    });
-  }
+  //       if (distanceToCenter < closestToCenter) {
+  //         closestToCenter = distanceToCenter;
+  //         centerCardIndex = index;
+  //       }
+
+  //       gsap.set(card, {
+  //         x: x,
+  //         y: y,
+  //         xPercent: -50,
+  //         yPercent: 0,
+  //         scale: 0.76 + focus * 0.39,
+  //         opacity: (0.55 + focus * 0.45) * edgeFade,
+  //         zIndex: Math.round(focus * 10),
+  //         force3D: true,
+  //       });
+  //     });
+
+  //     if (centerCardIndex !== activeCardIndex) {
+  //       cards.forEach(function (card, index) {
+  //         card.classList.toggle('is-active', index === centerCardIndex);
+  //         card.setAttribute('aria-current', index === centerCardIndex ? 'true' : 'false');
+  //       });
+  //       activeCardIndex = centerCardIndex;
+  //       showCardImage(cards[centerCardIndex]);
+  //     }
+  //   }
+
+  //   renderCards();
+  //   window.addEventListener('resize', renderCards);
+
+  //   function startOrbitAnimation() {
+  //     if (reducedMotion) return;
+  //     if (orbitTween) orbitTween.kill();
+  //     orbitTween = gsap.to(state, {
+  //       progress: state.progress + 1,
+  //       duration: 26,
+  //       ease: 'none',
+  //       repeat: -1,
+  //       onUpdate: renderCards,
+  //     });
+  //   }
+
+  //   startOrbitAnimation();
+  //   startAutoplay();
+
+  //   orbit.addEventListener('pointerdown', function (event) {
+  //     stopAutoplay();
+  //     if (orbitTween) orbitTween.pause();
+  //     dragStartY = event.clientY;
+  //     dragStartProgress = state.progress;
+  //     isDragging = true;
+  //     hasDragged = false;
+  //   });
+
+  //   orbit.addEventListener('pointermove', function (event) {
+  //     if (!isDragging) return;
+  //     const dragDistance = event.clientY - dragStartY;
+  //     if (!hasDragged && Math.abs(dragDistance) > 4) {
+  //       hasDragged = true;
+  //       orbit.classList.add('is-dragging');
+  //       orbit.setPointerCapture(event.pointerId);
+  //     }
+  //     if (!hasDragged) return;
+  //     state.progress = dragStartProgress + dragDistance / orbit.clientHeight;
+  //     renderCards();
+  //   });
+
+  //   function stopOrbitDrag(event) {
+  //     if (!isDragging) return;
+  //     isDragging = false;
+  //     orbit.classList.remove('is-dragging');
+  //     if (orbit.hasPointerCapture(event.pointerId)) orbit.releasePointerCapture(event.pointerId);
+  //     startOrbitAnimation();
+  //     startAutoplay();
+  //   }
+
+  //   orbit.addEventListener('pointerup', stopOrbitDrag);
+  //   orbit.addEventListener('pointercancel', stopOrbitDrag);
+
+  //   cards.forEach(function (card, index) {
+  //     card.addEventListener('click', function (event) {
+  //       if (hasDragged) {
+  //         event.preventDefault();
+  //         return;
+  //       }
+
+  //       if (orbitTween) orbitTween.kill();
+  //       cards.forEach(function (item, itemIndex) {
+  //         item.classList.toggle('is-active', itemIndex === index);
+  //         item.setAttribute('aria-current', itemIndex === index ? 'true' : 'false');
+  //       });
+  //       activeCardIndex = index;
+  //       showCardImage(card);
+  //       startAutoplay();
+
+  //       const centerProgress = 0.5 - index / cards.length;
+  //       const nearestCenter = centerProgress + Math.round(state.progress - centerProgress);
+  //       orbitTween = gsap.to(state, {
+  //         progress: nearestCenter,
+  //         duration: 0.75,
+  //         ease: 'power3.inOut',
+  //         onUpdate: renderCards,
+  //         onComplete: startOrbitAnimation,
+  //       });
+  //     });
+  //   });
+  // }
   // ========================== Banner Orbit Slider End ==========================
 
 
@@ -1362,54 +1434,6 @@
     });
   }
   // ========================== Banner Four Swiper End =====================
-
-  // ========================= Banner Two Poster Switch Start ==============
-  if ($('.banner-two__posters a').length) {
-    $('.banner-two__posters a').on('click', function (event) {
-      event.preventDefault();
-
-      const item = $(this);
-      const bannerTwo = item.closest('.banner-two');
-      const background = bannerTwo.find('.banner-two__bg');
-      const content = bannerTwo.find('.banner-two__content');
-      const title = content.find('h2');
-      const description = content.find('.banner-two__description');
-      const meta = content.find('.banner-two__meta');
-      const metaItems = (item.data('meta') || '').split('|');
-
-      item.addClass('is-active').siblings().removeClass('is-active');
-
-      gsap.killTweensOf([background[0], content[0]]);
-      gsap.to(content, {
-        opacity: 0,
-        y: 16,
-        duration: 0.25,
-        ease: 'power2.in',
-        overwrite: true,
-        onComplete: function () {
-          title.text(item.data('title'));
-          description.text(item.data('description'));
-          meta.html(metaItems.map(function (value, index) {
-            return index > 2 ? '<b>' + value + '</b>' : '<span>' + value + '</span>';
-          }).join(''));
-          gsap.to(content, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
-        },
-      });
-
-      gsap.to(background, {
-        opacity: 0,
-        scale: 1.035,
-        duration: 0.35,
-        ease: 'power2.inOut',
-        overwrite: true,
-        onComplete: function () {
-          background.attr('src', item.data('background')).attr('alt', item.data('title'));
-          gsap.fromTo(background, { opacity: 0, scale: 1.035 }, { opacity: 1, scale: 1, duration: 0.75, ease: 'power2.out' });
-        },
-      });
-    });
-  }
-  // ========================== Banner Two Poster Switch End ===============
 
   // ========================= Banner Two Search Start =====================
   $(document).on('click', '.banner-two__search-open', function () {

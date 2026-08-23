@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title -->
+  <title>Tzone</title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/images/logo/favicon.png">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- Font awesome -->
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <!-- line awesome -->
+  <link rel="stylesheet" href="assets/css/line-awesome.min.css">
+  <!-- Magnific Popup -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/plyr.css">
+  <!-- emoji.min.css-->
+  <link rel="stylesheet" href="assets/css/emoji.min.css">
+
+  <link rel="stylesheet" href="assets/css/lenis.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="assets/css/select2.min.css">
+  <!-- Date Range Picker -->
+  <link rel="stylesheet" href="assets/css/daterangepicker.css">
+  <!-- Main css -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!--==================== Preloader Start ====================-->
+<div class="preloader">
+    <div class="loader__text" data-text="Tzone"></div>
+    
+</div>
+<!--==================== Preloader End ====================-->
+
+
+  <!-- ==================== Scroll to Top Start ==================== -->
+  <a class="scroll-top"><i class="fas fa-angle-double-up"></i></a>
+  <!-- ==================== Scroll to Top End ==================== -->
+
+
+  <!--==========================  Overlay Start  ==========================-->
+  <div class="overlay"></div>
+  <!--==========================  Overlay End  ==========================-->
+
+
+<main>
+    <section class="dashboard">
+          <header class="dashboard__topbar">
+      <div class="container">
+        <div class="dashboard__topbar-inner">
+          <div class="dashboard__topbar-left">
+            <a class="dashboard__topbrand" href="index.html">
+              <img src="assets/images/logo/logo.png" alt="Tzone">
+            </a>
+          </div>
+
+          <div class="dashboard__topbar-right">
+            <div class="dashboard__profile">
+              <button class="dashboard__avatar" type="button" aria-label="Profile menu" aria-expanded="false">
+                <img src="assets/images/user1.jpg" alt="Ashraf Smith">
+              </button>
+
+              <div class="dashboard__dropdown dashboard__dropdown--static">
+                <div class="dashboard__dropdown-item-wrap">
+                  <a class="dropdown-item dashboard__dropdown-parent" href="#" aria-expanded="false">
+                    <span class="dashboard__dropdown-user">
+                      <img src="assets/images/user1.jpg" alt="Ashraf Smith">
+                    </span>
+                    <span>Account &amp; Settings</span>
+                    <i class="fa-solid fa-angle-right dashboard__dropdown-caret"></i>
+                  </a>
+
+                  <div class="dashboard__submenu">
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-regular fa-user"></i>
+                      <span>My Profile</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-credit-card"></i>
+                      <span>Billing History</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-mobile-screen-button"></i>
+                      <span>Manage Devices</span>
+                    </a>
+                  </div>
+                </div>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Subscribe</span>
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-tv"></i>
+                  <span>Sign in to TV</span>
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-regular fa-circle-question"></i>
+                  <span>Help &amp; Support</span>
+                </a>
+                <div class="dashboard__dropdown-item-wrap">
+                  <a class="dropdown-item dashboard__dropdown-parent" href="#" aria-expanded="false">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                    <span>More</span>
+                    <i class="fa-solid fa-angle-right dashboard__dropdown-caret"></i>
+                  </a>
+
+                  <div class="dashboard__submenu">
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-circle-info"></i>
+                      <span>About Us</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-solid fa-shield-halved"></i>
+                      <span>Privacy Policy</span>
+                    </a>
+                    <a class="dropdown-item" href="#">
+                      <i class="fa-regular fa-file-lines"></i>
+                      <span>Terms &amp; Conditions</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item dashboard__dropdown-logout btn btn--base" href="login.html">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  <span>Sign Out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+        <div class="container">
+            <div class="dashboard__shell">
+                <aside class="dashboard__sidebar">
+          <a class="dashboard__brand d-none" href="index.html">
+            <img src="assets/images/logo/logo.png" alt="Tzone">
+          </a>
+
+          <div class="dashboard__sidebar-card">
+            <span class="dashboard__sidebar-label">Account & Settings</span>
+            <ul class="dashboard__nav">
+              <li class="dashboard__nav-item active">
+                <a class="dashboard__nav-link" href="dashboard.html">
+                  <i class="fa-solid fa-house"></i>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="my-list.html">
+                  <i class="fa-solid fa-tv"></i>
+                  <span>My List</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="watch-history.html">
+                  <i class="fa-regular fa-clock"></i>
+                  <span>Watch History</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="profile.html">
+                  <i class="fa-regular fa-user"></i>
+                  <span>My Profile</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-receipt"></i>
+                  <span>Billing History</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-display"></i>
+                  <span>Sign in to TV</span>
+                </a>
+              </li>
+              <li class="dashboard__nav-item">
+                <a class="dashboard__nav-link" href="#">
+                  <i class="fa-solid fa-computer"></i>
+                  <span>Manage Devices</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+                <div class="dashboard__content">
+                    <div class="dashboard__body" data-lenis-prevent>
+                        <div class="watch-history">
+                            <div class="watch-history__header">
+                                <div>
+                                    <span class="watch-history__eyebrow">Your activity</span>
+                                    <h1 class="watch-history__title">Watch History</h1>
+                                    <p class="watch-history__subtitle">Jump back into the movies and shows you watched recently.</p>
+                                </div>
+                                <button class="watch-history__clear btn btn--base" type="button">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    <span>Clear history</span>
+                                </button>
+                            </div>
+
+                            <section class="watch-history__group" aria-labelledby="history-today">
+                                <div class="watch-history__group-heading">
+                                    <h2 id="history-today">Today</h2>
+                                    <span>3 videos</span>
+                                </div>
+                                <div class="watch-history__grid">
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/new/new1.png" alt="The Last Kingdom">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">42:18</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 78%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div>
+                                                <span class="watch-history__meta">Series · S2 E5</span>
+                                                <h3><a href="#">The Last Kingdom</a></h3>
+                                            </div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove The Last Kingdom from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/new/new2.png" alt="House of the Dragon">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">51:04</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 46%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div>
+                                                <span class="watch-history__meta">Series · S1 E8</span>
+                                                <h3><a href="#">House of the Dragon</a></h3>
+                                            </div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove House of the Dragon from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/new/new3.png" alt="The Northman">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">1:32:20</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 92%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div>
+                                                <span class="watch-history__meta">Movie · 2024</span>
+                                                <h3><a href="#">The Northman</a></h3>
+                                            </div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove The Northman from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="watch-history__group" aria-labelledby="history-yesterday">
+                                <div class="watch-history__group-heading">
+                                    <h2 id="history-yesterday">Yesterday</h2>
+                                    <span>3 videos</span>
+                                </div>
+                                <div class="watch-history__grid">
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/series/series1.png" alt="Stranger Things">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">38:12</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 34%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div><span class="watch-history__meta">Series · S4 E2</span><h3><a href="#">Stranger Things</a></h3></div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove Stranger Things from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/series/series2.png" alt="The Witcher">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">47:35</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 63%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div><span class="watch-history__meta">Series · S3 E4</span><h3><a href="#">The Witcher</a></h3></div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove The Witcher from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/series/series3.png" alt="Peaky Blinders">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">55:10</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 18%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div><span class="watch-history__meta">Series · S6 E1</span><h3><a href="#">Peaky Blinders</a></h3></div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove Peaky Blinders from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Jquery js -->
+<script src="assets/js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="assets/js/boostrap.bundle.min.js"></script>
+<!-- Magnific Popup Js -->
+<script src="assets/js/magnific-popup.min.js"></script>
+<!-- Scrollreveal Js -->
+<script src="assets/js/scrollreveal.min.js"></script>
+<!-- Swiper Js -->
+<script src="assets/js/swiper-bundle.min.js"></script>
+<!-- Odometer Js -->
+<script src="assets/js/odometer.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/select2.min.js"></script>
+<!-- Moment Js (required by Date Range Picker) -->
+<script src="assets/js/moment.min.js"></script>
+<!-- Date Range Picker Js -->
+<script src="assets/js/daterangepicker.min.js"></script>
+<!-- Date Range Picker Js -->
+<script src="assets/js/emoji.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/plyr.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/SplitText.min.js"></script>
+<!-- Select2 Js -->
+<script src="assets/js/gsap.min.js"></script>
+<!-- lenis.min Js -->
+<script src="assets/js/lenis.min.js"></script>
+<!-- main js -->
+<script src="assets/js/main.js"></script>
+</body>
+
+</html>
+

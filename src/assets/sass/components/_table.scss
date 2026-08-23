@@ -7,7 +7,7 @@
 }
 
 .table thead tr th {
-    background-color: hsl(var(--white));
+    background-color: hsl(var(--white) / 0.1);
     text-align: center;
     padding: 15px 20px;
     color: hsl(var(--white));
@@ -25,17 +25,17 @@
 
 .table thead tr th:first-child {
     text-align: left;
-    border-radius: 16px 0 0 0;
+    border-radius: 10px 0 0 10px;
 }
 
 .table thead tr th:last-child {
-    border-radius: 0 16px 0 0;
+    border-radius: 0 10px 10px 0;
     text-align: right;
 }
 
 .table tbody {
     border: 0 !important;
-    background-color: hsl(var(--white));
+    background-color: transparent;
 }
 
 .table tbody tr:last-child {
@@ -43,11 +43,11 @@
 }
 
 .table tbody tr:last-child td:first-child {
-    border-radius: 0px 0 0 16px;
+    border-radius: 0px 0 0 0px;
 }
 
 .table tbody tr:last-child td:last-child {
-    border-radius: 0 0px 16px 0;
+    border-radius: 0 0px 0px 0;
 }
 
 .table tbody tr td {
@@ -57,12 +57,12 @@
     border-width: 1px;
     border: 0;
     font-family: var(--heading-font);
-    color: hsl(var(--black)/0.7);
+    color: hsl(var(--white)/0.7);
     font-weight: 500;
     max-width: 170px;
     font-size: 15px;
-    border-bottom: 1px dashed hsl(var(--base)/0.2);
-    background-color: hsl(var(--base)/0.1);
+    border-bottom: 1px dashed hsl(var(--white)/0.2);
+    background-color: transparent;
 }
 
 .table tbody tr td::before {
@@ -274,6 +274,28 @@
 @media screen and (max-width: 1399px) {
     .table--responsive--xl tbody tr td {
         border: 0;
+    }
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 10px;
+}
+.action-btn {
+    color: hsl(var(--white));
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(var(--white) / 0.1);
+    border-radius: 10px;
+    transition: 0.3s;
+
+    &:hover{
+        background-color: hsl(var(--base));
     }
 }
 

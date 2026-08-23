@@ -1,0 +1,132 @@
+@@include('../partials/_template-top.html')
+
+<main>
+    <section class="dashboard">
+        @@include('../components/_dashboard-header.html')
+        <div class="container">
+            <div class="dashboard__shell">
+                @@include('../components/_dashboard-sidebar.html')
+                <div class="dashboard__content">
+                    <div class="dashboard__body" data-lenis-prevent>
+                        <div class="watch-history">
+                            <div class="watch-history__header">
+                                <div>
+                                    <span class="watch-history__eyebrow">Your activity</span>
+                                    <h1 class="watch-history__title">Watch History</h1>
+                                    <p class="watch-history__subtitle">Jump back into the movies and shows you watched recently.</p>
+                                </div>
+                                <button class="watch-history__clear btn btn--base" type="button">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    <span>Clear history</span>
+                                </button>
+                            </div>
+
+                            <section class="watch-history__group" aria-labelledby="history-today">
+                                <div class="watch-history__group-heading">
+                                    <h2 id="history-today">Today</h2>
+                                    <span>3 videos</span>
+                                </div>
+                                <div class="watch-history__grid">
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/new/new1.png" alt="The Last Kingdom">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">42:18</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 78%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div>
+                                                <span class="watch-history__meta">Series · S2 E5</span>
+                                                <h3><a href="#">The Last Kingdom</a></h3>
+                                            </div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove The Last Kingdom from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/new/new2.png" alt="House of the Dragon">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">51:04</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 46%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div>
+                                                <span class="watch-history__meta">Series · S1 E8</span>
+                                                <h3><a href="#">House of the Dragon</a></h3>
+                                            </div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove House of the Dragon from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/new/new3.png" alt="The Northman">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">1:32:20</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 92%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div>
+                                                <span class="watch-history__meta">Movie · 2024</span>
+                                                <h3><a href="#">The Northman</a></h3>
+                                            </div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove The Northman from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="watch-history__group" aria-labelledby="history-yesterday">
+                                <div class="watch-history__group-heading">
+                                    <h2 id="history-yesterday">Yesterday</h2>
+                                    <span>3 videos</span>
+                                </div>
+                                <div class="watch-history__grid">
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/series/series1.png" alt="Stranger Things">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">38:12</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 34%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div><span class="watch-history__meta">Series · S4 E2</span><h3><a href="#">Stranger Things</a></h3></div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove Stranger Things from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/series/series2.png" alt="The Witcher">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">47:35</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 63%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div><span class="watch-history__meta">Series · S3 E4</span><h3><a href="#">The Witcher</a></h3></div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove The Witcher from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                    <article class="watch-history__card">
+                                        <a class="watch-history__poster" href="#">
+                                            <img src="assets/images/series/series3.png" alt="Peaky Blinders">
+                                            <span class="watch-history__play"><i class="fa-solid fa-play"></i></span>
+                                            <span class="watch-history__duration">55:10</span>
+                                            <span class="watch-history__progress" style="--watch-progress: 18%"></span>
+                                        </a>
+                                        <div class="watch-history__card-body">
+                                            <div><span class="watch-history__meta">Series · S6 E1</span><h3><a href="#">Peaky Blinders</a></h3></div>
+                                            <button class="watch-history__remove" type="button" aria-label="Remove Peaky Blinders from history"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                    </article>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@@include('../partials/_template-bottom.html')
