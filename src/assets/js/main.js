@@ -558,10 +558,10 @@
     speed: 1000,
     spaceBetween: 24,
     effect: 'fade',
-    autoplay: {
-      delay: 2500,
-      disableOnInteraction: false,
-    },
+    // autoplay: {
+    //   delay: 2500,
+    //   disableOnInteraction: false,
+    // },
   });
   // ========================= Testimonial Swiper Js End =====================
 
@@ -1361,6 +1361,10 @@
         nextEl: '.category__next',
         prevEl: '.category__prev',
       },
+      pagination: {
+        el: '.category__pagination',
+        clickable: true,
+      },
       breakpoints: {
         480: { slidesPerView: 2, spaceBetween: 16 },
         768: { slidesPerView: 3, spaceBetween: 16 },
@@ -1460,14 +1464,14 @@
 
   $(document).on('click', '.header-three__search-open', function () {
     const header = $(this).closest('.header-three');
-    header.addClass('search-open');
+    header.addClass('search-open is-search-open');
     window.setTimeout(function () {
       header.find('.header-three__search input').trigger('focus');
     }, 250);
   });
 
   $(document).on('click', '.header-three__search-close', function () {
-    $(this).closest('.header-three').removeClass('search-open').find('.header-three__search input').trigger('blur');
+    $(this).closest('.header-three').removeClass('search-open is-search-open').find('.header-three__search input').trigger('blur');
   });
 
   $(document).on('click', '.header-inline-search__close', function () {
@@ -1490,6 +1494,7 @@
     if (event.key === 'Escape') {
       $('.header__search, .header-inline-search').removeClass('is-open').find('input').trigger('blur');
       $('.header-three').removeClass('search-open').find('.header-three__search input').trigger('blur');
+      $('.header-three').removeClass('is-search-open').find('.header-three__search input').trigger('blur');
     }
   });
 

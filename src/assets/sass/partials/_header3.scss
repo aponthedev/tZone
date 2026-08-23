@@ -257,8 +257,163 @@
             visibility: visible;
             transform: translateY(0);
         }
+    }
 
-        .header-three__actions {
+    @media (max-width: 1599px) {
+        &__rail {
+            width: 92px;
+            padding: 26px 10px 20px;
+        }
+
+        &__logo {
+            width: 70px;
+            min-height: 50px;
+        }
+
+        &__logo-name {
+            font-size: 26px;
+        }
+
+        &__nav {
+            margin-left: 10px;
+            padding-top: clamp(96px, 13vh, 138px);
+        }
+
+        &__nav a,
+        &__nav button {
+            width: 44px;
+            height: 44px;
+            font-size: 21px;
+        }
+
+        &__nav a i,
+        &__nav button i {
+            flex-basis: 44px;
+            width: 44px;
+            height: 44px;
+        }
+
+        &__actions {
+            top: 28px;
+            right: 28px;
+            gap: 14px;
+        }
+
+        &__search {
+            top: 26px;
+            right: 28px;
+            width: min(360px, calc(100vw - 120px));
+        }
+    }
+
+    @media (max-width: 1199px) {
+        &__rail {
+            width: 84px;
+            padding: 22px 8px 18px;
+
+            &:hover {
+                width: 190px;
+            }
+        }
+
+        &__logo {
+            width: 62px;
+            min-height: 46px;
+        }
+
+        &__logo-name {
+            font-size: 24px;
+        }
+
+        &__nav {
+            margin-left: 8px;
+            padding-top: 88px;
+            gap: 10px;
+        }
+
+        &__nav a,
+        &__nav button {
+            width: 40px;
+            height: 40px;
+            font-size: 19px;
+        }
+
+        &__nav a i,
+        &__nav button i {
+            flex-basis: 40px;
+            width: 40px;
+            height: 40px;
+        }
+
+        &__nav a span,
+        &__nav button span {
+            font-size: 16px;
+        }
+
+        &__actions {
+            top: 22px;
+            right: 22px;
+            gap: 12px;
+        }
+
+        &__account {
+            width: 32px;
+            height: 32px;
+            font-size: 18px;
+        }
+
+        &__subscribe {
+            min-height: 34px;
+            padding: 0 16px;
+            font-size: 13px;
+        }
+
+        &__search {
+            top: 22px;
+            right: 22px;
+            width: min(320px, calc(100vw - 110px));
+            height: 42px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        &__rail {
+            width: 76px;
+            padding: 20px 8px 16px;
+        }
+
+        &__nav {
+            margin-left: 6px;
+            padding-top: 80px;
+        }
+
+        &__nav a,
+        &__nav button {
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+        }
+
+        &__nav a i,
+        &__nav button i {
+            flex-basis: 38px;
+            width: 38px;
+            height: 38px;
+        }
+
+        &__actions {
+            top: 18px;
+            right: 18px;
+        }
+
+        &__search {
+            top: 18px;
+            right: 18px;
+            width: min(300px, calc(100vw - 96px));
+            height: 40px;
+        }
+
+        &:has(.header-three__rail:hover) &__shade {
             opacity: 0;
             visibility: hidden;
         }
@@ -268,12 +423,15 @@
         &__rail {
             top: auto;
             right: 0;
+            left: 0;
             width: 100%;
             height: 64px;
             flex-direction: row;
             padding: 6px 12px;
             border-top: 1px solid hsl(var(--base) / .65);
             border-right: 0;
+            border-left: 0;
+            background: hsl(var(--black) / .96);
         }
 
         &__logo {
@@ -284,6 +442,7 @@
             justify-content: space-around;
             flex-direction: row;
             gap: 0;
+            margin-left: 0;
             padding: 0;
         }
 
@@ -292,6 +451,14 @@
             width: 42px;
             height: 42px;
             font-size: 20px;
+            border-radius: 12px;
+        }
+
+        &__nav a i,
+        &__nav button i {
+            flex-basis: 42px;
+            width: 42px;
+            height: 42px;
         }
 
         &__nav a:nth-child(4),
@@ -300,6 +467,8 @@
             display: none;
         }
 
+        &__nav a span,
+        &__nav button span,
         &__nav a::before,
         &__nav button::before,
         &__nav .active::after {
@@ -307,8 +476,8 @@
         }
 
         &__actions {
-            top: 16px;
-            right: 16px;
+            top: 14px;
+            right: 14px;
         }
 
         &__subscribe {
@@ -319,18 +488,90 @@
 
         &__search {
             top: 14px;
-            right: 16px;
-            width: calc(100vw - 32px);
+            right: 14px;
+            width: calc(100vw - 28px);
+        }
+    }
+
+    @media (max-width: 575px) {
+        &__rail {
+            height: 60px;
+            padding: 6px 10px;
+        }
+
+        &__nav a,
+        &__nav button {
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+        }
+
+        &__nav a i,
+        &__nav button i {
+            flex-basis: 38px;
+            width: 38px;
+            height: 38px;
+        }
+
+        &__actions {
+            gap: 10px;
+        }
+
+        &__search {
+            top: 12px;
+            right: 10px;
+            width: calc(100vw - 20px);
+        }
+    }
+
+    @media (max-width: 375px) {
+        &__rail {
+            height: 56px;
+            padding: 4px 8px;
+        }
+
+        &__nav a,
+        &__nav button {
+            width: 34px;
+            height: 34px;
+            font-size: 17px;
+        }
+
+        &__nav a i,
+        &__nav button i {
+            flex-basis: 34px;
+            width: 34px;
+            height: 34px;
+        }
+
+        &__search {
+            top: 10px;
+            right: 8px;
+            width: calc(100vw - 16px);
         }
     }
 }
 
 body:has(.header-three) {
-    @media (min-width: 768px) {
+    @media (min-width: 1600px) {
         .banner-two {
-            padding-left: 100px;
+            padding-left: 92px;
         }
+    }
 
+    @media (min-width: 1200px) and (max-width: 1599px) {
+        .banner-two {
+            padding-left: 84px;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 1199px) {
+        .banner-two {
+            padding-left: 76px;
+        }
+    }
+
+    @media (min-width: 768px) {
         .banner-two__content,
         .banner-four__content {
             position: relative;
@@ -354,13 +595,6 @@ body:has(.header-three__rail:hover) {
         visibility: hidden;
         pointer-events: none;
     }
-}
-
-  @media (max-width: 768px) {
-    .header-three__rail{
-        background-color: hsl(var(--black));
-    }
-    
 }
 
 /* ======================= Header Three End ======================= */
