@@ -566,24 +566,42 @@
   // ========================= Testimonial Swiper Js End =====================
 
   // ========================= New Item Swiper Start =========================
-  if ($('.new-item__slider').length) {
-    new Swiper('.new-item__slider', {
-      slidesPerView: 2,
-      spaceBetween: 14,
-      speed: 700,
-      grabCursor: false,
-      navigation: {
-        nextEl: '.new-item__next',
-        prevEl: '.new-item__prev',
+if ($('.new-item__slider').length) {
+  new Swiper('.new-item__slider', {
+    slidesPerView: 1,
+    spaceBetween: 14,
+    speed: 700,
+    grabCursor: false,
+
+    navigation: {
+      nextEl: '.new-item__next',
+      prevEl: '.new-item__prev',
+    },
+
+    breakpoints: {
+      424: {
+        slidesPerView: 2,
+        spaceBetween: 18,
       },
-      breakpoints: {
-        576: { slidesPerView: 3, spaceBetween: 18 },
-        768: { slidesPerView: 4, spaceBetween: 20 },
-        1200: { slidesPerView: 5, spaceBetween: 24 },
-        1500: { slidesPerView: 6, spaceBetween: 24 },
+      576: {
+        slidesPerView: 3,
+        spaceBetween: 18,
       },
-    });
-  }
+      768: {
+        slidesPerView: 4,
+        spaceBetween: 20,
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 24,
+      },
+      1500: {
+        slidesPerView: 6,
+        spaceBetween: 24,
+      },
+    },
+  });
+}
   // ========================== New Item Swiper End ==========================
 
   // ======================== Season Episode Swiper Start ===================
@@ -604,46 +622,43 @@
 
   }
   // ========================= Season Episode Swiper End ====================
-  // ======================== Season Episode Swiper Start ===================
-  if ($('.ten-item__slider').length) {
-    new Swiper('.ten-item__slider', {
-      slidesPerView: 6,
-      spaceBetween: 16,
-      grabCursor: true,
+  // ======================== top-ten Episode Swiper Start ===================
+if ($('.ten-item__slider').length) {
+  new Swiper('.ten-item__slider', {
+    slidesPerView: 1,
+    spaceBetween: 14,
+    speed: 700,
+    grabCursor: false,
 
-      navigation: {
-        nextEl: '.top-ten__next',
-        prevEl: '.top-ten__prev',
+    navigation: {
+      nextEl: '.top-ten__prev',
+      prevEl: '.top-ten__next',
+    },
+
+    breakpoints: {
+      424: {
+        slidesPerView: 2,
+        spaceBetween: 18,
       },
-
-      breakpoints: {
-        1600: {
-          slidesPerView: 6,
-          spaceBetween: 16
-        },
-        1200: {
-          slidesPerView: 5,
-          spaceBetween: 16
-        },
-        992: {
-          slidesPerView: 4,
-          spaceBetween: 16
-        },
-        768: {
-          slidesPerView: 3,
-          spaceBetween: 16
-        },
-        576: {
-          slidesPerView: 2,
-          spaceBetween: 15
-        },
-        320: {
-          slidesPerView: 2,
-          spaceBetween: 12
-        }
-      }
-    });
-  }
+      576: {
+        slidesPerView: 3,
+        spaceBetween: 18,
+      },
+      768: {
+        slidesPerView: 4,
+        spaceBetween: 20,
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 24,
+      },
+      1500: {
+        slidesPerView: 6,
+        spaceBetween: 24,
+      },
+    },
+  });
+}
   // ========================= Season Episode Swiper End ====================
   // ======================== Season Episode Swiper Start ===================
   if ($('.popular-item__slider').length) {
@@ -1671,48 +1686,43 @@
   });
   // ========================= live Js End ===================
   // ========================= free-item__slider start ===================
-  var swiper = new Swiper('.free-item__slider', {
-    slidesPerView: 6,
-    spaceBetween: 20,
+  if ($('.free-item__slider').length) {
+  new Swiper('.free-item__slider', {
+    slidesPerView: 1,
+    spaceBetween: 14,
+    speed: 700,
+    grabCursor: false,
 
     navigation: {
       nextEl: '.free-item__next',
       prevEl: '.free-item__prev',
     },
 
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-    },
-
     breakpoints: {
-      1200: {
-        slidesPerView: 6,
-
+      424: {
+        slidesPerView: 2,
+        spaceBetween: 18,
       },
-
-      992: {
-        slidesPerView: 4,
-
-      },
-
-      768: {
-        slidesPerView: 3,
-
-      },
-
       576: {
-        slidesPerView: 2,
-        spaceBetween: 15,
+        slidesPerView: 3,
+        spaceBetween: 18,
       },
-
-      320: {
-        slidesPerView: 2,
-        spaceBetween: 12,
-      }
-    }
+      768: {
+        slidesPerView: 4,
+        spaceBetween: 20,
+      },
+      1200: {
+        slidesPerView: 5,
+        spaceBetween: 24,
+      },
+      1500: {
+        slidesPerView: 6,
+        spaceBetween: 24,
+      },
+    },
   });
-  // ========================= free-item Js End ===================
+}
+   // ========================= free-item Js End ===================
 
 
   // ========================== Table Data Label Js Start =====================

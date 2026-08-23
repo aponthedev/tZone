@@ -587,6 +587,12 @@ button:focus {
     font-weight: 900;
 }
 
+@media screen and (max-width: 767px) {
+    .section-heading__title {
+        font-size: 30px;
+    }
+}
+
 .section__heading a {
     margin-top: 40px;
 }
@@ -6817,7 +6823,7 @@ input[type=number] {
     }
 
     .new-item__card__quality {
-        top: 9px;
+        top: 0px;
         right: 9px;
         font-size: 11px;
     }
@@ -7252,6 +7258,12 @@ input[type=number] {
     }
 }
 
+@media (max-width: 575px) {
+    .new-item__header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
 /* ======================  Category Section Start  ======================*/
 .category {
     background-color: hsl(var(--black));
