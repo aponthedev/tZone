@@ -55,10 +55,14 @@
 
 <main>
     <section class="dashboard profile">
-          <header class="dashboard__topbar">
+        <h1 class="visually-hidden">Profile</h1>
+            <header class="dashboard__topbar">
       <div class="container">
         <div class="dashboard__topbar-inner">
           <div class="dashboard__topbar-left">
+            <button class="dashboard__menu-toggle menu__open" type="button" aria-label="Open dashboard menu">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
             <a class="dashboard__topbrand" href="index.html">
               <img src="assets/images/logo/logo.png" alt="Tzone">
             </a>
@@ -140,6 +144,66 @@
         </div>
       </div>
     </header>
+    <div class="dashboard__offcanvas offcanvas__area">
+      <div class="offcanvas__topbar">
+        <a href="index.html">
+          <img src="assets/images/logo/logo.png" alt="Tzone">
+        </a>
+        <button class="menu__close" type="button" aria-label="Close dashboard menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="offcanvas__main">
+        <div class="dashboard__offcanvas-card">
+          <span class="dashboard__sidebar-label">Account &amp; Settings</span>
+          <ul class="dashboard__nav">
+            <li class="dashboard__nav-item active">
+              <a class="dashboard__nav-link" href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="dashboard__nav-item">
+              <a class="dashboard__nav-link" href="my-list.html">
+                <i class="fa-solid fa-tv"></i>
+                <span>My List</span>
+              </a>
+            </li>
+            <li class="dashboard__nav-item">
+              <a class="dashboard__nav-link" href="watch-history.html">
+                <i class="fa-regular fa-clock"></i>
+                <span>Watch History</span>
+              </a>
+            </li>
+            <li class="dashboard__nav-item">
+              <a class="dashboard__nav-link" href="profile.html">
+                <i class="fa-regular fa-user"></i>
+                <span>My Profile</span>
+              </a>
+            </li>
+            <li class="dashboard__nav-item">
+              <a class="dashboard__nav-link" href="#">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Billing History</span>
+              </a>
+            </li>
+            <li class="dashboard__nav-item">
+              <a class="dashboard__nav-link" href="#">
+                <i class="fa-solid fa-display"></i>
+                <span>Sign in to TV</span>
+              </a>
+            </li>
+            <li class="dashboard__nav-item">
+              <a class="dashboard__nav-link" href="#">
+                <i class="fa-solid fa-computer"></i>
+                <span>Manage Devices</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
         <div class="container">
             <div class="dashboard__shell">
                 <aside class="dashboard__sidebar">
@@ -198,15 +262,14 @@
                 <div class="dashboard__content">
                     <div class="dashboard__body" data-lenis-prevent>
                         <form class="register" method="post" enctype="multipart/form-data">
-                            <input type="hidden" name="_token" value="2VrNRkDxLzLJsVQJdOMNcjHFkSn27SVh8BHuPDj8"
-                                autocomplete="off">
+                            <input type="hidden" name="_token" value="2VrNRkDxLzLJsVQJdOMNcjHFkSn27SVh8BHuPDj8">
                             <div class="profile-image-uploader">
                                 <div class="profile-image-uploader__avatar">
                                     <img src="assets/images/user1.jpg"
                                         alt="Profile image">
-                                    <label for="add-profile" class="profile-image-uploader__btn"
-                                        aria-label="Change profile image">
+                                    <label for="add-profile" class="profile-image-uploader__btn">
                                         <i class="fa-solid fa-camera"></i>
+                                        <span class="visually-hidden">Change profile image</span>
                                     </label>
                                     <input class="profile-image-uploader__input" type="file" name="image"
                                         id="add-profile" onchange="this.form.submit()" accept=".png, .jpeg, .jpg">
@@ -314,3 +377,4 @@
 </body>
 
 </html>
+

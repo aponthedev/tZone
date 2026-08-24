@@ -4,6 +4,14 @@
     min-height: 100vh;
     overflow: hidden;
 
+    @include md-screen {
+        &.pb-100 { padding-bottom: 70px !important; }
+    }
+
+    @include msm-screen {
+        &.pb-100 { padding-bottom: 48px !important; }
+    }
+
     &__banner {
         width: 100%;
         aspect-ratio: 16 / 9;
@@ -13,6 +21,16 @@
         border-radius: 16px;
         background-color: hsl(var(--black));
         box-shadow: 0 20px 50px hsl(var(--black) / .35);
+
+        @include md-screen {
+            max-height: none;
+            border-radius: 12px;
+        }
+
+        @include msm-screen {
+            border-radius: 8px;
+            box-shadow: 0 12px 30px hsl(var(--black) / .3);
+        }
 
         img {
             display: block;
@@ -26,17 +44,28 @@
 .news-channel {
     padding-top: 48px;
 
+    @include lg-screen { padding-top: 40px; }
+
     &__title {
         margin-bottom: 24px;
         color: hsl(var(--white));
         font-size: 25px;
         font-weight: 500;
+
+        @include md-screen { font-size: 23px; }
+
+        @include msm-screen {
+            margin-bottom: 18px;
+            font-size: 21px;
+            line-height: 1.35;
+        }
     }
 
     &__item {
         position: relative;
         display: block;
-        max-width: 140px;
+        width: clamp(88px, 9vw, 140px);
+        max-width: 100%;
         aspect-ratio: 1;
         overflow: visible;
         border: 2px solid hsl(var(--white));
@@ -45,6 +74,12 @@
         box-shadow: 0 12px 30px hsl(var(--black) / .25);
         transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
         border-radius: 50%;
+
+        &:focus-visible {
+            outline: 3px solid hsl(var(--base) / .35);
+            outline-offset: 4px;
+            border-color: hsl(var(--base));
+        }
 
         img {
             display: block;
@@ -59,7 +94,7 @@
         &:hover {
             border-color: hsl(var(--base));
             box-shadow: 0 18px 38px hsl(var(--black) / .4);
-          
+            transform: translateY(-5px);
 
             img {
                 transform: scale(1.06);
@@ -83,6 +118,14 @@
     background-color: hsl(var(--base));
     box-shadow: 0 6px 18px hsl(var(--black) / 0.35);
 
+    @include msm-screen {
+        top: 2px;
+        right: 2px;
+        width: clamp(23px, 7vw, 28px);
+        height: clamp(23px, 7vw, 28px);
+        font-size: clamp(13px, 4vw, 16px);
+    }
+
     
 }
 
@@ -98,19 +141,42 @@
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 28px 20px;
+    justify-items: center;
 
     @media (max-width: 1199px) {
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     @media (max-width: 991px) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    @media (max-width: 767px) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px 16px;
     }
 
     @media (max-width: 575px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 24px 16px;
+
+        .news-channel__item {
+            width: clamp(84px, 25vw, 118px);
+        }
     }
+
+    @media (max-width: 424px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+
+        .news-channel__item {
+            width: clamp(82px, 29vw, 108px);
+        }
+    }
+}
+
+@media (hover: none) {
+    .news-channel__item:hover { transform: none; }
 }
 
 /* ====================== Live Page Section End ====================== */

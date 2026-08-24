@@ -292,12 +292,19 @@
     }
 
     &__posters {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(100px, 1fr));
-        gap: clamp(12px, 1.15vw, 18px);
+        display: flex;
+    }
+
+    &__posters-slider {
+        overflow: visible;
+    }
+
+    &__posters .swiper-slide {
+        height: auto;
     }
 
     &__posters a {
+        display: block;
         overflow: hidden;
         aspect-ratio: 4 / 5.15;
         border: 1px solid hsl(var(--white) / .2);
@@ -384,17 +391,8 @@
             padding: 8px 32px 40px;
         }
 
-        &__posters {
-            grid-template-columns: repeat(6, clamp(118px, 17vw, 150px));
-            overflow-x: auto;
-            overscroll-behavior-inline: contain;
+        &__posters-slider {
             padding: 4px 2px 12px;
-            scrollbar-width: thin;
-            scroll-snap-type: inline proximity;
-        }
-
-        &__posters a {
-            scroll-snap-align: start;
         }
     }
 
@@ -497,7 +495,6 @@
         }
 
         &__posters {
-            grid-template-columns: repeat(6, clamp(96px, 31vw, 124px));
             gap: 10px;
         }
 
@@ -530,7 +527,7 @@
         }
 
         &__posters {
-            grid-template-columns: repeat(6, 94px);
+            gap: 8px;
         }
 
         &__actions a,

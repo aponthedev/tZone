@@ -214,6 +214,8 @@
       }
     });
   }
+
+  initializeDashboardDropdown();
   // ============================= Smooth Scroll End =============================
 
   // ========================= Banner Orbit Slider Start =========================
@@ -1393,6 +1395,47 @@
       },
     });
   }
+
+  if ($('.banner-two__posters-slider').length) {
+    new Swiper('.banner-two__posters-slider', {
+      slidesPerView: 2.15,
+      spaceBetween: 10,
+      speed: 700,
+      loop: true,
+      grabCursor: true,
+      watchOverflow: true,
+      autoplay: {
+        delay: 2600,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        425: {
+          slidesPerView: 2.4,
+          spaceBetween: 12,
+        },
+        576: {
+          slidesPerView: 3.2,
+          spaceBetween: 12,
+        },
+        768: {
+          slidesPerView: 3.6,
+          spaceBetween: 14,
+        },
+        992: {
+          slidesPerView: 4.2,
+          spaceBetween: 16,
+        },
+        1200: {
+          slidesPerView: 5.15,
+          spaceBetween: 18,
+        },
+        1600: {
+          slidesPerView: 5.75,
+          spaceBetween: 18,
+        },
+      },
+    });
+  }
   // ========================== Banner Two Swiper End =======================
 
   // ========================= Banner Four Swiper Start ====================
@@ -1562,14 +1605,20 @@
     distance: '60px',
     duration: 1500,
     delay: 100,
-    reset: true,
+    reset: false,
   })
 
-  sr.reveal('.class__name', {
-    delay: 60,
+  sr.reveal('.banner-two__content, .category, .new-item ,.free-item, .top-ten, .popular-item, .live-tv , .boot-item, .boot-item, .kids-item , .sports-item , .dabbed-content-item', {
+    delay: 100,
     interval: 100,
     origin: 'bottom',
   })
+
+
+
+
+
+
   // ========================= Scroll Reveal Js End ===================
   // ========================= Reality-Show Js start ===================
 
@@ -1766,6 +1815,86 @@
     });
   }
   // ========================= Live Chat Emoji Js End =====================
+
+
+  // ========================= Popup Modal Js Start =====================
+  const cards = document.querySelectorAll('.popup__card');
+  const modal = document.querySelector('.card__modal');
+
+  let activeCard = null;
+  let hideTimer = null;
+
+  if (!modal) {
+    activeCard = null;
+  } else {
+    cards.forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        clearTimeout(hideTimer);
+
+        if (activeCard !== card) {
+          activeCard = card;
+
+          const rect = card.getBoundingClientRect();
+          const modalWidth = modal.offsetWidth;
+          const modalHeight = modal.offsetHeight;
+          const gap = 15;
+
+          let centerX = rect.left + (rect.width / 2);
+          let centerY = rect.top + (rect.height / 2);
+
+          // Left / Right boundary
+          const minX = modalWidth / 2 + gap;
+          const maxX = window.innerWidth - modalWidth / 2 - gap;
+
+          centerX = Math.max(
+            minX,
+            Math.min(centerX, maxX)
+          );
+
+          // Top / Bottom boundary
+          const minY = modalHeight / 2 + gap;
+          const maxY = window.innerHeight - modalHeight / 2 - gap;
+
+          centerY = Math.max(
+            minY,
+            Math.min(centerY, maxY)
+          );
+
+          modal.style.left = `${centerX}px`;
+          modal.style.top = `${centerY}px`;
+        }
+
+        modal.classList.add('is-active');
+      });
+
+      card.addEventListener('mouseleave', () => {
+        hideTimer = setTimeout(() => {
+          if (!modal.matches(':hover')) {
+            modal.classList.remove('is-active');
+            activeCard = null;
+          }
+        }, 100);
+      });
+    });
+
+    modal.addEventListener('mouseenter', () => {
+      clearTimeout(hideTimer);
+      modal.classList.add('is-active');
+    });
+
+    modal.addEventListener('mouseleave', () => {
+      modal.classList.remove('is-active');
+      activeCard = null;
+    });
+
+    // Page scroll করলে modal hide হবে
+    window.addEventListener('scroll', () => {
+      clearTimeout(hideTimer);
+      modal.classList.remove('is-active');
+      activeCard = null;
+    }, true);
+  }
+  // ========================= Popup Modal Js End =====================
 
 
   // ========================= Preloader Js Start =====================

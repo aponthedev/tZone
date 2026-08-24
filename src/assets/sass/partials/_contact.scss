@@ -322,19 +322,40 @@
 }
 
 @media screen and (max-width: 991px) {
+    .contact {
+        margin-block: 80px;
+    }
+
+    .contact-info {
+        &__desc {
+            min-height: auto;
+        }
+    }
+
     .contact-card {
         >.row>[class*=col-]:first-child::after {
             display: none;
+        }
+
+        .section-heading__desc {
+            max-width: 100%;
         }
     }
 
     .contact-step {
         max-width: 100%;
     }
+
+    .contact__image {
+        min-height: clamp(220px, 38vw, 300px);
+        max-width: 100%;
+    }
 }
 
 @media screen and (max-width: 575px) {
     .contact {
+        margin-block: 60px;
+
         &__header {
             margin-bottom: 32px;
         }
@@ -342,6 +363,15 @@
 
     .contact-info {
         padding: 20px;
+
+        &__title {
+            font-size: 18px;
+        }
+
+        &__link {
+            width: 100%;
+            font-size: 14px;
+        }
     }
 
     .contact-card {
@@ -351,6 +381,21 @@
 
     .contact-form {
         padding: 18px;
+
+        .form--control {
+            min-height: 48px;
+            font-size: 14px;
+        }
+    }
+
+    .contact__image {
+        min-height: clamp(180px, 52vw, 240px);
+        border-radius: 16px;
+    }
+
+    .google__maps iframe {
+        height: 300px;
+        border-radius: 16px;
     }
 }
 
@@ -362,4 +407,17 @@
     margin-top: 24px;
 }
 
+.contact__image{
+    display: block;
+    height: clamp(260px, 32vw, 420px);
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+
+    img{
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+}
 /* ========================================== Contact Css End ======================================*/

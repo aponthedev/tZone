@@ -91,8 +91,10 @@
 
     &__content {
         align-self: center;
-
+        width: 100%;
+        min-width: 0;
         justify-self: center;
+        box-sizing: border-box;
         padding: 48px;
         text-align: center;
         background-color: hsl(var(--white) / 0.1);
@@ -116,8 +118,8 @@
 
     &__form {
         margin: 0;
-
-
+        width: 100%;
+        min-width: 0;
     }
 
     &__phone {
@@ -264,6 +266,7 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
+        width: 100%;
     }
 
     &__social {
@@ -345,8 +348,23 @@
     }
 
     &__email-button {
+        width: 100%;
         text-align: center;
         color: hsl(var(--white));
+        overflow-wrap: anywhere;
+    }
+
+    .btn.w-100,
+    &__legal,
+    &__help {
+        width: 100%;
+        min-width: 0;
+    }
+
+    &__legal,
+    &__help,
+    &__subtitle {
+        overflow-wrap: anywhere;
     }
 
     @media (max-width: 767px) {
@@ -354,16 +372,16 @@
 
         &__card {
             width: 100%;
-            min-height: calc(100vh - 92px);
-            grid-template-columns: minmax(0, 50%) minmax(0, 50%);
+            min-height: auto;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         &__visual {
-            min-height: 100%;
-            max-height: none;
-            border-left: 1px solid hsl(var(--white) / .14);
-            border-right: 0;
-            border-bottom: 0;
+            order: -1;
+            min-height: 280px;
+            max-height: 320px;
+            border-left: 0;
+            border-bottom: 1px solid hsl(var(--white) / .14);
         }
 
         &__visual-image {
@@ -372,6 +390,19 @@
 
         &__content {
             padding: 46px 24px 30px;
+        }
+
+        &__phone {
+            height: 54px;
+        }
+
+        &__phone .select2-container,
+        &__phone .select2-selection--single {
+            height: 52px;
+        }
+
+        &__phone .select2-selection__rendered {
+            line-height: 52px !important;
         }
 
         &__socials {
@@ -383,8 +414,13 @@
         padding: 12px;
 
         &__card {
-            min-height: calc(100vh - 24px);
+            min-height: auto;
             border-radius: 17px;
+        }
+
+        &__close {
+            top: 14px;
+            right: 14px;
         }
 
         &__content {
@@ -397,12 +433,66 @@
         }
 
         &__socials {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
+        }
+
+        &__social {
+            height: 46px;
+        }
+
+        &__phone {
+            height: 52px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        &__phone .select2-container {
+            width: 88px !important;
+            height: 50px;
+            flex: 0 0 88px;
+        }
+
+        &__phone .select2-selection--single {
+            height: 50px;
+            border-bottom: 0;
+        }
+
+        &__country-value {
+            left: 12px;
+            font-size: 15px;
+        }
+
+        &__phone-divider {
+            display: block;
+            height: 24px;
+        }
+
+        &__phone-input {
+            height: 52px;
+            padding-inline: 12px;
+            font-size: 15px;
         }
 
         &__legal {
             margin-top: 28px;
             margin-bottom: 27px;
+        }
+    }
+
+    @media (max-width: 424px) {
+        &__content {
+            padding: 44px 12px 20px;
+        }
+
+        &__title {
+            font-size: 22px;
+        }
+
+        &__subtitle,
+        &__legal,
+        &__email-button {
+            font-size: 13px;
         }
     }
 }

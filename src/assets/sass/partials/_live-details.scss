@@ -502,3 +502,102 @@
     }
 }
 /* ====================== Live Details Section End ====================== */
+
+/* Professional responsive refinements */
+.live-details {
+    &__layout {
+        @media (max-width: 1399px) { gap: 20px; }
+    }
+
+    &__channel,
+    &__channel-content { min-width: 0; }
+
+    &__channel-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    @include md-screen {
+        &.pt-100 { padding-top: 64px !important; }
+        &.pb-60 { padding-bottom: 48px !important; }
+
+        &__meta {
+            align-items: center;
+            flex-direction: row;
+        }
+    }
+
+    @include msm-screen {
+        &.pt-100 { padding-top: 36px !important; }
+        &.pb-60 { padding-bottom: 36px !important; }
+
+        &__player {
+            width: calc(100% + 20px);
+            margin-left: -10px;
+            border-right: 0;
+            border-left: 0;
+            border-radius: 0;
+        }
+
+        &__meta {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        &__actions {
+            width: 100%;
+
+            .live-details__action,
+            .live-details__viewers {
+                min-height: 42px;
+                flex: 1;
+                justify-content: center;
+                padding-inline: 10px;
+            }
+        }
+
+        &__description { font-size: 13px; }
+
+        &__more {
+            margin-top: 36px;
+            padding-top: 24px;
+
+            &-title {
+                margin-bottom: 20px;
+                font-size: 21px;
+            }
+        }
+    }
+}
+
+.live-chat {
+    @media (max-width: 1199px) and (min-width: 992px) {
+        min-height: 470px;
+    }
+
+    &__messages { overscroll-behavior: contain; }
+
+    @include md-screen {
+        height: min(520px, 65vh);
+    }
+
+    @include msm-screen {
+        height: min(440px, 62vh);
+
+        &__header { padding: 15px 14px; }
+        &__messages { padding-inline: 6px; }
+        &__message { padding: 9px 8px; }
+    }
+
+    @include xsm-screen {
+        &__form {
+            grid-template-columns: minmax(0, 1fr) 42px;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        &__form-avatar { display: none; }
+    }
+}

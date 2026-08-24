@@ -2,6 +2,7 @@
 
 <main>
     <section class="dashboard profile">
+        <h1 class="visually-hidden">Profile</h1>
         @@include('../components/_dashboard-header.html')
         <div class="container">
             <div class="dashboard__shell">
@@ -9,15 +10,14 @@
                 <div class="dashboard__content">
                     <div class="dashboard__body" data-lenis-prevent>
                         <form class="register" method="post" enctype="multipart/form-data">
-                            <input type="hidden" name="_token" value="2VrNRkDxLzLJsVQJdOMNcjHFkSn27SVh8BHuPDj8"
-                                autocomplete="off">
+                            <input type="hidden" name="_token" value="2VrNRkDxLzLJsVQJdOMNcjHFkSn27SVh8BHuPDj8">
                             <div class="profile-image-uploader">
                                 <div class="profile-image-uploader__avatar">
                                     <img src="assets/images/user1.jpg"
                                         alt="Profile image">
-                                    <label for="add-profile" class="profile-image-uploader__btn"
-                                        aria-label="Change profile image">
+                                    <label for="add-profile" class="profile-image-uploader__btn">
                                         <i class="fa-solid fa-camera"></i>
+                                        <span class="visually-hidden">Change profile image</span>
                                     </label>
                                     <input class="profile-image-uploader__input" type="file" name="image"
                                         id="add-profile" onchange="this.form.submit()" accept=".png, .jpeg, .jpg">

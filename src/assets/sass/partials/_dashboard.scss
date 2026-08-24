@@ -1,19 +1,24 @@
 /* ========================= Dashboard Start ========================= */
 .dashboard {
   min-height: 100vh;
-  padding: 0;
+  padding: 94px 0 0;
   color: hsl(var(--body-color));
   background: hsl(var(--body-bg));
+  overflow: hidden;
 }
 
 .dashboard__topbar {
-  position: relative;
-  z-index: 6;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 30;
   min-height: 74px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid hsl(var(--white) / 0.08);
-  background: hsl(var(--black) / 0.18);
+  background: hsl(var(--body-bg) / 0.92);
+  backdrop-filter: blur(12px);
 }
 
 .dashboard__topbar .container {
@@ -25,10 +30,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  padding-block: 10px;
+}
+
+.dashboard__topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
 
 .dashboard__topbar-right {
   position: relative;
+}
+
+.dashboard__menu-toggle {
+  width: 44px;
+  height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  border: 1px solid hsl(var(--white) / 0.12);
+  border-radius: 12px;
+  color: hsl(var(--white));
+  background: hsl(var(--white) / 0.06);
+  font-size: 18px;
+  transition: 0.25s ease;
+
+  &:hover {
+    border-color: hsl(var(--base) / 0.65);
+    background: hsl(var(--base) / 0.18);
+  }
 }
 
 .dashboard__shell {
@@ -74,6 +107,16 @@
   flex-direction: column;
   gap: 14px;
   min-height: 0;
+}
+
+.dashboard__offcanvas {
+  display: none;
+}
+
+.dashboard__offcanvas-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .dashboard__sidebar-label {
@@ -267,8 +310,8 @@
 }
 
 .dashboard__dropdown .dropdown-item:hover {
-  color: hsl(var(--white));
-  background: hsl(var(--base));
+  color: hsl(var(--white)) !important;
+  background: hsl(var(--base)) !important;
 }
 
 .dashboard__dropdown .dropdown-item:hover i {
@@ -621,9 +664,17 @@
   }
 }
 
-@include lg-screen {
+@include md-screen {
+  .dashboard .container {
+    max-width: 100%;
+  }
+
   .dashboard__topbar {
     min-height: 68px;
+  }
+
+  .dashboard__menu-toggle {
+    display: inline-flex;
   }
 
   .dashboard__shell {
@@ -636,25 +687,97 @@
     display: none;
   }
 
+  .dashboard__offcanvas {
+    display: block;
+  }
+
+  .dashboard__offcanvas.offcanvas__area {
+    padding: 22px 18px;
+    z-index: 20;
+  }
+
+  .dashboard__offcanvas .offcanvas__topbar {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+  }
+
+  .dashboard__offcanvas .dashboard__nav {
+    gap: 8px;
+  }
+
+  .dashboard__offcanvas .dashboard__nav-link {
+    min-height: 50px;
+    padding-inline: 14px;
+    border: 1px solid hsl(var(--white) / 0.06);
+    background: hsl(var(--white) / 0.03);
+  }
+
   .dashboard__content {
+    width: 100%;
     min-height: calc(100vh - 68px);
+  }
+
+  .dashboard__body {
+    width: 100%;
+  }
+
+  .dashboard__empty {
+    width: 100%;
+    max-width: 100%;
   }
 
   .dashboard__dropdown--static {
     top: calc(100% + 8px);
   }
+
+  .dashboard__dropdown {
+    min-width: min(320px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+  }
+
+  .dashboard__submenu {
+    min-width: 100%;
+    position: static;
+    margin-top: 8px;
+    box-shadow: none;
+    display: none;
+    transform: none;
+  }
+
+  .dashboard__dropdown-item-wrap:hover .dashboard__submenu,
+  .dashboard__dropdown-item-wrap:focus-within .dashboard__submenu,
+  .dashboard__dropdown-item-wrap.is-submenu-open .dashboard__submenu {
+    display: block;
+  }
+
+  .dashboard__dropdown-item-wrap.is-submenu-open .dashboard__dropdown-caret {
+    transform: rotate(180deg);
+  }
 }
 
-@include md-screen {
+@include msm-screen {
   .dashboard__body {
     padding: 24px 18px;
   }
 }
 
-@include msm-screen {
+@media (max-width: 575px) {
   .dashboard__topbar {
     gap: 12px;
     padding: 0 12px;
+  }
+
+  .dashboard__menu-toggle {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .dashboard__dropdown {
+    min-width: min(280px, calc(100vw - 20px));
+    max-width: calc(100vw - 20px);
   }
 
   .dashboard__topbrand img {
