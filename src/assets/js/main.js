@@ -974,53 +974,35 @@
       }
     });
   }
-  // ========================= sports Episode Swiper End ====================
- 
-  // ========================= sports Episode Swiper End ====================
-  // if ($('.sportsSwiper').length) {
-  //   new Swiper('.sportsSwiper', {
-  //     slidesPerView: 6,
-  //     spaceBetween: 16,
-  //     grabCursor: true,
+  // ========================= Sports Swiper Start ==========================
+  document.querySelectorAll('.sportsSwiper').forEach(function (slider) {
+    const section = slider.closest('.trending');
 
-  //     navigation: {
-  //       nextEl: 'sports-swiper__next',
-  //       prevEl: '.sports-swiper__prev',
-  //     },
-
-  //     pagination: {
-  //       el: '.live-tvSwiper .swiper-pagination',
-  //       clickable: true,
-  //     },
-
-  //     breakpoints: {
-  //       1600: {
-  //         slidesPerView: 6,
-  //         spaceBetween: 16,
-  //       },
-  //       1200: {
-  //         slidesPerView: 5,
-  //         spaceBetween: 16,
-  //       },
-  //       992: {
-  //         slidesPerView: 4,
-  //         spaceBetween: 16,
-  //       },
-  //       768: {
-  //         slidesPerView: 3,
-  //         spaceBetween: 16,
-  //       },
-  //       576: {
-  //         slidesPerView: 2,
-  //         spaceBetween: 15,
-  //       },
-  //       320: {
-  //         slidesPerView: 2,
-  //         spaceBetween: 12,
-  //       }
-  //     }
-  //   });
-  // }
+    new Swiper(slider, {
+      slidesPerView: 1.35,
+      spaceBetween: 12,
+      speed: 700,
+      grabCursor: true,
+      watchOverflow: true,
+      navigation: {
+        nextEl: section ? section.querySelector('.sports-swiper__next') : null,
+        prevEl: section ? section.querySelector('.sports-swiper__prev') : null,
+      },
+      pagination: {
+        el: slider.querySelector('.swiper-pagination'),
+        clickable: true,
+        dynamicBullets: true,
+      },
+      breakpoints: {
+        424: { slidesPerView: 2, spaceBetween: 12 },
+        576: { slidesPerView: 2.5, spaceBetween: 15 },
+        768: { slidesPerView: 3, spaceBetween: 16 },
+        992: { slidesPerView: 4, spaceBetween: 16 },
+        1200: { slidesPerView: 5, spaceBetween: 16 },
+        1600: { slidesPerView: 6, spaceBetween: 16 },
+      }
+    });
+  });
   // ========================= sports Episode Swiper End ====================
   // ========================= sports Episode Swiper End ====================
   if ($('.recommendedSwiper').length) {

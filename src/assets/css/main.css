@@ -10440,7 +10440,8 @@ body:has(.header-three__rail:hover) .new-item__next {
 .page__card {
     position: relative;
     z-index: 1;
-    transition: 0.3s;
+    border-radius: 10px;
+    transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 .page__card::after {
@@ -10453,6 +10454,15 @@ body:has(.header-three__rail:hover) .new-item__next {
     background-color: hsl(var(--black)/0.1);
     z-index: 1;
     pointer-events: none;
+}
+
+.page__card:hover {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 16px 24px hsl(var(--black)/0.38));
+}
+
+.page__card:hover .page__card__image {
+    border-color: hsl(var(--base)/0.7);
 }
 
 .page__card:hover .page__card__image img {
@@ -10495,6 +10505,7 @@ body:has(.header-three__rail:hover) .new-item__next {
     overflow: hidden;
     border-radius: 10px;
     border: 1px solid hsl(var(--white)/0.1);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .page__card__image img {
@@ -10521,7 +10532,94 @@ body:has(.header-three__rail:hover) .new-item__next {
     z-index: 2;
 }
 
+.sports-page .page__card:focus-within {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 16px 24px hsl(var(--black)/0.38));
+}
+
+.sports-page .page__card:focus-within .page__card__image {
+    border-color: hsl(var(--base)/0.7);
+    box-shadow: 0 0 0 3px hsl(var(--base)/0.12);
+}
+
 /* ======================  Sports Section End  ======================*/
+.sportsSwiper {
+    overflow: hidden;
+    padding: 8px 2px 34px;
+}
+
+.sportsSwiper .swiper-pagination {
+    bottom: 2px;
+}
+
+.sportsSwiper .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+    opacity: 0.35;
+    background: hsl(var(--white));
+}
+
+.sportsSwiper .swiper-pagination-bullet-active {
+    opacity: 1;
+    background: hsl(var(--base));
+}
+
+.sportsSwiper .new-item__card:hover, .sportsSwiper .new-item__card:focus-visible {
+    transform: translateY(-6px);
+    outline: none;
+    border-color: hsl(var(--base)/0.75);
+    box-shadow: 0 20px 42px hsl(var(--black)/0.62), 0 0 0 3px hsl(var(--base)/0.12);
+}
+
+@media (hover: none) {
+    .page__card:hover,
+.sportsSwiper .new-item__card:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+.sports-swiper__prev,
+.sports-swiper__next {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: hsl(var(--white));
+    font-size: 22px;
+    place-items: center;
+    border: 1px solid hsl(var(--white)/0.25);
+    border-radius: 8px;
+    background: hsl(var(--white)/0.06);
+    transition: border-color 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+}
+
+.sports-swiper__prev:hover:not(.swiper-button-disabled),
+.sports-swiper__next:hover:not(.swiper-button-disabled) {
+    border-color: hsl(var(--base));
+    background: hsl(var(--base));
+}
+
+.sports-swiper__prev.swiper-button-disabled,
+.sports-swiper__next.swiper-button-disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+}
+
+@media screen and (max-width: 575px) {
+    .sports-swiper__prev,
+.sports-swiper__next {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .trending .new-item__header {
+        align-items: flex-start;
+        gap: 14px;
+    }
+}
+
 .date-picker {
     flex-shrink: 0;
 }
@@ -11063,6 +11161,163 @@ body:has(.header-three__rail:hover) .new-item__next {
     }
 }
 
+.highlight {
+    position: relative;
+    z-index: 1;
+    margin-top: 100px;
+    margin-bottom: 100px;
+    overflow: hidden;
+}
+
+.highlight::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-color: hsl(var(--black)/0.7);
+    z-index: -1;
+}
+
+.highlight__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+}
+
+.highlight__bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Sports page responsive layout */
+.sports-page {
+    overflow: hidden;
+}
+
+.sports-page .page__card {
+    height: 100%;
+}
+
+.sports-page .page__card__image {
+    display: block;
+    height: auto;
+    aspect-ratio: 16/9;
+}
+
+@media screen and (max-width: 991px) {
+    .sports-page.py-60 {
+        padding-block: 44px !important;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .sports-page.py-60 {
+        padding-block: 32px !important;
+    }
+
+    .sports-page .row.gy-4 {
+        --bs-gutter-y: 16px;
+    }
+
+    .sports-page .section-heading {
+        margin-bottom: 22px;
+    }
+}
+
+.sports-page + .trending,
+.sports-page ~ .trending {
+    overflow: hidden;
+}
+
+.sports-page + .trending .new-item__header,
+.sports-page ~ .trending .new-item__header {
+    min-width: 0;
+}
+
+.sports-page + .trending .section-heading,
+.sports-page ~ .trending .section-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.sports-page + .trending .section-heading__title,
+.sports-page ~ .trending .section-heading__title {
+    font-size: clamp(24px, 3vw, 40px);
+    line-height: 1.25;
+}
+
+@media screen and (max-width: 991px) {
+    .sports-page + .trending.pt-60,
+.sports-page ~ .trending.pt-60 {
+        padding-top: 44px !important;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .sports-page + .trending .new-item__header,
+.sports-page ~ .trending .new-item__header {
+        align-items: flex-end;
+        margin-bottom: 22px;
+    }
+
+    .sports-page + .trending .section-heading__title,
+.sports-page ~ .trending .section-heading__title {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+
+    .sports-page + .trending .new-item__navigation,
+.sports-page ~ .trending .new-item__navigation {
+        flex: 0 0 auto;
+    }
+}
+
+@media screen and (max-width: 424px) {
+    .sports-page + .trending .new-item__header,
+.sports-page ~ .trending .new-item__header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sports-page + .trending .new-item__navigation,
+.sports-page ~ .trending .new-item__navigation {
+        align-self: flex-start;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .sports-page + .trending.pt-60,
+.sports-page ~ .trending.pt-60 {
+        padding-top: 32px !important;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .highlight {
+        margin-top: 64px;
+        margin-bottom: 64px;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .highlight {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .page__card__pro {
+        top: 8px;
+        right: 8px;
+        width: 28px;
+        height: 28px;
+    }
+}
 /* ====================== Live Page Section Start ====================== */
 .live-page {
     width: 100%;

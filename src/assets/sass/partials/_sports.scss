@@ -2,7 +2,8 @@
 .page__card {
     position: relative;
     z-index: 1;
-    transition: 0.3s;
+    border-radius: 10px;
+    transition: transform .35s ease, filter .35s ease;
 
     &::after {
         content: "";
@@ -17,7 +18,12 @@
     }
 
     &:hover {
+        transform: translateY(-6px);
+        filter: drop-shadow(0 16px 24px hsl(var(--black) / .38));
+
         .page__card__image {
+            border-color: hsl(var(--base) / .7);
+
             img {
                 transform: scale(1.08);
             }
@@ -61,12 +67,12 @@
         overflow: hidden;
         border-radius: 10px;
         border: 1px solid hsl(var(--white) / 0.1);
+        transition: border-color .35s ease, box-shadow .35s ease;
 
         img {
             height: 100%;
             width: 100%;
             object-fit: cover;
-
             transition: transform 0.5s ease;
         }
 
@@ -90,9 +96,97 @@
     }
 }
 
+.sports-page .page__card:focus-within {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 16px 24px hsl(var(--black) / .38));
+
+    .page__card__image {
+        border-color: hsl(var(--base) / .7);
+        box-shadow: 0 0 0 3px hsl(var(--base) / .12);
+    }
+}
+
 
 
 /* ======================  Sports Section End  ======================*/
+
+.sportsSwiper {
+    overflow: hidden;
+    padding: 8px 2px 34px;
+
+    .swiper-pagination {
+        bottom: 2px;
+    }
+
+    .swiper-pagination-bullet {
+        width: 7px;
+        height: 7px;
+        opacity: .35;
+        background: hsl(var(--white));
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1;
+        background: hsl(var(--base));
+    }
+
+    .new-item__card {
+        &:hover,
+        &:focus-visible {
+            transform: translateY(-6px);
+            outline: none;
+            border-color: hsl(var(--base) / .75);
+            box-shadow: 0 20px 42px hsl(var(--black) / .62), 0 0 0 3px hsl(var(--base) / .12);
+        }
+    }
+}
+
+@media (hover: none) {
+    .page__card:hover,
+    .sportsSwiper .new-item__card:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+.sports-swiper__prev,
+.sports-swiper__next {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: hsl(var(--white));
+    font-size: 22px;
+    place-items: center;
+    border: 1px solid hsl(var(--white) / .25);
+    border-radius: 8px;
+    background: hsl(var(--white) / .06);
+    transition: border-color .3s ease, background .3s ease, opacity .3s ease;
+
+    &:hover:not(.swiper-button-disabled) {
+        border-color: hsl(var(--base));
+        background: hsl(var(--base));
+    }
+
+    &.swiper-button-disabled {
+        cursor: not-allowed;
+        opacity: .35;
+    }
+}
+
+@include msm-screen {
+    .sports-swiper__prev,
+    .sports-swiper__next {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .trending .new-item__header {
+        align-items: flex-start;
+        gap: 14px;
+    }
+}
 
 .date-picker {
     flex-shrink: 0;
@@ -644,3 +738,136 @@
 }
 
 // tournaments-details end
+.highlight{
+    position: relative;
+    z-index: 1;
+    margin-top: 100px;
+    margin-bottom: 100px;
+    overflow: hidden;
+    &::after{
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        background-color: hsl(var(--black) / 0.7);
+        z-index: -1;
+        // backdrop-filter: blur(5px);
+    }
+
+    &__bg{
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+/* Sports page responsive layout */
+.sports-page {
+    overflow: hidden;
+
+    .page__card {
+        height: 100%;
+    }
+
+    .page__card__image {
+        display: block;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    @include md-screen {
+        &.py-60 { padding-block: 44px !important; }
+    }
+
+    @include msm-screen {
+        &.py-60 { padding-block: 32px !important; }
+
+        .row.gy-4 { --bs-gutter-y: 16px; }
+
+        .section-heading { margin-bottom: 22px; }
+    }
+}
+
+.sports-page + .trending,
+.sports-page ~ .trending {
+    overflow: hidden;
+
+    .new-item__header {
+        min-width: 0;
+    }
+
+    .section-heading {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .section-heading__title {
+        font-size: clamp(24px, 3vw, 40px);
+        line-height: 1.25;
+    }
+
+    @include md-screen {
+        &.pt-60 { padding-top: 44px !important; }
+    }
+
+    @include sm-screen {
+        .new-item__header {
+            align-items: flex-end;
+            margin-bottom: 22px;
+        }
+
+        .section-heading__title {
+            font-size: clamp(21px, 6vw, 28px);
+        }
+
+        .new-item__navigation { flex: 0 0 auto; }
+    }
+
+    @include xsm-screen {
+        .new-item__header {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .new-item__navigation {
+            align-self: flex-start;
+        }
+    }
+
+    @include msm-screen {
+        &.pt-60 { padding-top: 32px !important; }
+    }
+}
+
+@include md-screen {
+    .highlight {
+        margin-top: 64px;
+        margin-bottom: 64px;
+    }
+}
+
+@include msm-screen {
+    .highlight {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .page__card__pro {
+        top: 8px;
+        right: 8px;
+        width: 28px;
+        height: 28px;
+    }
+}
