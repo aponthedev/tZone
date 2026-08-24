@@ -566,42 +566,42 @@
   // ========================= Testimonial Swiper Js End =====================
 
   // ========================= New Item Swiper Start =========================
-if ($('.new-item__slider').length) {
-  new Swiper('.new-item__slider', {
-    slidesPerView: 1,
-    spaceBetween: 14,
-    speed: 700,
-    grabCursor: false,
+  if ($('.new-item__slider').length) {
+    new Swiper('.new-item__slider', {
+      slidesPerView: 1,
+      spaceBetween: 14,
+      speed: 700,
+      grabCursor: false,
 
-    navigation: {
-      nextEl: '.new-item__next',
-      prevEl: '.new-item__prev',
-    },
+      navigation: {
+        nextEl: '.new-item__next',
+        prevEl: '.new-item__prev',
+      },
 
-    breakpoints: {
-      424: {
-        slidesPerView: 2,
-        spaceBetween: 18,
+      breakpoints: {
+        424: {
+          slidesPerView: 2,
+          spaceBetween: 18,
+        },
+        576: {
+          slidesPerView: 3,
+          spaceBetween: 18,
+        },
+        768: {
+          slidesPerView: 4,
+          spaceBetween: 20,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 24,
+        },
+        1500: {
+          slidesPerView: 6,
+          spaceBetween: 24,
+        },
       },
-      576: {
-        slidesPerView: 3,
-        spaceBetween: 18,
-      },
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 20,
-      },
-      1200: {
-        slidesPerView: 5,
-        spaceBetween: 24,
-      },
-      1500: {
-        slidesPerView: 6,
-        spaceBetween: 24,
-      },
-    },
-  });
-}
+    });
+  }
   // ========================== New Item Swiper End ==========================
 
   // ======================== Season Episode Swiper Start ===================
@@ -623,80 +623,80 @@ if ($('.new-item__slider').length) {
   }
   // ========================= Season Episode Swiper End ====================
   // ======================== top-ten Episode Swiper Start ===================
-if ($('.ten-item__slider').length) {
-  new Swiper('.ten-item__slider', {
-    slidesPerView: 1,
-    spaceBetween: 14,
-    speed: 700,
-    grabCursor: false,
+  if ($('.ten-item__slider').length) {
+    new Swiper('.ten-item__slider', {
+      slidesPerView: 1,
+      spaceBetween: 14,
+      speed: 700,
+      grabCursor: false,
 
-    navigation: {
-      nextEl: '.top-ten__prev',
-      prevEl: '.top-ten__next',
-    },
+      navigation: {
+        nextEl: '.top-ten__prev',
+        prevEl: '.top-ten__next',
+      },
 
-    breakpoints: {
-      424: {
-        slidesPerView: 2,
-        spaceBetween: 18,
+      breakpoints: {
+        424: {
+          slidesPerView: 2,
+          spaceBetween: 18,
+        },
+        576: {
+          slidesPerView: 3,
+          spaceBetween: 18,
+        },
+        768: {
+          slidesPerView: 4,
+          spaceBetween: 20,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 24,
+        },
+        1500: {
+          slidesPerView: 6,
+          spaceBetween: 24,
+        },
       },
-      576: {
-        slidesPerView: 3,
-        spaceBetween: 18,
-      },
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 20,
-      },
-      1200: {
-        slidesPerView: 5,
-        spaceBetween: 24,
-      },
-      1500: {
-        slidesPerView: 6,
-        spaceBetween: 24,
-      },
-    },
-  });
-}
+    });
+  }
   // ========================= top 10 Episode Swiper End ====================
   // ======================== populer Episode Swiper Start ===================
-if ($('.popular-item__slider').length) {
-  new Swiper('.popular-item__slider', {
-    slidesPerView: 1,
-    spaceBetween: 14,
-    speed: 700,
-    grabCursor: false,
+  if ($('.popular-item__slider').length) {
+    new Swiper('.popular-item__slider', {
+      slidesPerView: 1,
+      spaceBetween: 14,
+      speed: 700,
+      grabCursor: false,
 
-    navigation: {
-      nextEl: '.popular-item__prev',
-      prevEl: '.popular-item__next',
-    },
+      navigation: {
+        nextEl: '.popular-item__prev',
+        prevEl: '.popular-item__next',
+      },
 
-    breakpoints: {
-      424: {
-        slidesPerView: 2,
-        spaceBetween: 18,
+      breakpoints: {
+        424: {
+          slidesPerView: 2,
+          spaceBetween: 18,
+        },
+        576: {
+          slidesPerView: 3,
+          spaceBetween: 18,
+        },
+        768: {
+          slidesPerView: 4,
+          spaceBetween: 20,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 24,
+        },
+        1500: {
+          slidesPerView: 6,
+          spaceBetween: 24,
+        },
       },
-      576: {
-        slidesPerView: 3,
-        spaceBetween: 18,
-      },
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 20,
-      },
-      1200: {
-        slidesPerView: 5,
-        spaceBetween: 24,
-      },
-      1500: {
-        slidesPerView: 6,
-        spaceBetween: 24,
-      },
-    },
-  });
-}
+    });
+  }
 
   // ========================= popular Episode Swiper End ====================
   // ========================= live Episode Swiper End ====================
@@ -745,7 +745,7 @@ if ($('.popular-item__slider').length) {
     });
   }
   // ========================= live Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
+  // ========================= boot Episode Swiper End ====================
   if ($('.boot-item__slider').length) {
     new Swiper('.boot-item__slider', {
       slidesPerView: 7,
@@ -784,14 +784,14 @@ if ($('.popular-item__slider').length) {
           spaceBetween: 15,
         },
         320: {
-          slidesPerView: 2,
+          slidesPerView: 1,
           spaceBetween: 12,
         }
       }
     });
   }
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
+  // ========================= boot Episode Swiper End ====================
+  // ========================= tv-shows Episode Swiper End ====================
   if ($('.tv-shows-item__slider').length) {
     new Swiper('.tv-shows-item__slider', {
       slidesPerView: 6,
@@ -810,7 +810,7 @@ if ($('.popular-item__slider').length) {
 
       breakpoints: {
         1600: {
-          slidesPerView: 6,
+          slidesPerView: 7,
           spaceBetween: 16,
         },
         1200: {
@@ -830,14 +830,14 @@ if ($('.popular-item__slider').length) {
           spaceBetween: 15,
         },
         320: {
-          slidesPerView: 2,
+          slidesPerView: 1,
           spaceBetween: 12,
         }
       }
     });
   }
-  // ========================= Season Episode Swiper End ====================
-  // ========================= Season Episode Swiper End ====================
+  // ========================= tv-shows Episode Swiper End ====================
+  // ========================= kids Episode Swiper End ====================
   if ($('.kids-item__slider').length) {
     new Swiper('.kids-item__slider', {
       slidesPerView: 6,
@@ -856,7 +856,7 @@ if ($('.popular-item__slider').length) {
 
       breakpoints: {
         1600: {
-          slidesPerView: 6,
+          slidesPerView: 7,
           spaceBetween: 16,
         },
         1200: {
@@ -876,13 +876,13 @@ if ($('.popular-item__slider').length) {
           spaceBetween: 15,
         },
         320: {
-          slidesPerView: 2,
+          slidesPerView: 1,
           spaceBetween: 12,
         }
       }
     });
   }
-  // ========================= Season Episode Swiper End ====================
+  // ========================= kids Episode Swiper End ====================
   // ========================= sports Episode Swiper End ====================
   if ($('.sports-item__slider').length) {
     new Swiper('.sports-item__slider', {
@@ -922,14 +922,14 @@ if ($('.popular-item__slider').length) {
           spaceBetween: 15,
         },
         320: {
-          slidesPerView: 2,
+          slidesPerView: 1,
           spaceBetween: 12,
         }
       }
     });
   }
   // ========================= sports Episode Swiper End ====================
-  // ========================= sports Episode Swiper End ====================
+  // ========================= dabbed-content Episode Swiper start ====================
   if ($('.dabbed-content-item__slider').length) {
     new Swiper('.dabbed-content-item__slider', {
       slidesPerView: 6,
@@ -968,59 +968,59 @@ if ($('.popular-item__slider').length) {
           spaceBetween: 15,
         },
         320: {
-          slidesPerView: 2,
+          slidesPerView: 1,
           spaceBetween: 12,
         }
       }
     });
   }
   // ========================= sports Episode Swiper End ====================
+ 
   // ========================= sports Episode Swiper End ====================
-  // ========================= sports Episode Swiper End ====================
-  if ($('.sportsSwiper').length) {
-    new Swiper('.sportsSwiper', {
-      slidesPerView: 6,
-      spaceBetween: 16,
-      grabCursor: true,
+  // if ($('.sportsSwiper').length) {
+  //   new Swiper('.sportsSwiper', {
+  //     slidesPerView: 6,
+  //     spaceBetween: 16,
+  //     grabCursor: true,
 
-      navigation: {
-        nextEl: 'sports-swiper__next',
-        prevEl: '.sports-swiper__prev',
-      },
+  //     navigation: {
+  //       nextEl: 'sports-swiper__next',
+  //       prevEl: '.sports-swiper__prev',
+  //     },
 
-      pagination: {
-        el: '.live-tvSwiper .swiper-pagination',
-        clickable: true,
-      },
+  //     pagination: {
+  //       el: '.live-tvSwiper .swiper-pagination',
+  //       clickable: true,
+  //     },
 
-      breakpoints: {
-        1600: {
-          slidesPerView: 6,
-          spaceBetween: 16,
-        },
-        1200: {
-          slidesPerView: 5,
-          spaceBetween: 16,
-        },
-        992: {
-          slidesPerView: 4,
-          spaceBetween: 16,
-        },
-        768: {
-          slidesPerView: 3,
-          spaceBetween: 16,
-        },
-        576: {
-          slidesPerView: 2,
-          spaceBetween: 15,
-        },
-        320: {
-          slidesPerView: 2,
-          spaceBetween: 12,
-        }
-      }
-    });
-  }
+  //     breakpoints: {
+  //       1600: {
+  //         slidesPerView: 6,
+  //         spaceBetween: 16,
+  //       },
+  //       1200: {
+  //         slidesPerView: 5,
+  //         spaceBetween: 16,
+  //       },
+  //       992: {
+  //         slidesPerView: 4,
+  //         spaceBetween: 16,
+  //       },
+  //       768: {
+  //         slidesPerView: 3,
+  //         spaceBetween: 16,
+  //       },
+  //       576: {
+  //         slidesPerView: 2,
+  //         spaceBetween: 15,
+  //       },
+  //       320: {
+  //         slidesPerView: 2,
+  //         spaceBetween: 12,
+  //       }
+  //     }
+  //   });
+  // }
   // ========================= sports Episode Swiper End ====================
   // ========================= sports Episode Swiper End ====================
   if ($('.recommendedSwiper').length) {
@@ -1685,42 +1685,42 @@ if ($('.popular-item__slider').length) {
   // ========================= live Js End ===================
   // ========================= free-item__slider start ===================
   if ($('.free-item__slider').length) {
-  new Swiper('.free-item__slider', {
-    slidesPerView: 1,
-    spaceBetween: 14,
-    speed: 700,
-    grabCursor: false,
+    new Swiper('.free-item__slider', {
+      slidesPerView: 1,
+      spaceBetween: 14,
+      speed: 700,
+      grabCursor: false,
 
-    navigation: {
-      nextEl: '.free-item__next',
-      prevEl: '.free-item__prev',
-    },
+      navigation: {
+        nextEl: '.free-item__next',
+        prevEl: '.free-item__prev',
+      },
 
-    breakpoints: {
-      424: {
-        slidesPerView: 2,
-        spaceBetween: 18,
+      breakpoints: {
+        424: {
+          slidesPerView: 2,
+          spaceBetween: 18,
+        },
+        576: {
+          slidesPerView: 3,
+          spaceBetween: 18,
+        },
+        768: {
+          slidesPerView: 4,
+          spaceBetween: 20,
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 24,
+        },
+        1500: {
+          slidesPerView: 6,
+          spaceBetween: 24,
+        },
       },
-      576: {
-        slidesPerView: 3,
-        spaceBetween: 18,
-      },
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 20,
-      },
-      1200: {
-        slidesPerView: 5,
-        spaceBetween: 24,
-      },
-      1500: {
-        slidesPerView: 6,
-        spaceBetween: 24,
-      },
-    },
-  });
-}
-   // ========================= free-item Js End ===================
+    });
+  }
+  // ========================= free-item Js End ===================
 
 
   // ========================== Table Data Label Js Start =====================
